@@ -3,63 +3,61 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Encrypt HTML AES-256 </title>
+<title>Encrypt HTML V4-QUAD // 100% GitHub Actions Vault</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --bg-main: #090d16;
-  --bg-card: #111827;
-  --bg-input: #1f2937;
-  --border-color: #374151;
+  --bg-main: #070b14;
+  --bg-card: #101726;
+  --bg-input: #1a2335;
+  --border-color: #2b384e;
   --text-main: #f3f4f6;
-  --text-muted: #9ca3af;
+  --text-muted: #94a3b8;
   --accent: #3b82f6;
   --accent-hover: #2563eb;
   --accent-success: #10b981;
+  --accent-warn: #f59e0b;
+  --accent-danger: #ef4444;
 }
+
+* { box-sizing: border-box; }
 
 body {
   font-family: 'Plus Jakarta Sans', sans-serif;
-  background: var(--bg-main);
+  background: radial-gradient(circle at top center, #111c33 0%, var(--bg-main) 60%);
   margin: 0;
-  padding: 40px 24px;
+  padding: 32px 20px;
   color: var(--text-main);
   -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
 }
 
-.container {
-  max-width: 1300px;
-  margin: 0 auto;
-}
-
-header {
-  margin-bottom: 32px;
-  text-align: center;
-}
+.container { max-width: 1360px; margin: 0 auto; }
+header { margin-bottom: 28px; text-align: center; }
 
 header h1 {
-  margin: 0;
+  margin: 0 0 6px 0;
   font-size: 28px;
   font-weight: 700;
   letter-spacing: -0.5px;
-  background: linear-gradient(135deg, #fff 0%, #9ca3af 100%);
+  background: linear-gradient(135deg, #fff 0%, #60a5fa 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
+header p { margin: 0; font-size: 13px; color: var(--text-muted); }
+
 .studio-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1.05fr 0.95fr;
   gap: 24px;
 }
 
-@media (max-width: 900px) {
-  .studio-grid {
-    grid-template-columns: 1fr;
-  }
+@media (max-width: 960px) {
+  .studio-grid { grid-template-columns: 1fr; }
 }
 
 .panel {
@@ -69,85 +67,133 @@ header h1 {
   padding: 24px;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
 }
 
 .panel-title {
   font-size: 15px;
   font-weight: 600;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
   color: var(--text-main);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.panel-title span {
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
-.panel-title::before {
+.panel-title span::before {
   content: '';
   display: inline-block;
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
   background: var(--accent);
   border-radius: 50%;
+  box-shadow: 0 0 8px var(--accent);
+}
+
+.badge {
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: rgba(16, 185, 129, 0.14);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  font-weight: 600;
 }
 
 label {
   display: block;
-  font-size: 12px;
-  font-weight: 600;
+  font-size: 11px;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  margin-bottom: 8px;
+  margin-bottom: 7px;
   color: var(--text-muted);
 }
 
-.form-group {
-  margin-bottom: 20px;
+.form-group { margin-bottom: 16px; }
+
+.row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
 }
 
-textarea, input {
+@media (max-width: 600px) {
+  .row-2 { grid-template-columns: 1fr; }
+}
+
+textarea, input, select {
   width: 100%;
-  padding: 12px 16px;
+  padding: 11px 14px;
   border-radius: 10px;
   border: 1px solid var(--border-color);
   background: var(--bg-input);
   color: #fff;
-  font-size: 14px;
-  box-sizing: border-box;
+  font-size: 13.5px;
   transition: all 0.2s ease;
   font-family: inherit;
 }
 
-textarea:focus, input:focus {
+textarea:focus, input:focus, select:focus {
   outline: none;
   border-color: var(--accent);
   box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
 }
 
 textarea {
-  min-height: 280px;
+  min-height: 220px;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 13px;
+  font-size: 12.5px;
   resize: vertical;
-  line-height: 1.6;
+  line-height: 1.55;
+}
+
+.gh-box {
+  display: none;
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(59, 130, 246, 0.06);
+  border: 1px dashed rgba(59, 130, 246, 0.4);
+  margin-bottom: 16px;
+}
+
+.gh-box.active { display: block; }
+
+.lock-banner {
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.28);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 12px;
+  color: #a7f3d0;
+  margin-bottom: 18px;
+  line-height: 1.45;
 }
 
 .btn-group {
   display: flex;
-  gap: 12px;
+  gap: 10px;
   margin-top: auto;
+  flex-wrap: wrap;
 }
 
 button {
   flex: 1;
-  padding: 12px 18px;
+  min-width: 140px;
+  padding: 12px 16px;
   border-radius: 10px;
   border: 0;
   background: var(--accent);
   color: #fff;
   cursor: pointer;
   font-weight: 600;
-  font-size: 14px;
+  font-size: 13.5px;
   transition: all 0.2s ease;
   display: flex;
   align-items: center;
@@ -155,14 +201,8 @@ button {
   gap: 8px;
 }
 
-button:hover {
-  background: var(--accent-hover);
-}
-
-button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
+button:hover { background: var(--accent-hover); }
+button:disabled { opacity: 0.55; cursor: not-allowed; }
 
 button.secondary {
   background: transparent;
@@ -175,20 +215,32 @@ button.secondary:hover {
   border-color: var(--text-muted);
 }
 
+button.success { background: var(--accent-success); }
+button.success:hover { background: #059669; }
+
 pre {
   margin: 0;
   white-space: pre-wrap;
-  word-break: break-word;
-  background: #070a12;
+  word-break: break-all;
+  background: #060911;
   color: #38bdf8;
-  padding: 16px;
+  padding: 14px;
   border-radius: 10px;
-  height: 120px;
+  height: 165px;
   overflow: auto;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
-  border: 1px solid rgba(255,255,255,0.05);
+  font-size: 11.5px;
+  border: 1px solid rgba(255,255,255,0.06);
   line-height: 1.5;
+}
+
+.stats-bar {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 6px;
+  font-family: 'JetBrains Mono', monospace;
 }
 
 .preview-ratio-wrapper {
@@ -199,17 +251,14 @@ pre {
   border-radius: 12px;
   border: 1px solid var(--border-color);
   overflow: hidden;
-  margin-top: 10px;
+  margin-top: 8px;
 }
 
 .preview-ratio-wrapper iframe {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  border: none;
-  display: block;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  border: none; display: block;
 }
 
 .toast {
@@ -218,29 +267,27 @@ pre {
   right: 24px;
   background: var(--accent-success);
   color: #fff;
-  padding: 12px 24px;
+  padding: 12px 22px;
   border-radius: 30px;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 600;
-  box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
   opacity: 0;
   transform: translateY(10px);
-  transition: all 0.3s ease;
+  transition: all 0.25s ease;
   pointer-events: none;
   z-index: 1000;
 }
 
-.toast.show {
-  opacity: 1;
-  transform: translateY(0);
-}
+.toast.show { opacity: 1; transform: translateY(0); }
+.toast.warn { background: var(--accent-warn); color: #111; }
+.toast.err { background: var(--accent-danger); }
 
 footer {
-  margin-top: 40px;
+  margin-top: 30px;
   font-size: 12px;
   color: var(--text-muted);
   text-align: center;
-  letter-spacing: 0.3px;
 }
 </style>
 </head>
@@ -248,43 +295,97 @@ footer {
 
 <div class="container">
   <header>
-    <h1>Encrypt HTML AES-256 </h1>
+    <h1>Encrypt HTML V4-QUAD // 100% GitHub Actions Vault</h1>
+    <p>Cero servicios externos &middot; Gzip + Padding CSPRNG + HKDF-SHA512 + AES-256-GCM + ChaCha20 + S-Box CBC + AES-256-GCM + Rotación .bin cada 3h</p>
   </header>
 
   <div class="studio-grid">
     <div class="panel">
-      <div class="panel-title">Configuración y Origen</div>
+      <div class="panel-title">
+        <span>Configuración y Origen</span>
+        <div class="badge">100% GITHUB // MÁXIMO FORZADO</div>
+      </div>
+
       <div class="form-group">
-        <label for="html">Código HTML a proteger</label>
+        <label for="html">Código HTML / Player a proteger</label>
         <textarea id="html" placeholder="Pega tu código HTML / Player aquí..."></textarea>
       </div>
-      <div class="form-group">
-        <label for="pw">Contraseña de cifrado</label>
-        <input id="pw" type="password" autocomplete="new-password" placeholder="Introduce tu contraseña (no se pedirá al usuario)">
+
+      <div class="row-2">
+        <div class="form-group">
+          <label for="mode">Modo de Entrega</label>
+          <select id="mode">
+            <option value="gh">GitHub Actions + GitHub Pages .bin (Rotación 3h)</option>
+            <option value="auto">Autoejecutable Offline Máximo (Sin red)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="pw" id="pwLabel">VAULT_ARCHIVE_SECRET (Mismo Secret de GitHub)</label>
+          <input id="pw" type="password" autocomplete="new-password" placeholder="Clave secreta fuerte...">
+        </div>
       </div>
+
+      <div class="gh-box active" id="ghBox">
+        <div class="row-2">
+          <div class="form-group">
+            <label for="ghRepo">Repositorio GitHub (usuario/repo)</label>
+            <input id="ghRepo" type="text" placeholder="tuusuario/mi-vault">
+          </div>
+          <div class="form-group">
+            <label for="slug">ID / Slug del .bin</label>
+            <input id="slug" type="text" placeholder="ej: player-01" value="player-01">
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="form-group" style="margin-bottom:0">
+            <label for="pagesBase">URL GitHub Pages (Auto-completada)</label>
+            <input id="pagesBase" type="url" placeholder="https://tuusuario.github.io/mi-vault">
+          </div>
+          <div class="form-group" style="margin-bottom:0">
+            <label for="ghPat">GitHub PAT (Opcional, solo para subir desde aquí)</label>
+            <input id="ghPat" type="password" placeholder="github_pat_... (nunca va al snippet)">
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="domains">Bloqueo Criptográfico de Dominio (Recomendado, separado por comas)</label>
+        <input id="domains" type="text" placeholder="ej: midominio.com, www.midominio.com">
+      </div>
+
+      <div class="lock-banner">
+        <strong>Blindaje Permanente Activo:</strong> Sin prompt &bull; 4 capas cifradas (AES-256-GCM + ChaCha20 + S-Box CBC + AES-256-GCM) &bull; Archivo binario puro <code>.bin</code> &bull; Blob URL Auto-Revoke &bull; Anti-DevTools + autodestrucción &bull; Cero APIs externas.
+      </div>
+
       <div class="btn-group">
         <button id="gen">
           <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-          Generar Snippet Autoejecutable
+          Compilar Snippet Máximo
         </button>
+        <button id="downloadEncBtn" class="secondary">Descargar .enc.json</button>
+        <button id="pushGhBtn" class="success">Subir a GitHub y Rotar</button>
       </div>
     </div>
 
     <div class="panel">
-      <div class="panel-title">Resultado y Vista Previa</div>
-      <div class="form-group">
-        <label>Código Compilado</label>
-        <pre id="out">// El snippet cifrado aparecerá aquí...</pre>
+      <div class="panel-title">
+        <span>Salida Compilada &amp; Sandbox</span>
+        <div class="badge" id="outStatus">Esperando</div>
       </div>
-      <div class="btn-group" style="margin-bottom: 12px;">
-        <button id="copy" class="secondary">
-          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
-          Copiar Código
-        </button>
-        <button id="previewBtn" class="secondary">
-          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
-          Interpretar Preview
-        </button>
+
+      <div class="form-group" style="margin-bottom: 8px;">
+        <label>Snippet Final Autoejecutable (Sin prompt)</label>
+        <pre id="out">// El snippet cifrado V4-QUAD aparecerá aquí...</pre>
+        <div class="stats-bar">
+          <span id="statSize">0 bytes</span>
+          <span id="statLayers">Capas: —</span>
+        </div>
+      </div>
+
+      <div class="btn-group" style="margin-bottom: 14px; margin-top: 8px; flex: 0;">
+        <button id="copy" class="secondary">Copiar Código</button>
+        <button id="previewBtn" class="secondary">Interpretar Preview</button>
       </div>
 
       <label>Entorno Sandbox (Estricto 16:9)</label>
@@ -297,134 +398,490 @@ footer {
   </div>
 
   <footer>
-    Encrypt HTML AES-256 &middot; Reproducción transparente sin prompt + Máxima ofuscación cliente.
+    Encrypt HTML V4-QUAD &middot; 100% GitHub Actions + GitHub Pages .bin + Rotación cada 3 horas.
   </footer>
 </div>
 
-<div id="toast" class="toast">¡Mensaje del sistema!</div>
+<div id="toast" class="toast">Mensaje</div>
 
 <script>
-function toUrlSafe(b64){ return b64.replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
-function arrayBufferToBase64(buffer){
+const enc = new TextEncoder();
+
+function toUrlSafe(b64) { return b64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+function abToB64(buffer) {
   const bytes = new Uint8Array(buffer);
-  let binary = '';
-  const chunk = 0x8000;
-  for (let i = 0; i < bytes.length; i += chunk) {
-    binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+  let bin = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) {
+    bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
   }
-  return btoa(binary);
+  return toUrlSafe(btoa(bin));
+}
+function rb(n) { return crypto.getRandomValues(new Uint8Array(n)); }
+function rid(p = '_q') { return p + Array.from(rb(3), b => b.toString(16).padStart(2, '0')).join(''); }
+
+function chacha20(key32, nonce12, data) {
+  const s = new Uint32Array(16);
+  s[0] = 0x61707865; s[1] = 0x3320646e; s[2] = 0x79622d32; s[3] = 0x6b206574;
+  for (let i = 0; i < 8; i++) {
+    const o = i * 4;
+    s[4 + i] = key32[o] | (key32[o + 1] << 8) | (key32[o + 2] << 16) | (key32[o + 3] << 24);
+  }
+  s[12] = 1;
+  for (let i = 0; i < 3; i++) {
+    const o = i * 4;
+    s[13 + i] = nonce12[o] | (nonce12[o + 1] << 8) | (nonce12[o + 2] << 16) | (nonce12[o + 3] << 24);
+  }
+  const out = new Uint8Array(data.length);
+  const x = new Uint32Array(16);
+  const blk = new Uint8Array(64);
+  const qr = (a, b, c, d) => {
+    x[a] = (x[a] + x[b]) | 0; x[d] ^= x[a]; x[d] = (x[d] << 16) | (x[d] >>> 16);
+    x[c] = (x[c] + x[d]) | 0; x[b] ^= x[c]; x[b] = (x[b] << 12) | (x[b] >>> 20);
+    x[a] = (x[a] + x[b]) | 0; x[d] ^= x[a]; x[d] = (x[d] << 8) | (x[d] >>> 24);
+    x[c] = (x[c] + x[d]) | 0; x[b] ^= x[c]; x[b] = (x[b] << 7) | (x[b] >>> 25);
+  };
+  for (let off = 0; off < data.length; off += 64) {
+    x.set(s);
+    for (let r = 0; r < 10; r++) {
+      qr(0,4,8,12); qr(1,5,9,13); qr(2,6,10,14); qr(3,7,11,15);
+      qr(0,5,10,15); qr(1,6,11,12); qr(2,7,8,13); qr(3,4,9,14);
+    }
+    for (let i = 0; i < 16; i++) {
+      const v = (x[i] + s[i]) | 0;
+      blk[i*4] = v & 255; blk[i*4+1] = (v >>> 8) & 255;
+      blk[i*4+2] = (v >>> 16) & 255; blk[i*4+3] = (v >>> 24) & 255;
+    }
+    s[12] = (s[12] + 1) | 0;
+    const lim = Math.min(64, data.length - off);
+    for (let i = 0; i < lim; i++) out[off + i] = data[off + i] ^ blk[i];
+  }
+  return out;
 }
 
-// Cifra el HTML y empaqueta el script de auto-reproducción usando la contraseña
-async function encryptHtmlAutoExec(html, pw) {
-  const enc = new TextEncoder();
-  const seedBytes = enc.encode(pw);
-  
-  // SHA-256 de la contraseña
-  const hashBuffer = await crypto.subtle.digest('SHA-256', seedBytes);
-  const keyArray = new Uint8Array(hashBuffer);
-  
-  const key = await crypto.subtle.importKey('raw', keyArray, 'AES-GCM', false, ['encrypt', 'decrypt']);
-  const iv = crypto.getRandomValues(new Uint8Array(12));
-  
-  const cipher = await crypto.subtle.encrypt({name:'AES-GCM', iv}, key, enc.encode(html));
-  const ivB64 = toUrlSafe(arrayBufferToBase64(iv.buffer));
-  const ctB64 = toUrlSafe(arrayBufferToBase64(cipher));
-  
-  // Máscara XOR multinivel
-  const mask = [0x5A, 0xA5, 0x3F, 0xC1, 0x7E, 0x91];
-  const obfuscatedKey = Array.from(keyArray).map((b, i) => b ^ mask[i % mask.length]);
+function sboxCbcEncrypt(key32, sNonce12, data) {
+  const prng = chacha20(key32, sNonce12, new Uint8Array(513));
+  const sbox = new Uint8Array(256);
+  for (let i = 0; i < 256; i++) sbox[i] = i;
+  for (let i = 255; i > 0; i--) {
+    const j = ((prng[i * 2] << 8) | prng[i * 2 + 1]) % (i + 1);
+    const t = sbox[i]; sbox[i] = sbox[j]; sbox[j] = t;
+  }
+  const rot = (prng[0] % 7) + 1;
+  let prev = prng[512];
+  const out = new Uint8Array(data.length);
+  for (let i = 0; i < data.length; i++) {
+    const s = sbox[(data[i] ^ prev) & 255];
+    const c = ((s << rot) | (s >>> (8 - rot))) & 255;
+    out[i] = c;
+    prev = c;
+  }
+  return out;
+}
 
-  // Código runtime optimizado y empaquetado para reproducirse solo
-  const runtime = `(async function(){
-  try {
-    // Anti-Debugging ligero para obstaculizar F12
+async function packPayload(html) {
+  const raw = enc.encode(html);
+  let gz;
+  if (typeof CompressionStream !== 'undefined') {
+    const cs = new CompressionStream('gzip');
+    const w = cs.writable.getWriter();
+    w.write(raw); w.close();
+    const arr = new Uint8Array(await new Response(cs.readable).arrayBuffer());
+    gz = new Uint8Array(1 + arr.length);
+    gz[0] = 1; gz.set(arr, 1);
+  } else {
+    gz = new Uint8Array(1 + raw.length);
+    gz[0] = 0; gz.set(raw, 1);
+  }
+  const pA = 16 + (rb(1)[0] % 80);
+  const pB = 16 + (rb(1)[0] % 80);
+  const out = new Uint8Array(2 + pA + gz.length + pB);
+  out[0] = pA; out[1] = pB;
+  out.set(rb(pA), 2);
+  out.set(gz, 2 + pA);
+  out.set(rb(pB), 2 + pA + gz.length);
+  return out;
+}
+
+async function deriveQuadKeys(master64, salt32) {
+  const ikm = await crypto.subtle.importKey('raw', master64, 'HKDF', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits(
+    { name: 'HKDF', hash: 'SHA-512', salt: salt32, info: enc.encode('ENC-V4-QUAD') },
+    ikm, 128 * 8
+  );
+  const bytes = new Uint8Array(bits);
+  return {
+    k1: bytes.subarray(0, 32),
+    k2: bytes.subarray(32, 64),
+    k3: bytes.subarray(64, 96),
+    k4: bytes.subarray(96, 128)
+  };
+}
+
+async function quadEncrypt(payloadBytes, master64, aadStr) {
+  const salt = rb(32);
+  const { k1, k2, k3, k4 } = await deriveQuadKeys(master64, salt);
+  const iv1 = rb(12), n2 = rb(12), sn = rb(12), iv4 = rb(12);
+  const aad = enc.encode(aadStr);
+
+  const key1 = await crypto.subtle.importKey('raw', k1, 'AES-GCM', false, ['encrypt']);
+  const ct1 = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv1, additionalData: aad }, key1, payloadBytes));
+
+  const ct2 = chacha20(k2, n2, ct1);
+  const ct3 = sboxCbcEncrypt(k3, sn, ct2);
+
+  const key4 = await crypto.subtle.importKey('raw', k4, 'AES-GCM', false, ['encrypt']);
+  const ct4 = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv4, additionalData: aad }, key4, ct3));
+
+  return { s: abToB64(salt), i1: abToB64(iv1), n2: abToB64(n2), sn: abToB64(sn), i4: abToB64(iv4), ct: abToB64(ct4) };
+}
+
+async function wrapKeyForDomains(master64, domainsStr) {
+  const list = domainsStr.split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
+  if (!list.length) return null;
+  const locks = [];
+  for (const dom of list) {
+    const ds = rb(16), di = rb(12);
+    const ikm = await crypto.subtle.importKey('raw', enc.encode(dom), 'PBKDF2', false, ['deriveKey']);
+    const wk = await crypto.subtle.deriveKey(
+      { name: 'PBKDF2', salt: ds, iterations: 100000, hash: 'SHA-512' },
+      ikm, { name: 'AES-GCM', length: 256 }, false, ['encrypt']
+    );
+    const wrapped = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: di }, wk, master64);
+    locks.push({ s: abToB64(ds), i: abToB64(di), w: abToB64(wrapped) });
+  }
+  return locks;
+}
+
+async function buildEncryptedSourcePackage(html, archiveSecret, slug, domainsStr) {
+  const salt = rb(32), iv = rb(12);
+  const ikm = await crypto.subtle.importKey('raw', enc.encode(archiveSecret), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey(
+    { name: 'PBKDF2', salt, iterations: 210000, hash: 'SHA-512' },
+    ikm, { name: 'AES-GCM', length: 256 }, false, ['encrypt']
+  );
+  const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv, additionalData: enc.encode('ARCHIVE|' + slug) }, key, enc.encode(html));
+  const domains = domainsStr.split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
+  return {
+    v: 4,
+    slug,
+    domains,
+    salt: abToB64(salt),
+    iv: abToB64(iv),
+    ct: abToB64(ct),
+    updatedAt: new Date().toISOString()
+  };
+}
+
+function buildHardenedRuntime(innerFetchOrKeyLogic) {
+  const sk = (rb(1)[0] % 200) + 23;
+  const fnS = rid('_s');
+  const fnB = rid('_b');
+  const fnCC = rid('_c');
+  const fnSB = rid('_x');
+  const fnDec = rid('_d');
+  const fnHost = rid('_h');
+  const fnUnwrap = rid('_u');
+  const fnWipe = rid('_w');
+
+  const H = (str) => {
+    const arr = Array.from(enc.encode(str)).map((b, i) => b ^ ((sk + i * 7) & 255));
+    return `${fnS}([${arr.join(',')}])`;
+  };
+
+  const injectInnerShield = `<script>document.addEventListener('contextmenu',e=>e.preventDefault());document.addEventListener('keydown',e=>{if(e.key==='F12'||(e.ctrlKey&&e.shiftKey&&'IJCK'.includes(e.key.toUpperCase()))||(e.ctrlKey&&'US'.includes(e.key.toUpperCase()))||(e.metaKey&&e.altKey&&'IJC'.includes(e.key.toUpperCase())))e.preventDefault();});<\/script>`;
+
+  return `(async function(){
+  const ${fnS}=a=>new TextDecoder().decode(new Uint8Array(a.map((v,i)=>v^((${sk}+i*7)&255))));
+  const _c=document.currentScript.previousElementSibling;
+  const ${fnWipe}=()=>{try{_c.innerHTML='';_c.remove();}catch{}};
+  try{
+    document.addEventListener(${H('contextmenu')},e=>e.preventDefault());
+    document.addEventListener(${H('keydown')},e=>{if(e.key===${H('F12')}||(e.ctrlKey&&e.shiftKey&&${H('IJCK')}.includes(e.key.toUpperCase()))||(e.ctrlKey&&${H('US')}.includes(e.key.toUpperCase())))e.preventDefault();});
     setInterval(()=>{
       const _t=performance.now();
-      (function(){}).constructor('debugger')();
-      if(performance.now()-_t>100){ document.body.innerHTML=''; }
-    },1500);
+      (function(){}).constructor(${H('debugger')})();
+      if(performance.now()-_t>100){${fnWipe}();}
+    },1200);
+    const _tp=/./;_tp.toString=()=>{${fnWipe}();return '';};setInterval(()=>{try{console.debug(_tp);}catch{}},2500);
 
-    const _c = document.currentScript.previousElementSibling;
-    const _m = [0x5A, 0xA5, 0x3F, 0xC1, 0x7E, 0x91];
-    const _rk = new Uint8Array([${obfuscatedKey.join(',')}].map((b,i)=>b^_m[i%_m.length]));
-    const _k = await crypto.subtle.importKey('raw',_rk,'AES-GCM',false,['decrypt']);
-    const _b64 = (str) => Uint8Array.from(atob(str.replace(/-/g,'+').replace(/_/g,'/')), x=>x.charCodeAt(0));
-    const _db = await crypto.subtle.decrypt({name:'AES-GCM',iv:_b64(_c.dataset.iv)},_k,_b64(_c.dataset.ct));
-    
-    let _h = new TextDecoder().decode(_db);
-    const _fix = '<style>html,body{margin:0;padding:0;width:100%;height:100%;background:transparent;overflow:hidden;} #flow-player{width:100%!important;height:100%!important;max-width:100%!important;margin:0!important;border-radius:0!important;}</style>';
-    _h = _h.replace('</head>', _fix + '</head>');
+    const ${fnB}=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+    const ${fnCC}=(k,n,d)=>{const s=new Uint32Array(16),x=new Uint32Array(16),b=new Uint8Array(64),o=new Uint8Array(d.length);s[0]=0x61707865;s[1]=0x3320646e;s[2]=0x79622d32;s[3]=0x6b206574;for(let i=0;i<8;i++)s[4+i]=k[i*4]|k[i*4+1]<<8|k[i*4+2]<<16|k[i*4+3]<<24;s[12]=1;for(let i=0;i<3;i++)s[13+i]=n[i*4]|n[i*4+1]<<8|n[i*4+2]<<16|n[i*4+3]<<24;const q=(a,B,c,D)=>{x[a]=(x[a]+x[B])|0;x[D]^=x[a];x[D]=x[D]<<16|x[D]>>>16;x[c]=(x[c]+x[D])|0;x[B]^=x[c];x[B]=x[B]<<12|x[B]>>>20;x[a]=(x[a]+x[B])|0;x[D]^=x[a];x[D]=x[D]<<8|x[D]>>>24;x[c]=(x[c]+x[D])|0;x[B]^=x[c];x[B]=x[B]<<7|x[B]>>>25;};for(let f=0;f<d.length;f+=64){x.set(s);for(let r=0;r<10;r++){q(0,4,8,12);q(1,5,9,13);q(2,6,10,14);q(3,7,11,15);q(0,5,10,15);q(1,6,11,12);q(2,7,8,13);q(3,4,9,14);}for(let i=0;i<16;i++){const v=(x[i]+s[i])|0;b[i*4]=v&255;b[i*4+1]=v>>>8&255;b[i*4+2]=v>>>16&255;b[i*4+3]=v>>>24&255;}s[12]=(s[12]+1)|0;for(let i=0;i<Math.min(64,d.length-f);i++)o[f+i]=d[f+i]^b[i];}return o;};
+    const ${fnSB}=(k,n,d)=>{const p=${fnCC}(k,n,new Uint8Array(513)),sb=new Uint8Array(256),iv=new Uint8Array(256);for(let i=0;i<256;i++)sb[i]=i;for(let i=255;i>0;i--){const j=((p[i*2]<<8)|p[i*2+1])%(i+1),t=sb[i];sb[i]=sb[j];sb[j]=t;}for(let i=0;i<256;i++)iv[sb[i]]=i;const r=(p[0]%7)+1;let pv=p[512];const o=new Uint8Array(d.length);for(let i=0;i<d.length;i++){const c=d[i],s=((c>>>r)|(c<<(8-r)))&255;o[i]=iv[s]^pv;pv=c;}return o;};
+    const ${fnDec}=async(_m,_p,_ct,_aad)=>{
+      const _ik=await crypto.subtle.importKey(${H('raw')},_m,${H('HKDF')},false,[${H('deriveBits')}]);
+      const _bt=new Uint8Array(await crypto.subtle.deriveBits({name:${H('HKDF')},hash:${H('SHA-512')},salt:${fnB}(_p.s),info:new TextEncoder().encode(${H('ENC-V4-QUAD')})},_ik,1024));
+      const _k1=await crypto.subtle.importKey(${H('raw')},_bt.subarray(0,32),${H('AES-GCM')},false,[${H('decrypt')}]);
+      const _k2=_bt.subarray(32,64),_k3=_bt.subarray(64,96);
+      const _k4=await crypto.subtle.importKey(${H('raw')},_bt.subarray(96,128),${H('AES-GCM')},false,[${H('decrypt')}]);
+      const _a=new TextEncoder().encode(_aad);
+      const _d4=new Uint8Array(await crypto.subtle.decrypt({name:${H('AES-GCM')},iv:${fnB}(_p.i4),additionalData:_a},_k4,_ct));
+      const _d3=${fnSB}(_k3,${fnB}(_p.sn),_d4);
+      const _d2=${fnCC}(_k2,${fnB}(_p.n2),_d3);
+      return new Uint8Array(await crypto.subtle.decrypt({name:${H('AES-GCM')},iv:${fnB}(_p.i1),additionalData:_a},_k1,_d2));
+    };
+    const ${fnHost}=()=>{
+      try{if(location.hostname)return location.hostname.toLowerCase();}catch{}
+      try{if(top.location.hostname)return top.location.hostname.toLowerCase();}catch{}
+      try{if(document.referrer)return new URL(document.referrer).hostname.toLowerCase();}catch{}
+      return '';
+    };
+    const ${fnUnwrap}=async(_lk)=>{
+      const _h=${fnHost}(),_te=new TextEncoder();
+      for(const _l of _lk){
+        try{
+          const _ik=await crypto.subtle.importKey(${H('raw')},_te.encode(_h),${H('PBKDF2')},false,[${H('deriveKey')}]);
+          const _wk=await crypto.subtle.deriveKey({name:${H('PBKDF2')},salt:${fnB}(_l.s),iterations:100000,hash:${H('SHA-512')}},_ik,{name:${H('AES-GCM')},length:256},false,[${H('decrypt')}]);
+          return new Uint8Array(await crypto.subtle.decrypt({name:${H('AES-GCM')},iv:${fnB}(_l.i)},_wk,${fnB}(_l.w)));
+        }catch{}
+      }
+      throw 0;
+    };
 
-    const _f = document.createElement('iframe');
-    _f.style = 'width:100%;height:100%;border:none;display:block;margin:0;padding:0;position:absolute;top:0;left:0;';
-    _f.setAttribute('allow','autoplay;fullscreen;encrypted-media;orientation-lock;screen-wake-lock;');
-    _f.srcdoc = _h;
-    _c.appendChild(_f);
-  } catch(e){}
+    ${innerFetchOrKeyLogic({ H, fnB, fnDec, fnUnwrap })}
+
+    const _pa=_pt[0],_pb=_pt[1],_gz=_pt.subarray(2+_pa,_pt.length-_pb);
+    let _raw;
+    if(_gz[0]===1){
+      const _ds=new DecompressionStream(${H('gzip')});
+      const _w=_ds.writable.getWriter();_w.write(_gz.subarray(1));_w.close();
+      _raw=new Uint8Array(await new Response(_ds.readable).arrayBuffer());
+    }else{_raw=_gz.subarray(1);}
+    let _h=new TextDecoder().decode(_raw);
+    const _fx=${H('<style>html,body{margin:0;padding:0;width:100%;height:100%;background:transparent;overflow:hidden;}#flow-player{width:100%!important;height:100%!important;max-width:100%!important;margin:0!important;border-radius:0!important;}</style>' + injectInnerShield)};
+    _h=_h.includes(${H('</head>')})?_h.replace(${H('</head>')},_fx+${H('</head>')}):_fx+_h;
+    const _f=document.createElement(${H('iframe')});
+    _f.style=${H('width:100%;height:100%;border:none;display:block;margin:0;padding:0;position:absolute;top:0;left:0;')};
+    _f.setAttribute(${H('allow')},${H('autoplay;fullscreen;encrypted-media;picture-in-picture;orientation-lock;screen-wake-lock;')});
+    const _bl=new Blob([_h],{type:${H('text/html')}});
+    const _u=URL.createObjectURL(_bl);
+    _f.onload=()=>setTimeout(()=>URL.revokeObjectURL(_u),1200);
+    _f.src=_u;
+    _c.innerHTML='';_c.appendChild(_f);
+  }catch(e){${fnWipe}();}
 })();`;
-
-  return `<div class="aes-v" data-iv="${ivB64}" data-ct="${ctB64}" style="width:100%;display:block;position:relative;aspect-ratio:16/9;background:transparent;margin:0 auto;overflow:hidden;border-radius:10px;"></div><script>${runtime}<\/script>`;
 }
 
+// MODO 1: 100% GitHub Pages .bin (Formato binario V4BN)
+function generateGitHubPagesBinSnippet(slug, pagesBase) {
+  const cleanBase = pagesBase.replace(/\/+$/, '');
+  const binUrl = `${cleanBase}/v/${slug}.bin`;
+  const v = rid('_v');
+
+  const runtime = buildHardenedRuntime(({ H, fnB, fnDec, fnUnwrap }) => `
+    const _rs=await fetch(${H(binUrl)}+'?t='+Math.floor(Date.now()/60000),{cache:${H('no-store')}});
+    if(!_rs.ok)throw 0;
+    const _ab=await _rs.arrayBuffer();
+    const _dv=new DataView(_ab),_u8=new Uint8Array(_ab);
+    if(_dv.getUint32(0)!==0x5634424E||_u8[4]!==4)throw 0;
+    const _ep=_dv.getUint32(5);
+    const _ex=_dv.getFloat64(9);
+    if(Date.now()>_ex)throw 0;
+    const _ml=_dv.getUint32(17);
+    const _mt=JSON.parse(new TextDecoder().decode(_u8.subarray(21,21+_ml)));
+    const _ct=_u8.subarray(21+_ml);
+    const _m=(_mt.locks&&_mt.locks.length)?await ${fnUnwrap}(_mt.locks):${fnB}(_mt.ek);
+    const _pt=await ${fnDec}(_m,_mt,_ct,${H('V4|')}+_ep+'|'+${H(slug)});
+  `);
+  return `<div id="${v}" class="aes-v" style="width:100%;display:block;position:relative;aspect-ratio:16/9;background:transparent;margin:0 auto;overflow:hidden;border-radius:10px;"></div><script>${runtime}<\/script>`;
+}
+
+// MODO 2: Offline Máximo
+async function generateOfflineQuadSnippet(html, pw, domainsStr) {
+  const payload = await packPayload(html);
+  const masterSeed = await crypto.subtle.digest('SHA-512', enc.encode(pw + '|' + abToB64(rb(24))));
+  const master64 = new Uint8Array(masterSeed);
+  const aad = 'OFFLINE-V4|' + abToB64(rb(8));
+  const encRes = await quadEncrypt(payload, master64, aad);
+  const locks = await wrapKeyForDomains(master64, domainsStr);
+  const metaJson = JSON.stringify({ s: encRes.s, i1: encRes.i1, n2: encRes.n2, sn: encRes.sn, i4: encRes.i4 });
+
+  const v = rid('_o');
+  const runtime = buildHardenedRuntime(({ H, fnB, fnDec, fnUnwrap }) => {
+    let keyLogic;
+    if (locks) {
+      keyLogic = `const _m=await ${fnUnwrap}(${JSON.stringify(locks)});`;
+    } else {
+      const mask = rb(24);
+      const rot = (rb(1)[0] % 7) + 1;
+      const obf = Array.from(master64).map((x, i) => {
+        const xr = x ^ mask[i % mask.length];
+        return ((xr << rot) | (xr >>> (8 - rot))) & 255;
+      });
+      keyLogic = `const _mk=[${Array.from(mask).join(',')}];const _m=new Uint8Array([${obf.join(',')}].map((v,i)=>(((v>>>${rot})|(v<<(8-${rot})))&255)^_mk[i%${mask.length}]));`;
+    }
+    return `
+      ${keyLogic}
+      const _pt=await ${fnDec}(_m,${metaJson},${fnB}(${H(encRes.ct)}),${H(aad)});
+    `;
+  });
+  return `<div id="${v}" class="aes-v" style="width:100%;display:block;position:relative;aspect-ratio:16/9;background:transparent;margin:0 auto;overflow:hidden;border-radius:10px;"></div><script>${runtime}<\/script>`;
+}
+
+// UI & Eventos
+const modeEl = document.getElementById('mode');
+const ghBox = document.getElementById('ghBox');
+const ghRepoEl = document.getElementById('ghRepo');
+const pagesBaseEl = document.getElementById('pagesBase');
+const pwLabel = document.getElementById('pwLabel');
+const downloadEncBtn = document.getElementById('downloadEncBtn');
+const pushGhBtn = document.getElementById('pushGhBtn');
 const genBtn = document.getElementById('gen');
 const copyBtn = document.getElementById('copy');
 const previewBtn = document.getElementById('previewBtn');
 const outEl = document.getElementById('out');
+const statSize = document.getElementById('statSize');
+const statLayers = document.getElementById('statLayers');
+const outStatus = document.getElementById('outStatus');
 const sandbox = document.getElementById('sandbox');
 const toast = document.getElementById('toast');
 
-function showToast(message) {
-  toast.textContent = message;
-  toast.classList.add('show');
-  setTimeout(() => {
-    toast.classList.remove('show');
-  }, 2500);
+function showToast(msg, type = 'ok') {
+  toast.textContent = msg;
+  toast.className = 'toast show' + (type === 'warn' ? ' warn' : type === 'err' ? ' err' : '');
+  setTimeout(() => toast.classList.remove('show'), 3000);
 }
+
+ghRepoEl.addEventListener('input', () => {
+  const parts = ghRepoEl.value.trim().split('/');
+  if (parts.length === 2 && parts[0] && parts[1]) {
+    const [owner, repo] = parts;
+    pagesBaseEl.value = repo.toLowerCase() === `${owner.toLowerCase()}.github.io`
+      ? `https://${owner}.github.io`
+      : `https://${owner}.github.io/${repo}`;
+  }
+});
+
+modeEl.addEventListener('change', () => {
+  const isGh = modeEl.value === 'gh';
+  ghBox.classList.toggle('active', isGh);
+  downloadEncBtn.style.display = isGh ? 'flex' : 'none';
+  pushGhBtn.style.display = isGh ? 'flex' : 'none';
+  pwLabel.textContent = isGh
+    ? 'VAULT_ARCHIVE_SECRET (Mismo Secret de GitHub)'
+    : 'Entropía / Semilla Maestra';
+});
 
 genBtn.addEventListener('click', async () => {
   const html = document.getElementById('html').value;
   const pw = document.getElementById('pw').value;
-  if (!html || !pw) { showToast('⚠️ Por favor introduce HTML y Contraseña'); return; }
+  const domains = document.getElementById('domains').value;
+  const m = modeEl.value;
+
+  if (m === 'auto' && (!html || !pw)) {
+    showToast('Introduce HTML y Semilla Maestra', 'warn'); return;
+  }
+
   try {
     genBtn.disabled = true;
-    genBtn.textContent = 'Cifrando datos...';
-    const snip = await encryptHtmlAutoExec(html, pw);
+    let snip = '';
+    if (m === 'gh') {
+      const slug = document.getElementById('slug').value.trim();
+      const pagesBase = pagesBaseEl.value.trim();
+      if (!slug || !pagesBase) {
+        showToast('Completa Slug y URL de GitHub Pages (o usuario/repo)', 'warn');
+        return;
+      }
+      snip = generateGitHubPagesBinSnippet(slug, pagesBase);
+      statLayers.textContent = 'Capas: .bin V4BN (3h) + HKDF + AES256 + ChaCha20 + SBox-CBC + AES256';
+      outStatus.textContent = 'GitHub .bin V4';
+    } else {
+      snip = await generateOfflineQuadSnippet(html, pw, domains);
+      statLayers.textContent = 'Capas: Gzip + Pad + HKDF + AES256 + ChaCha20 + SBox-CBC + AES256';
+      outStatus.textContent = 'Offline V4-QUAD';
+    }
     outEl.textContent = snip;
-    showToast('⚡ Snippet autoejecutable generado');
-  } catch(e) {
-    showToast('❌ Error al encriptar');
+    statSize.textContent = new Blob([snip]).size + ' bytes';
+    showToast('Snippet V4-QUAD compilado al máximo');
+  } catch (e) {
+    console.error(e);
+    showToast('Error criptográfico: ' + e.message, 'err');
   } finally {
     genBtn.disabled = false;
-    genBtn.innerHTML = `<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg> Generar Snippet Autoejecutable`;
+  }
+});
+
+downloadEncBtn.addEventListener('click', async () => {
+  const html = document.getElementById('html').value;
+  const pw = document.getElementById('pw').value;
+  const slug = document.getElementById('slug').value.trim();
+  const domains = document.getElementById('domains').value;
+  if (!html || !pw || !slug) {
+    showToast('Necesitas HTML, Slug y VAULT_ARCHIVE_SECRET', 'warn'); return;
+  }
+  const pkg = await buildEncryptedSourcePackage(html, pw, slug, domains);
+  const blob = new Blob([JSON.stringify(pkg, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `${slug}.enc.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast(`Descargado ${slug}.enc.json -> súbelo a vault-sources/`);
+});
+
+pushGhBtn.addEventListener('click', async () => {
+  const html = document.getElementById('html').value;
+  const pw = document.getElementById('pw').value;
+  const slug = document.getElementById('slug').value.trim();
+  const domains = document.getElementById('domains').value;
+  const repo = ghRepoEl.value.trim();
+  const pat = document.getElementById('ghPat').value.trim();
+  if (!html || !pw || !slug || !repo || !pat) {
+    showToast('Completa HTML, VAULT_ARCHIVE_SECRET, Slug, Repo y GitHub PAT', 'warn'); return;
+  }
+  try {
+    pushGhBtn.disabled = true;
+    pushGhBtn.textContent = 'Cifrando y subiendo...';
+    const pkg = await buildEncryptedSourcePackage(html, pw, slug, domains);
+    const contentB64 = btoa(unescape(encodeURIComponent(JSON.stringify(pkg, null, 2))));
+    const apiUrl = `https://api.github.com/repos/${repo}/contents/vault-sources/${slug}.enc.json`;
+    const headers = {
+      'Authorization': `Bearer ${pat}`,
+      'Accept': 'application/vnd.github+json',
+      'Content-Type': 'application/json'
+    };
+    let sha;
+    const check = await fetch(apiUrl, { headers });
+    if (check.ok) { sha = (await check.json()).sha; }
+
+    const putRes = await fetch(apiUrl, {
+      method: 'PUT',
+      headers,
+      body: JSON.stringify({
+        message: `vault: update encrypted source ${slug}`,
+        content: contentB64,
+        ...(sha ? { sha } : {})
+      })
+    });
+    if (!putRes.ok) throw new Error('GitHub API ' + putRes.status);
+    showToast('Subido a vault-sources/ — GitHub Actions ya está rotando el .bin!');
+  } catch (e) {
+    showToast('Error GitHub API: ' + e.message, 'err');
+  } finally {
+    pushGhBtn.disabled = false;
+    pushGhBtn.textContent = 'Subir a GitHub y Rotar';
   }
 });
 
 copyBtn.addEventListener('click', async () => {
   const txt = outEl.textContent;
-  if (!txt || txt.startsWith('//')) { showToast('⚠️ No hay ningún código para copiar'); return; }
-  try {
-    await navigator.clipboard.writeText(txt);
-    showToast('📋 ¡Copiado al portapapeles!');
-  } catch {
-    showToast('❌ Error al copiar, hazlo manualmente');
-  }
+  if (!txt || txt.startsWith('//')) { showToast('Compila un snippet primero', 'warn'); return; }
+  await navigator.clipboard.writeText(txt);
+  showToast('Copiado al portapapeles');
 });
 
 previewBtn.addEventListener('click', () => {
   const snippet = outEl.textContent;
-  if (!snippet || snippet.startsWith('//')) { showToast('⚠️ Genera el snippet primero'); return; }
-  
-  const wrapper = `<!doctype html>
+  if (!snippet || snippet.startsWith('//')) { showToast('Compila un snippet primero', 'warn'); return; }
+  if (document.getElementById('domains').value.trim()) {
+    showToast('Aviso: si el dominio actual no coincide con el bloqueo, se autodestruirá', 'warn');
+  }
+  sandbox.srcdoc = `<!doctype html>
 <html lang="es" style="height:100%;width:100%;margin:0;padding:0;background:transparent;overflow:hidden;">
 <head><meta name="viewport" content="width=device-width,initial-scale=1"></head>
 <body style="margin:0;padding:0;height:100%;width:100%;background:transparent;display:block;">
-  ${snippet}
-</body>
-</html>`;
-  
-  sandbox.srcdoc = wrapper;
-  showToast('👁️ Vista previa renderizada');
+${snippet}
+</body></html>`;
+  showToast('Preview renderizado (mantén DevTools cerrado)');
 });
 </script>
 </body>
