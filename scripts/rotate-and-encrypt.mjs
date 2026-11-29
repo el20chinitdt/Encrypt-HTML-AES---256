@@ -17,6 +17,7 @@ const b64 = (buf) => toUrlSafe(Buffer.from(buf).toString('base64'));
 const unb64 = (str) => new Uint8Array(Buffer.from(str.replace(/-/g, '+').replace(/_/g, '/'), 'base64'));
 const rb = (n) => new Uint8Array(crypto.randomBytes(n));
 
+const cleanSlug = (s) => String(s || '').trim().replace(/\s+/g, '-').replace(/[^a-zA-Z0-9._-]/g, '') || 'player-01';
 const normHost = (d) =>
   String(d || '')
     .trim()
@@ -268,10 +269,10 @@ async function main() {
   let count = 0;
 
   if (fs.existsSync(sourcesDir)) {
-    const files = fs.readdirSync(sourcesDir).filter(f => f.endsWith('.enc.json'));
+    const files = fs.readdirSync(sourcesDir).filter(f => f.endsWith('.enc.json')).sort();
     for (const file of files) {
       const rawPkg = JSON.parse(fs.readFileSync(path.join(sourcesDir, file), 'utf8'));
-      const slug = rawPkg.slug || file.replace(/\.enc\.json$/, '');
+      const slug = cleanSlug(rawPkg.slug || file.replace(/\.enc\.json$/, ''));
       const html = await decryptArchiveSource(rawPkg, file);
       const packed = packPayload(html);
 
