@@ -1,4 +1,4 @@
-name: Rotate Master Key & Deploy Protected Bins (GitHub Pages)
+name: Rotate Master Key & Deploy Protected Bins (V5-HW)
 
 on:
   schedule:
@@ -17,15 +17,19 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages-vault-v4
+  group: pages-vault-v5-hw
   cancel-in-progress: false
 
 jobs:
   build:
+    # Para hardware TPM 2.0 real en el servidor, cambia la línea de abajo a:
+    # runs-on: [self-hosted, linux, tpm2]
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Setup Node.js 22
         uses: actions/setup-node@v4
@@ -36,13 +40,17 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: vault-state
-          key: vault-master-${{ github.run_id }}
+          key: vault-master-v5-${{ github.run_id }}
           restore-keys: |
-            vault-master-
+            vault-master-v5-
 
-      - name: Rotate 512-bit Master Key & Build Protected .bin Payloads
+      - name: Verify Hardware Signatures & Rotate 512-bit Master Key (V5-HW)
         env:
           VAULT_ARCHIVE_SECRET: ${{ secrets.VAULT_ARCHIVE_SECRET }}
+          VAULT_HARDWARE_PUBKEYS: ${{ secrets.VAULT_HARDWARE_PUBKEYS }}
+          VAULT_RP_ID: ${{ vars.VAULT_RP_ID }}
+          VAULT_HW_MODE: ${{ vars.VAULT_HW_MODE }}
+          VAULT_TPM_HANDLE: ${{ vars.VAULT_TPM_HANDLE }}
         run: node scripts/rotate-and-encrypt.mjs
 
       - name: Preservar y Verificar Panel index.html
@@ -50,12 +58,13 @@ jobs:
           mkdir -p public
           if [ -f index.html ]; then cp -f index.html public/index.html; fi
           test -s public/index.html
+          chmod -R a+rX public
 
       - name: Save rotated encrypted master.bin state
         uses: actions/cache/save@v4
         with:
           path: vault-state
-          key: vault-master-${{ github.run_id }}
+          key: vault-master-v5-${{ github.run_id }}
 
       - name: Upload encrypted master.bin backup artifact
         uses: actions/upload-artifact@v4
