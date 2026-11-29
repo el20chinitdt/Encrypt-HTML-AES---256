@@ -393,12 +393,12 @@ footer {
       </div>
 
       <div class="form-group">
-        <label for="domains">Bloqueo Criptográfico de Dominio (Opcional — PBKDF2 150k + Anti-Embed)</label>
-        <input id="domains" type="text" placeholder="ej: midominio.com, www.midominio.com">
+        <label for="domains">Bloqueo Criptográfico de Dominio (Opcional — Normaliza www y lee ancestorOrigins)</label>
+        <input id="domains" type="text" placeholder="ej: el20chinitdt.github.io, isdntek.com, canalesenvivodeargentina.blogspot.com">
       </div>
 
       <div class="lock-banner">
-        <span><strong>Blindaje Máximo Activo:</strong> Sin prompt &bull; Doble binario SHA-256 &bull; Anti-DevTools PC + Trampa 3-ticks móvil &bull; Escudo <code>srcdoc</code>.</span>
+        <span><strong>Blindaje Máximo Activo:</strong> Sin prompt &bull; Doble binario SHA-256 &bull; Anti-DevTools PC + 3-ticks móvil &bull; Escudo <code>srcdoc</code>.</span>
         <button type="button" id="clearSaved" class="clear-link">Borrar datos guardados</button>
       </div>
 
@@ -478,6 +478,9 @@ function utf8ToStdB64(str) {
 }
 function rb(n) { return crypto.getRandomValues(new Uint8Array(n)); }
 function rid(p = '_q') { return p + Array.from(rb(3), b => b.toString(16).padStart(2, '0')).join(''); }
+function normHost(d) {
+  return String(d || '').trim().toLowerCase().replace(/^https?:\/\//, '').split('/')[0].split(':')[0].replace(/^www\./, '');
+}
 
 function chacha20(key32, nonce12, data) {
   const s = new Uint32Array(16);
@@ -596,7 +599,7 @@ async function quadEncrypt(payloadBytes, master64, aadStr) {
 }
 
 async function wrapKeyForDomains(master64, domainsStr) {
-  const list = domainsStr.split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
+  const list = [...new Set(domainsStr.split(',').map(normHost).filter(Boolean))];
   if (!list.length) return null;
   const locks = [];
   for (const dom of list) {
@@ -620,7 +623,7 @@ async function buildEncryptedSourcePackage(html, archiveSecret, slug, domainsStr
     ikm, { name: 'AES-GCM', length: 256 }, false, ['encrypt']
   );
   const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv, additionalData: enc.encode('ARCHIVE|' + slug) }, key, enc.encode(html));
-  const domains = domainsStr.split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
+  const domains = [...new Set(domainsStr.split(',').map(normHost).filter(Boolean))];
   return {
     v: 4,
     slug,
@@ -640,7 +643,7 @@ function buildHardenedRuntime(divId, innerFetchOrKeyLogic) {
   const fnCC = rid('_c');
   const fnSB = rid('_x');
   const fnDec = rid('_d');
-  const fnHost = rid('_h');
+  const fnHosts = rid('_h');
   const fnUnwrap = rid('_u');
   const fnKill = rid('_k');
 
@@ -668,9 +671,6 @@ function buildHardenedRuntime(divId, innerFetchOrKeyLogic) {
       if(e.key===${H('F12')}||(e.ctrlKey&&e.shiftKey&&${H('IJCK')}.includes(_k))||(e.ctrlKey&&${H('USP')}.includes(_k))||(e.metaKey&&e.altKey&&${H('IJCU')}.includes(_k)))_blk(e);
     });
 
-    // Protección multi-capa cero falsos positivos:
-    // 1) En PC (no táctil): detecta DevTools acoplado (>210px)
-    // 2) En PC y Móvil: detecta 3 pausas consecutivas reales de debugger (>600ms x 3)
     const _isTouch=('ontouchstart'in window)||(navigator.maxTouchPoints>0);
     let _dh=0;
     const _iv=setInterval(()=>{
@@ -702,20 +702,28 @@ function buildHardenedRuntime(divId, innerFetchOrKeyLogic) {
       const _d2=${fnCC}(_k2,${fnB}(_p.n2),_d3);
       return new Uint8Array(await crypto.subtle.decrypt({name:${H('AES-GCM')},iv:${fnB}(_p.i1),additionalData:_a},_k1,_d2));
     };
-    const ${fnHost}=()=>{
-      try{if(location.hostname)return location.hostname.toLowerCase();}catch{}
-      try{if(top.location.hostname)return top.location.hostname.toLowerCase();}catch{}
-      try{if(document.referrer)return new URL(document.referrer).hostname.toLowerCase();}catch{}
-      return '';
+
+    const ${fnHosts}=()=>{
+      const _st=new Set();
+      const _add=v=>{try{if(!v)return;const _u=String(v).toLowerCase().replace(/^https?:\\/\\//,'').split('/')[0].split(':')[0].replace(/^www\\./,'');if(_u)_st.add(_u);}catch{}};
+      try{_add(location.hostname);}catch{}
+      try{if(location.ancestorOrigins){for(let i=0;i<location.ancestorOrigins.length;i++)_add(location.ancestorOrigins[i]);}}catch{}
+      try{_add(top.location.hostname);}catch{}
+      try{_add(parent.location.hostname);}catch{}
+      try{if(document.referrer)_add(document.referrer);}catch{}
+      return [..._st];
     };
+
     const ${fnUnwrap}=async(_lk)=>{
-      const _h=${fnHost}(),_te=new TextEncoder();
-      for(const _l of _lk){
-        try{
-          const _ik=await crypto.subtle.importKey(${H('raw')},_te.encode(_h),${H('PBKDF2')},false,[${H('deriveKey')}]);
-          const _wk=await crypto.subtle.deriveKey({name:${H('PBKDF2')},salt:${fnB}(_l.s),iterations:150000,hash:${H('SHA-512')}},_ik,{name:${H('AES-GCM')},length:256},false,[${H('decrypt')}]);
-          return new Uint8Array(await crypto.subtle.decrypt({name:${H('AES-GCM')},iv:${fnB}(_l.i)},_wk,${fnB}(_l.w)));
-        }catch{}
+      const _hs=${fnHosts}(),_te=new TextEncoder();
+      for(const _h of _hs){
+        for(const _l of _lk){
+          try{
+            const _ik=await crypto.subtle.importKey(${H('raw')},_te.encode(_h),${H('PBKDF2')},false,[${H('deriveKey')}]);
+            const _wk=await crypto.subtle.deriveKey({name:${H('PBKDF2')},salt:${fnB}(_l.s),iterations:150000,hash:${H('SHA-512')}},_ik,{name:${H('AES-GCM')},length:256},false,[${H('decrypt')}]);
+            return new Uint8Array(await crypto.subtle.decrypt({name:${H('AES-GCM')},iv:${fnB}(_l.i)},_wk,${fnB}(_l.w)));
+          }catch{}
+        }
       }
       throw 0;
     };
@@ -773,7 +781,7 @@ function generateGitHubPagesBinSnippet(slug, pagesBase) {
     const _ct=_u8.subarray(21+_ml);
 
     const _ctHash=new Uint8Array(await crypto.subtle.digest(${H('SHA-256')},_ct));
-    const _kr=await fetch(${H(cleanBase + '/k/')}+_mt.kt+${H('.bin')} +'?t='+_ep,{cache:${H('no-store')}});
+    const _kr=await fetch(${H(cleanBase + '/k/')}+_mt.kt+${H('.bin')}+'?t='+_ep,{cache:${H('no-store')}});
     if(!_kr.ok)throw 0;
     const _kab=await _kr.arrayBuffer();
     const _kdv=new DataView(_kab),_ku8=new Uint8Array(_kab);
@@ -921,26 +929,6 @@ function compileSnippetOnly() {
   return true;
 }
 
-async function ensurePagesWorkflowMode(repo, headers) {
-  try {
-    const r = await fetch(`https://api.github.com/repos/${repo}/pages`, { headers, cache: 'no-store' });
-    if (r.status === 404) {
-      await fetch(`https://api.github.com/repos/${repo}/pages`, {
-        method: 'POST', headers, body: JSON.stringify({ build_type: 'workflow' })
-      });
-      return;
-    }
-    if (r.ok) {
-      const info = await r.json();
-      if (info.build_type !== 'workflow') {
-        await fetch(`https://api.github.com/repos/${repo}/pages`, {
-          method: 'PUT', headers, body: JSON.stringify({ build_type: 'workflow' })
-        });
-      }
-    }
-  } catch {}
-}
-
 async function diagnoseFailedRun(repo, headers, runId) {
   try {
     const jr = await fetch(`https://api.github.com/repos/${repo}/actions/runs/${runId}/jobs`, { headers, cache: 'no-store' });
@@ -1034,22 +1022,20 @@ publishBtn.addEventListener('click', async () => {
 
   try {
     publishBtn.disabled = true;
-    publishBtn.textContent = '1/4 Preparando Pages...';
-    setStatus('Preparando...', 'working');
+    publishBtn.textContent = '1/3 Cifrando HTML...';
+    setStatus('Cifrando...', 'working');
 
     const headers = {
       'Authorization': `Bearer ${pat}`,
       'Accept': 'application/vnd.github+json',
       'Content-Type': 'application/json'
     };
-    await ensurePagesWorkflowMode(repo, headers);
 
-    publishBtn.textContent = '2/4 Cifrando HTML...';
     const pkg = await buildEncryptedSourcePackage(html, pw, slug, domains);
     const contentB64 = utf8ToStdB64(JSON.stringify(pkg, null, 2));
     const apiUrl = `https://api.github.com/repos/${repo}/contents/vault-sources/${encodeURIComponent(slug)}.enc.json`;
 
-    publishBtn.textContent = '3/4 Subiendo a GitHub...';
+    publishBtn.textContent = '2/3 Subiendo a GitHub...';
     let sha;
     const check = await fetch(apiUrl, { headers, cache: 'no-store' });
     if (check.ok) { sha = (await check.json()).sha; }
@@ -1069,7 +1055,7 @@ publishBtn.addEventListener('click', async () => {
     }
     const putData = await putRes.json();
 
-    publishBtn.textContent = '4/4 Rotando .bin en vivo...';
+    publishBtn.textContent = '3/3 Rotando .bin en vivo...';
     compileSnippetOnly();
     setStatus('Rotando .bin en GitHub...', 'working');
     showToast('Subido! Esperando que GitHub Pages publique...');
@@ -1100,14 +1086,11 @@ previewBtn.addEventListener('click', async () => {
     try {
       const chk = await fetch(url + '?t=' + Date.now(), { cache: 'no-store' });
       if (!chk.ok) {
-        showDiag(`⚠️ El archivo <code>${url}</code> todavía devuelve <b>${chk.status}</b>. Primero asegurate de que "Publicar de Una" termine en ✅ verde.`, false);
+        showDiag(`⚠️ El archivo <code>${url}</code> todavía devuelve <b>${chk.status}</b>. Esperá a que termine el Action en verde.`, false);
         showToast('El .bin aún no existe en Pages (' + chk.status + ')', 'warn');
         return;
       }
     } catch {}
-  }
-  if (domainsEl.value.trim()) {
-    showToast('Aviso: si el dominio actual no coincide, no descifrará', 'warn');
   }
   sandbox.srcdoc = `<!doctype html>
 <html lang="es" style="height:100%;width:100%;margin:0;padding:0;background:transparent;overflow:hidden;">
