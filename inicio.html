@@ -376,7 +376,7 @@ footer {
             <input id="ghRepo" type="text" placeholder="tuusuario/mi-vault">
           </div>
           <div class="form-group">
-            <label for="slug">ID / Slug del .bin (sin espacios mejor)</label>
+            <label for="slug">ID / Slug del .bin</label>
             <input id="slug" type="text" placeholder="ej: tn-4k" value="player-01">
           </div>
         </div>
@@ -398,7 +398,7 @@ footer {
       </div>
 
       <div class="lock-banner">
-        <span><strong>Blindaje Máximo Activo:</strong> Sin prompt &bull; Doble binario SHA-256 &bull; Anti-DevTools PC + 3-ticks móvil &bull; Escudo <code>srcdoc</code>.</span>
+        <span><strong>Blindaje Máximo Activo:</strong> Sin prompt &bull; Auto-Pages seguro &bull; Verificación 200 OK real &bull; Escudo <code>srcdoc</code>.</span>
         <button type="button" id="clearSaved" class="clear-link">Borrar datos guardados</button>
       </div>
 
@@ -478,6 +478,7 @@ function utf8ToStdB64(str) {
 }
 function rb(n) { return crypto.getRandomValues(new Uint8Array(n)); }
 function rid(p = '_q') { return p + Array.from(rb(3), b => b.toString(16).padStart(2, '0')).join(''); }
+function cleanSlug(s) { return String(s || '').trim().replace(/\s+/g, '-').replace(/[^a-zA-Z0-9._-]/g, '') || 'player-01'; }
 function normHost(d) {
   return String(d || '').trim().toLowerCase().replace(/^https?:\/\//, '').split('/')[0].split(':')[0].replace(/^www\./, '');
 }
@@ -675,7 +676,7 @@ function buildHardenedRuntime(divId, innerFetchOrKeyLogic) {
     let _dh=0;
     const _iv=setInterval(()=>{
       if(_locked){clearInterval(_iv);return;}
-      if(!_isTouch){
+      if(!_isTouch&&window.self===window.top){
         try{
           if(Math.abs(window.outerWidth-window.innerWidth)>210||Math.abs(window.outerHeight-window.innerHeight)>210){
             ${fnKill}();return;
@@ -759,12 +760,13 @@ function buildHardenedRuntime(divId, innerFetchOrKeyLogic) {
 }
 
 function getBinUrl(slug, pagesBase) {
-  return `${pagesBase.replace(/\/+$/, '')}/v/${encodeURIComponent(slug)}.bin`;
+  return `${pagesBase.replace(/\/+$/, '')}/v/${encodeURIComponent(cleanSlug(slug))}.bin`;
 }
 
 function generateGitHubPagesBinSnippet(slug, pagesBase) {
+  const safeSlug = cleanSlug(slug);
   const cleanBase = pagesBase.replace(/\/+$/, '');
-  const binUrl = getBinUrl(slug, cleanBase);
+  const binUrl = getBinUrl(safeSlug, cleanBase);
   const v = rid('_v');
 
   const runtime = buildHardenedRuntime(v, ({ H, fnB, fnDec, fnUnwrap }) => `
@@ -788,11 +790,11 @@ function generateGitHubPagesBinSnippet(slug, pagesBase) {
     if(_kdv.getUint32(0)!==0x56344B59||_ku8[4]!==4||_kdv.getUint32(5)!==_ep)throw 0;
     const _kIv=_ku8.subarray(9,21),_kCt=_ku8.subarray(21);
     const _kk=await crypto.subtle.importKey(${H('raw')},_ctHash,${H('AES-GCM')},false,[${H('decrypt')}]);
-    const _kDec=await crypto.subtle.decrypt({name:${H('AES-GCM')},iv:_kIv,additionalData:new TextEncoder().encode(${H('V4KY|')}+_ep+'|'+${H(slug)})},_kk,_kCt);
+    const _kDec=await crypto.subtle.decrypt({name:${H('AES-GCM')},iv:_kIv,additionalData:new TextEncoder().encode(${H('V4KY|')}+_ep+'|'+${H(safeSlug)})},_kk,_kCt);
     const _ko=JSON.parse(new TextDecoder().decode(_kDec));
 
     const _m=(_ko.locks&&_ko.locks.length)?await ${fnUnwrap}(_ko.locks):${fnB}(_ko.ek);
-    const _pt=await ${fnDec}(_m,_mt,_ct,${H('V4|')}+_ep+'|'+_ex+'|'+${H(slug)});
+    const _pt=await ${fnDec}(_m,_mt,_ct,${H('V4|')}+_ep+'|'+_ex+'|'+${H(safeSlug)});
   `);
   return `<div id="${v}" class="aes-v" style="width:100%;display:block;position:relative;aspect-ratio:16/9;background:transparent;margin:0 auto;overflow:hidden;border-radius:10px;"><span style="display:none">.</span></div><script>${runtime}<\/script>`;
 }
@@ -919,7 +921,9 @@ modeEl.addEventListener('change', () => {
 });
 
 function compileSnippetOnly() {
-  const slug = slugEl.value.trim();
+  const slug = cleanSlug(slugEl.value);
+  slugEl.value = slug;
+  saveConfig();
   const pagesBase = pagesBaseEl.value.trim();
   if (!slug || !pagesBase) { showToast('Completa Slug y Repositorio/URL Pages', 'warn'); return false; }
   const snip = generateGitHubPagesBinSnippet(slug, pagesBase);
@@ -941,43 +945,80 @@ async function diagnoseFailedRun(repo, headers, runId) {
     if (stepName.includes('Rotate 512-bit')) {
       return `<strong>Falló en el paso:</strong> <code>${stepName}</code><br>Causa probable: 1) No creaste el Secret <code>VAULT_ARCHIVE_SECRET</code> en Settings, o 2) Quedó un archivo viejo en <code>vault-sources/</code> cifrado con otra clave anterior.`;
     }
-    if (stepName.includes('Pages')) {
-      return `<strong>Falló en el paso:</strong> <code>${stepName}</code><br>Causa probable: En GitHub → <em>Settings → Pages → Source</em> todavía no está en <b>GitHub Actions</b>.`;
-    }
     return `<strong>Falló el paso:</strong> <code>${stepName}</code> (Run #${runId}).`;
   } catch {
     return 'El Action falló en GitHub.';
   }
 }
 
-async function pollGitHubAction(repo, pat, commitSha) {
-  const headers = { 'Authorization': `Bearer ${pat}`, 'Accept': 'application/vnd.github+json' };
+async function waitRunBySha(repo, headers, commitSha) {
   for (let i = 0; i < 35; i++) {
     await new Promise(r => setTimeout(r, 4000));
-    try {
-      const r = await fetch(`https://api.github.com/repos/${repo}/actions/runs?head_sha=${commitSha}&per_page=5`, {
-        headers, cache: 'no-store'
-      });
-      if (!r.ok) continue;
-      const data = await r.json();
-      const run = (data.workflow_runs || [])[0];
-      if (!run) { setStatus('Iniciando Action...', 'working'); continue; }
-      if (run.status !== 'completed') { setStatus('Rotando .bin en GitHub...', 'working'); continue; }
-
-      if (run.conclusion === 'success') {
-        setStatus('✅ Publicado en Pages');
-        showDiag('✅ <strong>¡Todo verde!</strong> Doble binario publicado y rotando cada 3h. Ya podés tocar <b>Interpretar Preview</b> o copiar tu snippet.', true);
-        showToast('✅ ¡Publicado y rotado!');
-      } else {
-        setStatus('❌ Falló Action', 'err');
-        const detail = await diagnoseFailedRun(repo, headers, run.id);
-        showDiag('❌ ' + detail, false);
-        showToast('❌ Falló un paso en GitHub (mirá el cuadro rojo)', 'err');
-      }
-      return;
-    } catch {}
+    const r = await fetch(`https://api.github.com/repos/${repo}/actions/runs?head_sha=${commitSha}&per_page=5`, { headers, cache: 'no-store' });
+    if (!r.ok) continue;
+    const run = ((await r.json()).workflow_runs || [])[0];
+    if (!run) { setStatus('Iniciando Action...', 'working'); continue; }
+    if (run.status !== 'completed') { setStatus('Rotando .bin en GitHub...', 'working'); continue; }
+    return run;
   }
-  setStatus('Subido (Revisar Actions)', 'working');
+  return null;
+}
+
+async function waitDispatchRun(repo, headers, sinceMs) {
+  for (let i = 0; i < 35; i++) {
+    await new Promise(r => setTimeout(r, 4000));
+    const r = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/rotate-vault.yml/runs?event=workflow_dispatch&per_page=5`, { headers, cache: 'no-store' });
+    if (!r.ok) continue;
+    const runs = (await r.json()).workflow_runs || [];
+    const run = runs.find(x => new Date(x.created_at).getTime() >= sinceMs - 15000);
+    if (!run) continue;
+    if (run.status !== 'completed') { setStatus('Desplegando Pages...', 'working'); continue; }
+    return run;
+  }
+  return null;
+}
+
+async function ensurePagesWorkflowAfterGreen(repo, headers) {
+  try {
+    const pr = await fetch(`https://api.github.com/repos/${repo}/pages`, { headers, cache: 'no-store' });
+    let needDispatch = false;
+    if (pr.status === 404) {
+      await fetch(`https://api.github.com/repos/${repo}/pages`, {
+        method: 'POST', headers, body: JSON.stringify({ build_type: 'workflow' })
+      });
+      needDispatch = true;
+    } else if (pr.ok) {
+      const info = await pr.json();
+      if (info.build_type !== 'workflow') {
+        await fetch(`https://api.github.com/repos/${repo}/pages`, {
+          method: 'PUT', headers, body: JSON.stringify({ build_type: 'workflow' })
+        });
+        needDispatch = true;
+      }
+    }
+    if (needDispatch) {
+      setStatus('Activando Pages Actions...', 'working');
+      const repoInfo = await (await fetch(`https://api.github.com/repos/${repo}`, { headers, cache: 'no-store' })).json();
+      const defBranch = repoInfo.default_branch || 'main';
+      const nowMs = Date.now();
+      await fetch(`https://api.github.com/repos/${repo}/actions/workflows/rotate-vault.yml/dispatches`, {
+        method: 'POST', headers, body: JSON.stringify({ ref: defBranch })
+      });
+      await waitDispatchRun(repo, headers, nowMs);
+    }
+  } catch {}
+}
+
+async function waitBinLive(binUrl) {
+  for (let i = 0; i < 12; i++) {
+    try {
+      const chk = await fetch(binUrl + '?t=' + Date.now(), { cache: 'no-store' });
+      if (chk.ok) return true;
+    } catch {}
+    setStatus('Propagando CDN Pages...', 'working');
+    await new Promise(r => setTimeout(r, 3000));
+  }
+  return false;
 }
 
 genBtn.addEventListener('click', async () => {
@@ -1007,7 +1048,8 @@ genBtn.addEventListener('click', async () => {
 publishBtn.addEventListener('click', async () => {
   const html = document.getElementById('html').value;
   const pw = document.getElementById('pw').value;
-  const slug = slugEl.value.trim();
+  const slug = cleanSlug(slugEl.value);
+  slugEl.value = slug;
   const domains = domainsEl.value;
   const repo = ghRepoEl.value.trim();
   const pat = ghPatEl.value.trim();
@@ -1022,7 +1064,7 @@ publishBtn.addEventListener('click', async () => {
 
   try {
     publishBtn.disabled = true;
-    publishBtn.textContent = '1/3 Cifrando HTML...';
+    publishBtn.textContent = '1/4 Cifrando HTML...';
     setStatus('Cifrando...', 'working');
 
     const headers = {
@@ -1035,7 +1077,7 @@ publishBtn.addEventListener('click', async () => {
     const contentB64 = utf8ToStdB64(JSON.stringify(pkg, null, 2));
     const apiUrl = `https://api.github.com/repos/${repo}/contents/vault-sources/${encodeURIComponent(slug)}.enc.json`;
 
-    publishBtn.textContent = '2/3 Subiendo a GitHub...';
+    publishBtn.textContent = '2/4 Subiendo a GitHub...';
     let sha;
     const check = await fetch(apiUrl, { headers, cache: 'no-store' });
     if (check.ok) { sha = (await check.json()).sha; }
@@ -1055,12 +1097,38 @@ publishBtn.addEventListener('click', async () => {
     }
     const putData = await putRes.json();
 
-    publishBtn.textContent = '3/3 Rotando .bin en vivo...';
+    publishBtn.textContent = '3/4 Compilando y rotando...';
     compileSnippetOnly();
     setStatus('Rotando .bin en GitHub...', 'working');
-    showToast('Subido! Esperando que GitHub Pages publique...');
+    showToast('Subido! Esperando confirmación real...');
 
-    await pollGitHubAction(repo, pat, putData.commit.sha);
+    const run = await waitRunBySha(repo, headers, putData.commit.sha);
+    if (!run) {
+      setStatus('Timeout Action', 'working');
+      showDiag('⏳ El Action sigue corriendo en GitHub. Probá Preview en 30 segundos.', false);
+      return;
+    }
+    if (run.conclusion !== 'success') {
+      setStatus('❌ Falló Action', 'err');
+      const detail = await diagnoseFailedRun(repo, headers, run.id);
+      showDiag('❌ ' + detail, false);
+      showToast('❌ Falló un paso en GitHub', 'err');
+      return;
+    }
+
+    publishBtn.textContent = '4/4 Verificando URL .bin...';
+    await ensurePagesWorkflowAfterGreen(repo, headers);
+    const binUrl = getBinUrl(slug, pagesBase);
+    const live = await waitBinLive(binUrl);
+
+    if (live) {
+      setStatus('✅ 200 OK en Pages');
+      showDiag(`✅ <strong>¡Verificado en vivo (200 OK)!</strong> El archivo <code>${binUrl}</code> ya existe y responde bien. Tocá <b>Interpretar Preview</b> o pegalo en tu web.`, true);
+      showToast('✅ ¡Listo y verificado (200 OK)!');
+    } else {
+      setStatus('⚠️ Aún sin 200 OK', 'err');
+      showDiag(`⚠️ El Action salió verde pero <code>${binUrl}</code> sigue dando 404. Revisá que hayas subido los 3 archivos nuevos (<code>rotate-vault.yml</code>, <code>rotate-and-encrypt.mjs</code> e <code>index.html</code>) en la rama principal.`, false);
+    }
   } catch (e) {
     setStatus('Error al publicar', 'err');
     showDiag('❌ ' + e.message, false);
@@ -1082,11 +1150,11 @@ previewBtn.addEventListener('click', async () => {
   const snippet = outEl.textContent;
   if (!snippet || snippet.startsWith('//')) { showToast('Compilá o publicá primero', 'warn'); return; }
   if (modeEl.value === 'gh') {
-    const url = getBinUrl(slugEl.value.trim(), pagesBaseEl.value.trim());
+    const url = getBinUrl(slugEl.value, pagesBaseEl.value.trim());
     try {
       const chk = await fetch(url + '?t=' + Date.now(), { cache: 'no-store' });
       if (!chk.ok) {
-        showDiag(`⚠️ El archivo <code>${url}</code> todavía devuelve <b>${chk.status}</b>. Esperá a que termine el Action en verde.`, false);
+        showDiag(`⚠️ <code>${url}</code> devuelve <b>${chk.status}</b>. Tocá <b>Publicar de Una</b> después de actualizar los 3 archivos en tu repo.`, false);
         showToast('El .bin aún no existe en Pages (' + chk.status + ')', 'warn');
         return;
       }
