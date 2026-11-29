@@ -2,12 +2,13 @@ name: Rotate Master Key & Deploy Protected Bins (GitHub Pages)
 
 on:
   schedule:
-    - cron: '0 */3 * * *' # Rotación automática cada 3 horas
+    - cron: '0 */3 * * *'
   push:
     paths:
       - 'vault-sources/**'
       - 'scripts/rotate-and-encrypt.mjs'
       - '.github/workflows/rotate-vault.yml'
+      - 'index.html'
   workflow_dispatch:
 
 permissions:
@@ -53,7 +54,7 @@ jobs:
           path: vault-state
           key: vault-master-${{ github.run_id }}
 
-      - name: Upload encrypted master.bin backup artifact (Private to repo admins)
+      - name: Upload encrypted master.bin backup artifact
         uses: actions/upload-artifact@v4
         with:
           name: encrypted-master-bin-epoch
@@ -62,6 +63,8 @@ jobs:
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v3
@@ -70,4 +73,13 @@ jobs:
 
       - name: Deploy to GitHub Pages
         id: deployment
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+
+      - name: Wait before retry deploy
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 8
+
+      - name: Retry Deploy to GitHub Pages
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
