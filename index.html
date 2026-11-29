@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Encrypt HTML V4-QUAD // Panel 1-Clic GitHub Vault</title>
+<title>Encrypt HTML V5-HW // Panel Hardware-Bound GitHub Vault</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -43,7 +43,7 @@ header h1 {
   font-size: 28px;
   font-weight: 700;
   letter-spacing: -0.5px;
-  background: linear-gradient(135deg, #fff 0%, #60a5fa 100%);
+  background: linear-gradient(135deg, #fff 0%, #34d399 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -87,9 +87,9 @@ header p { margin: 0; font-size: 13px; color: var(--text-muted); }
   display: inline-block;
   width: 7px;
   height: 7px;
-  background: var(--accent);
+  background: var(--accent-success);
   border-radius: 50%;
-  box-shadow: 0 0 8px var(--accent);
+  box-shadow: 0 0 8px var(--accent-success);
 }
 
 .badge {
@@ -154,12 +154,44 @@ textarea:focus, input:focus, select:focus {
 }
 
 textarea {
-  min-height: 220px;
+  min-height: 200px;
   font-family: 'JetBrains Mono', monospace;
   font-size: 12.5px;
   resize: vertical;
   line-height: 1.55;
 }
+
+.hw-box {
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(16, 185, 129, 0.06);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  margin-bottom: 16px;
+}
+
+.hw-status-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+  font-size: 12.5px;
+}
+
+.hw-pubkey-box {
+  display: none;
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 8px;
+  background: #060911;
+  border: 1px solid rgba(255,255,255,0.08);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: #34d399;
+  word-break: break-all;
+}
+.hw-pubkey-box.show { display: block; }
 
 .gh-box {
   display: none;
@@ -169,7 +201,6 @@ textarea {
   border: 1px dashed rgba(59, 130, 246, 0.4);
   margin-bottom: 16px;
 }
-
 .gh-box.active { display: block; }
 
 .diag-box {
@@ -197,7 +228,7 @@ textarea {
   padding: 10px 14px;
   font-size: 12px;
   color: #a7f3d0;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
   line-height: 1.45;
   display: flex;
   justify-content: space-between;
@@ -228,15 +259,15 @@ textarea {
 
 button {
   flex: 1;
-  min-width: 140px;
-  padding: 12px 16px;
+  min-width: 130px;
+  padding: 11px 14px;
   border-radius: 10px;
   border: 0;
   background: var(--accent);
   color: #fff;
   cursor: pointer;
   font-weight: 600;
-  font-size: 13.5px;
+  font-size: 13px;
   transition: all 0.2s ease;
   display: flex;
   align-items: center;
@@ -246,13 +277,13 @@ button {
 
 button:hover { background: var(--accent-hover); }
 button:disabled { opacity: 0.55; cursor: not-allowed; }
+button.sm { padding: 8px 12px; font-size: 12px; min-width: 110px; }
 
 button.secondary {
   background: transparent;
   border: 1px solid var(--border-color);
   color: var(--text-main);
 }
-
 button.secondary:hover {
   background: var(--bg-input);
   border-color: var(--text-muted);
@@ -260,6 +291,7 @@ button.secondary:hover {
 
 button.success { background: var(--accent-success); }
 button.success:hover { background: #059669; }
+button.warn { background: var(--accent-warn); color: #111; }
 
 pre {
   margin: 0;
@@ -338,15 +370,27 @@ footer {
 
 <div class="container">
   <header>
-    <h1>Encrypt HTML V4-QUAD // Panel 1-Clic GitHub Vault</h1>
-    <p>Doble Binario Rotativo (SHA-256 Bound) + HKDF-SHA512 + AES-256-GCM + ChaCha20 + S-Box CBC + AES-256-GCM</p>
+    <h1>Encrypt HTML V5-HW // Panel Hardware-Bound GitHub Vault</h1>
+    <p>WebAuthn FIDO2 (PRF + Firma ECDSA P-256) + IndexedDB Non-Extractable + 4 Capas AES-NI (GCM / CBC / CTR / GCM)</p>
   </header>
 
   <div class="studio-grid">
     <div class="panel">
       <div class="panel-title">
-        <span>Configuración y Origen</span>
-        <div class="badge">V4-QUAD // BLINDAJE EXTREMO</div>
+        <span>Configuración &amp; Raíz de Hardware</span>
+        <div class="badge" id="hwBadge">Verificando Hardware...</div>
+      </div>
+
+      <div class="hw-box">
+        <div class="hw-status-row">
+          <div id="hwStateText">Comprobando bóveda IndexedDB y llave FIDO2...</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" id="btnRegisterHw" class="sm secondary">Vincular Llave FIDO2 / Passkey</button>
+            <button type="button" id="btnUnlockVault" class="sm warn" style="display:none;">Desbloquear Bóveda</button>
+            <button type="button" id="btnSaveVault" class="sm success">Sellar Config en Bóveda</button>
+          </div>
+        </div>
+        <div id="hwPubBox" class="hw-pubkey-box"></div>
       </div>
 
       <div class="form-group">
@@ -358,8 +402,8 @@ footer {
         <div class="form-group">
           <label for="mode">Modo de Entrega</label>
           <select id="mode">
-            <option value="gh">GitHub Actions + Doble .bin (Rotación 3h)</option>
-            <option value="auto">Autoejecutable Offline Máximo (Sin red)</option>
+            <option value="gh">GitHub Actions + Doble .bin V5-HW (Rotación 3h)</option>
+            <option value="auto">Autoejecutable Offline Máximo V5-HW (Sin red)</option>
           </select>
         </div>
 
@@ -386,26 +430,26 @@ footer {
             <input id="pagesBase" type="url" placeholder="https://tuusuario.github.io/mi-vault">
           </div>
           <div class="form-group" style="margin-bottom:0">
-            <label for="ghPat">GitHub Token (PAT) — Guardado solo en tu PC/celu</label>
-            <input id="ghPat" type="password" placeholder="ghp_... o github_pat_...">
+            <label for="ghPat">GitHub PAT (Sellado en IndexedDB — Nunca localStorage)</label>
+            <input id="ghPat" type="password" autocomplete="new-password" placeholder="ghp_... o github_pat_...">
           </div>
         </div>
       </div>
 
       <div class="form-group">
-        <label for="domains">Bloqueo Criptográfico de Dominio (Opcional — Normaliza www y lee ancestorOrigins)</label>
+        <label for="domains">Bloqueo Criptográfico de Dominio (Opcional — Unwrap No-Extraíble)</label>
         <input id="domains" type="text" placeholder="ej: el20chinitdt.github.io, isdntek.com, canalesenvivodeargentina.blogspot.com">
       </div>
 
       <div class="lock-banner">
-        <span><strong>Blindaje Máximo Activo:</strong> Sin prompt &bull; Auto-rollback anti-404 &bull; Escudo <code>srcdoc</code>.</span>
-        <button type="button" id="clearSaved" class="clear-link">Borrar datos guardados</button>
+        <span><strong>V5-HW:</strong> PAT cifrado en IndexedDB &bull; Firma Hardware ECDSA &bull; Claves <code>extractable:false</code>.</span>
+        <button type="button" id="clearSaved" class="clear-link">Purgar bóveda y llaves</button>
       </div>
 
       <div class="btn-group">
         <button id="publishOneClick" class="success">
           <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          Publicar de Una (Subir + Rotar + Compilar)
+          Firmar con Hardware y Publicar de Una
         </button>
         <button id="gen" class="secondary" style="flex:0.6">Solo Compilar Snippet</button>
       </div>
@@ -420,8 +464,8 @@ footer {
       <div id="diagBox" class="diag-box"></div>
 
       <div class="form-group" style="margin-bottom: 8px;">
-        <label>Snippet Final Autoejecutable (Pegalo en tu web)</label>
-        <pre id="out">// El snippet cifrado V4-QUAD aparecerá aquí...</pre>
+        <label>Snippet Final Autoejecutable V5-HW (Pegalo en tu web)</label>
+        <pre id="out">// El snippet cifrado V5-HW aparecerá aquí...</pre>
         <div class="stats-bar">
           <span id="statSize">0 bytes</span>
           <span id="statLayers">Capas: —</span>
@@ -429,14 +473,9 @@ footer {
       </div>
 
       <div class="btn-group" style="margin-bottom: 14px; margin-top: 8px; flex: 0;">
-        <button id="copy" class="secondary">
-          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
-          Copiar Código
-        </button>
-        <button id="previewBtn" class="secondary">
-          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
-          Interpretar Preview
-        </button>
+        <button id="copy" class="secondary">Copiar Código</button>
+        <button id="copyPubKey" class="secondary" style="display:none;">Copiar PubKey Hardware</button>
+        <button id="previewBtn" class="secondary">Interpretar Preview</button>
       </div>
 
       <label>Entorno Sandbox (Estricto 16:9)</label>
@@ -449,7 +488,7 @@ footer {
   </div>
 
   <footer>
-    Encrypt HTML V4-QUAD &middot; 100% GitHub Actions + Doble Binario Rotativo + Auto-Rollback Anti-404.
+    Encrypt HTML V5-HW &middot; WebAuthn FIDO2 + IndexedDB Non-Extractable + 4 Capas AES-NI + GitHub Actions / TPM 2.0.
   </footer>
 </div>
 
@@ -457,9 +496,17 @@ footer {
 
 <script>
 const enc = new TextEncoder();
-const STORAGE_KEY = 'v4_quad_studio_cfg';
+const dec = new TextDecoder();
+const LEGACY_STORAGE_KEY = 'v4_quad_studio_cfg';
+const IDB_NAME = 'v5_hw_vault_db';
+const IDB_STORE = 'vault';
 
 function toUrlSafe(b64) { return b64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+function fromUrlSafe(str) {
+  let s = String(str || '').replace(/-/g, '+').replace(/_/g, '/');
+  while (s.length % 4) s += '=';
+  return Uint8Array.from(atob(s), c => c.charCodeAt(0));
+}
 function abToB64(buffer) {
   const bytes = new Uint8Array(buffer);
   let bin = '';
@@ -483,65 +530,221 @@ function normHost(d) {
   return String(d || '').trim().toLowerCase().replace(/^https?:\/\//, '').split('/')[0].split(':')[0].replace(/^www\./, '');
 }
 
-function chacha20(key32, nonce12, data) {
-  const s = new Uint32Array(16);
-  s[0] = 0x61707865; s[1] = 0x3320646e; s[2] = 0x79622d32; s[3] = 0x6b206574;
-  for (let i = 0; i < 8; i++) {
-    const o = i * 4;
-    s[4 + i] = key32[o] | (key32[o + 1] << 8) | (key32[o + 2] << 16) | (key32[o + 3] << 24);
+// --- IndexedDB para CryptoKeys no-extraíbles y Bóveda cifrada ---
+function openVaultDb() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(IDB_NAME, 1);
+    req.onupgradeneeded = () => {
+      if (!req.result.objectStoreNames.contains(IDB_STORE)) {
+        req.result.createObjectStore(IDB_STORE);
+      }
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+async function idbGet(key) {
+  const db = await openVaultDb();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(IDB_STORE, 'readonly');
+    const req = tx.objectStore(IDB_STORE).get(key);
+    req.onsuccess = () => resolve(req.result ?? null);
+    req.onerror = () => reject(req.error);
+  });
+}
+async function idbSet(key, val) {
+  const db = await openVaultDb();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(IDB_STORE, 'readwrite');
+    tx.objectStore(IDB_STORE).put(val, key);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+async function idbClear() {
+  const db = await openVaultDb();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(IDB_STORE, 'readwrite');
+    tx.objectStore(IDB_STORE).clear();
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+async function getOrCreateDeviceWrapKey() {
+  let key = await idbGet('device_wrap_key');
+  if (!key) {
+    key = await crypto.subtle.generateKey(
+      { name: 'AES-GCM', length: 256 },
+      false, // NO EXTRAÍBLE: el material crudo nunca sale al heap JS
+      ['encrypt', 'decrypt']
+    );
+    await idbSet('device_wrap_key', key);
   }
-  s[12] = 1;
-  for (let i = 0; i < 3; i++) {
-    const o = i * 4;
-    s[13 + i] = nonce12[o] | (nonce12[o + 1] << 8) | (nonce12[o + 2] << 16) | (nonce12[o + 3] << 24);
+  return key;
+}
+
+// --- WebAuthn FIDO2 (PRF + Firma ECDSA P-256) ---
+let cachedHwCred = null;
+let cachedPrfSecret = null; // 32 bytes transitorios mientras la sesión está desbloqueada
+
+function canUseWebAuthn() {
+  return Boolean(window.isSecureContext && navigator.credentials && window.PublicKeyCredential && location.protocol !== 'file:');
+}
+
+async function registerHardwareKey() {
+  if (!canUseWebAuthn()) {
+    throw new Error('WebAuthn requiere HTTPS (tu GitHub Pages) o localhost.');
   }
-  const out = new Uint8Array(data.length);
-  const x = new Uint32Array(16);
-  const blk = new Uint8Array(64);
-  const qr = (a, b, c, d) => {
-    x[a] = (x[a] + x[b]) | 0; x[d] ^= x[a]; x[d] = (x[d] << 16) | (x[d] >>> 16);
-    x[c] = (x[c] + x[d]) | 0; x[b] ^= x[c]; x[b] = (x[b] << 12) | (x[b] >>> 20);
-    x[a] = (x[a] + x[b]) | 0; x[d] ^= x[a]; x[d] = (x[d] << 8) | (x[d] >>> 24);
-    x[c] = (x[c] + x[d]) | 0; x[b] ^= x[c]; x[b] = (x[b] << 7) | (x[b] >>> 25);
+  const prfSalt = rb(32);
+  const cred = await navigator.credentials.create({
+    publicKey: {
+      challenge: rb(32),
+      rp: { name: 'Vault V5-HW Studio', id: location.hostname },
+      user: {
+        id: rb(16),
+        name: 'vault-admin-hw',
+        displayName: 'Vault Admin (Hardware)'
+      },
+      pubKeyCredParams: [{ alg: -7, type: 'public-key' }], // ES256 (P-256)
+      authenticatorSelection: {
+        residentKey: 'preferred',
+        userVerification: 'required'
+      },
+      timeout: 60000,
+      extensions: { prf: {} }
+    }
+  });
+  if (!cred || typeof cred.response.getPublicKey !== 'function') {
+    throw new Error('Tu navegador no expone getPublicKey() para WebAuthn.');
+  }
+  const spki = cred.response.getPublicKey();
+  if (!spki) throw new Error('El autenticador no devolvió clave pública SPKI.');
+
+  const ext = cred.getClientExtensionResults?.() || {};
+  const hwCred = {
+    credId: abToB64(cred.rawId),
+    spkiB64: abToB64(spki),
+    rpId: location.hostname,
+    prfSaltB64: abToB64(prfSalt),
+    prfReported: Boolean(ext.prf?.enabled),
+    createdAt: new Date().toISOString()
   };
-  for (let off = 0; off < data.length; off += 64) {
-    x.set(s);
-    for (let r = 0; r < 10; r++) {
-      qr(0,4,8,12); qr(1,5,9,13); qr(2,6,10,14); qr(3,7,11,15);
-      qr(0,5,10,15); qr(1,6,11,12); qr(2,7,8,13); qr(3,4,9,14);
-    }
-    for (let i = 0; i < 16; i++) {
-      const v = (x[i] + s[i]) | 0;
-      blk[i*4] = v & 255; blk[i*4+1] = (v >>> 8) & 255;
-      blk[i*4+2] = (v >>> 16) & 255; blk[i*4+3] = (v >>> 24) & 255;
-    }
-    s[12] = (s[12] + 1) | 0;
-    const lim = Math.min(64, data.length - off);
-    for (let i = 0; i < lim; i++) out[off + i] = data[off + i] ^ blk[i];
-  }
-  return out;
+  await idbSet('hw_cred', hwCred);
+  cachedHwCred = hwCred;
+  return hwCred;
 }
 
-function sboxCbcEncrypt(key32, sNonce12, data) {
-  const prng = chacha20(key32, sNonce12, new Uint8Array(513));
-  const sbox = new Uint8Array(256);
-  for (let i = 0; i < 256; i++) sbox[i] = i;
-  for (let i = 255; i > 0; i--) {
-    const j = ((prng[i * 2] << 8) | prng[i * 2 + 1]) % (i + 1);
-    const t = sbox[i]; sbox[i] = sbox[j]; sbox[j] = t;
+async function signWithHardwareKey(challengeBytes, requestPrf = false) {
+  if (!cachedHwCred) throw new Error('No hay llave de hardware vinculada.');
+  if (!canUseWebAuthn()) throw new Error('WebAuthn requiere contexto HTTPS/localhost.');
+
+  const extensions = {};
+  if (requestPrf && cachedHwCred.prfSaltB64) {
+    extensions.prf = { eval: { first: fromUrlSafe(cachedHwCred.prfSaltB64) } };
   }
-  const rot = (prng[0] % 7) + 1;
-  let prev = prng[512];
-  const out = new Uint8Array(data.length);
-  for (let i = 0; i < data.length; i++) {
-    const s = sbox[(data[i] ^ prev) & 255];
-    const c = ((s << rot) | (s >>> (8 - rot))) & 255;
-    out[i] = c;
-    prev = c;
+  const assertion = await navigator.credentials.get({
+    publicKey: {
+      challenge: challengeBytes,
+      rpId: cachedHwCred.rpId || location.hostname,
+      allowCredentials: [{ type: 'public-key', id: fromUrlSafe(cachedHwCred.credId) }],
+      userVerification: 'required',
+      timeout: 60000,
+      extensions
+    }
+  });
+  const extOut = assertion.getClientExtensionResults?.() || {};
+  const prfFirst = extOut.prf?.results?.first;
+  if (prfFirst) {
+    cachedPrfSecret = new Uint8Array(prfFirst);
   }
-  return out;
+  return {
+    credId: cachedHwCred.credId,
+    rpId: cachedHwCred.rpId || location.hostname,
+    clientDataJSON: abToB64(assertion.response.clientDataJSON),
+    authenticatorData: abToB64(assertion.response.authenticatorData),
+    signature: abToB64(assertion.response.signature),
+    prfBytes: prfFirst ? new Uint8Array(prfFirst) : null
+  };
 }
 
+async function sealVaultInIdb(payloadObj) {
+  const deviceKey = await getOrCreateDeviceWrapKey();
+  const ivDev = rb(12);
+  const jsonBytes = enc.encode(JSON.stringify(payloadObj));
+
+  // Capa 1: si hay secreto PRF de hardware, ciframos primero con PRF-HKDF
+  let innerData = jsonBytes;
+  let prfIvB64 = null;
+  let sealedWithPrf = false;
+
+  if (cachedHwCred) {
+    if (!cachedPrfSecret) {
+      const res = await signWithHardwareKey(rb(32), true);
+      if (res.prfBytes) cachedPrfSecret = res.prfBytes;
+    }
+    if (cachedPrfSecret) {
+      const ikm = await crypto.subtle.importKey('raw', cachedPrfSecret, 'HKDF', false, ['deriveKey']);
+      const prfKey = await crypto.subtle.deriveKey(
+        { name: 'HKDF', hash: 'SHA-512', salt: fromUrlSafe(cachedHwCred.prfSaltB64), info: enc.encode('V5-HW-IDB-SEAL') },
+        ikm, { name: 'AES-GCM', length: 256 }, false, ['encrypt']
+      );
+      const prfIv = rb(12);
+      innerData = new Uint8Array(await crypto.subtle.encrypt(
+        { name: 'AES-GCM', iv: prfIv, additionalData: enc.encode('V5-PRF-VAULT') },
+        prfKey, jsonBytes
+      ));
+      prfIvB64 = abToB64(prfIv);
+      sealedWithPrf = true;
+    }
+  }
+
+  // Capa 2: ciframos SIEMPRE con la CryptoKey no-extraíble almacenada en IndexedDB
+  const devCt = new Uint8Array(await crypto.subtle.encrypt(
+    { name: 'AES-GCM', iv: ivDev, additionalData: enc.encode('V5-DEV-VAULT') },
+    deviceKey, innerData
+  ));
+
+  await idbSet('sealed_cfg', {
+    v: 5,
+    sealedWithPrf,
+    prfIvB64,
+    ivDevB64: abToB64(ivDev),
+    ctB64: abToB64(devCt),
+    savedAt: new Date().toISOString()
+  });
+  try { localStorage.removeItem(LEGACY_STORAGE_KEY); } catch {}
+}
+
+async function unsealVaultFromIdb() {
+  const rec = await idbGet('sealed_cfg');
+  if (!rec) return null;
+  const deviceKey = await getOrCreateDeviceWrapKey();
+  let plainBytes = new Uint8Array(await crypto.subtle.decrypt(
+    { name: 'AES-GCM', iv: fromUrlSafe(rec.ivDevB64), additionalData: enc.encode('V5-DEV-VAULT') },
+    deviceKey, fromUrlSafe(rec.ctB64)
+  ));
+
+  if (rec.sealedWithPrf) {
+    if (!cachedHwCred) throw new Error('Falta la credencial WebAuthn para abrir la bóveda.');
+    if (!cachedPrfSecret) {
+      const res = await signWithHardwareKey(rb(32), true);
+      if (!res.prfBytes) throw new Error('El autenticador no devolvió el secreto PRF esperado.');
+    }
+    const ikm = await crypto.subtle.importKey('raw', cachedPrfSecret, 'HKDF', false, ['deriveKey']);
+    const prfKey = await crypto.subtle.deriveKey(
+      { name: 'HKDF', hash: 'SHA-512', salt: fromUrlSafe(cachedHwCred.prfSaltB64), info: enc.encode('V5-HW-IDB-SEAL') },
+      ikm, { name: 'AES-GCM', length: 256 }, false, ['decrypt']
+    );
+    plainBytes = new Uint8Array(await crypto.subtle.decrypt(
+      { name: 'AES-GCM', iv: fromUrlSafe(rec.prfIvB64), additionalData: enc.encode('V5-PRF-VAULT') },
+      prfKey, plainBytes
+    ));
+  }
+  return JSON.parse(dec.decode(plainBytes));
+}
+
+// --- Criptografía V5-HW (4 Capas Aceleradas por Silicio + Claves No-Extraíbles) ---
 async function packPayload(html) {
   const raw = enc.encode(html);
   let gz;
@@ -566,37 +769,32 @@ async function packPayload(html) {
   return out;
 }
 
-async function deriveQuadKeys(master64, salt32) {
-  const ikm = await crypto.subtle.importKey('raw', master64, 'HKDF', false, ['deriveBits']);
-  const bits = await crypto.subtle.deriveBits(
-    { name: 'HKDF', hash: 'SHA-512', salt: salt32, info: enc.encode('ENC-V4-QUAD') },
-    ikm, 128 * 8
+async function deriveQuadHwKeys(ikmKey, salt32, usage) {
+  const d = (info, alg) => crypto.subtle.deriveKey(
+    { name: 'HKDF', hash: 'SHA-512', salt: salt32, info: enc.encode(info) },
+    ikmKey, { name: alg, length: 256 }, false, [usage]
   );
-  const bytes = new Uint8Array(bits);
-  return {
-    k1: bytes.subarray(0, 32),
-    k2: bytes.subarray(32, 64),
-    k3: bytes.subarray(64, 96),
-    k4: bytes.subarray(96, 128)
-  };
+  const [k1, k2, k3, k4] = await Promise.all([
+    d('V5-L1-GCM', 'AES-GCM'),
+    d('V5-L2-CBC', 'AES-CBC'),
+    d('V5-L3-CTR', 'AES-CTR'),
+    d('V5-L4-GCM', 'AES-GCM')
+  ]);
+  return { k1, k2, k3, k4 };
 }
 
-async function quadEncrypt(payloadBytes, master64, aadStr) {
+async function quadEncryptHw(payloadBytes, ikmKey, aadStr) {
   const salt = rb(32);
-  const { k1, k2, k3, k4 } = await deriveQuadKeys(master64, salt);
-  const iv1 = rb(12), n2 = rb(12), sn = rb(12), iv4 = rb(12);
+  const { k1, k2, k3, k4 } = await deriveQuadHwKeys(ikmKey, salt, 'encrypt');
+  const i1 = rb(12), i2 = rb(16), c3 = rb(16), i4 = rb(12);
   const aad = enc.encode(aadStr);
 
-  const key1 = await crypto.subtle.importKey('raw', k1, 'AES-GCM', false, ['encrypt']);
-  const ct1 = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv1, additionalData: aad }, key1, payloadBytes));
+  const ct1 = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: i1, additionalData: aad }, k1, payloadBytes);
+  const ct2 = await crypto.subtle.encrypt({ name: 'AES-CBC', iv: i2 }, k2, ct1);
+  const ct3 = await crypto.subtle.encrypt({ name: 'AES-CTR', counter: c3, length: 64 }, k3, ct2);
+  const ct4 = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: i4, additionalData: aad }, k4, ct3);
 
-  const ct2 = chacha20(k2, n2, ct1);
-  const ct3 = sboxCbcEncrypt(k3, sn, ct2);
-
-  const key4 = await crypto.subtle.importKey('raw', k4, 'AES-GCM', false, ['encrypt']);
-  const ct4 = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv4, additionalData: aad }, key4, ct3));
-
-  return { s: abToB64(salt), i1: abToB64(iv1), n2: abToB64(n2), sn: abToB64(sn), i4: abToB64(iv4), ct: abToB64(ct4) };
+  return { s: abToB64(salt), i1: abToB64(i1), i2: abToB64(i2), c3: abToB64(c3), i4: abToB64(i4), ct: abToB64(ct4) };
 }
 
 async function wrapKeyForDomains(master64, domainsStr) {
@@ -625,8 +823,8 @@ async function buildEncryptedSourcePackage(html, archiveSecret, slug, domainsStr
   );
   const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv, additionalData: enc.encode('ARCHIVE|' + slug) }, key, enc.encode(html));
   const domains = [...new Set(domainsStr.split(',').map(normHost).filter(Boolean))];
-  return {
-    v: 4,
+  const pkg = {
+    v: 5,
     slug,
     domains,
     salt: abToB64(salt),
@@ -634,6 +832,20 @@ async function buildEncryptedSourcePackage(html, archiveSecret, slug, domainsStr
     ct: abToB64(ct),
     updatedAt: new Date().toISOString()
   };
+
+  if (cachedHwCred) {
+    const canonical = `${pkg.v}|${pkg.slug}|${pkg.ct}|${pkg.updatedAt}`;
+    const challenge = new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode(canonical)));
+    const sigRes = await signWithHardwareKey(challenge, false);
+    pkg.hwSig = {
+      credId: sigRes.credId,
+      rpId: sigRes.rpId,
+      clientDataJSON: sigRes.clientDataJSON,
+      authenticatorData: sigRes.authenticatorData,
+      signature: sigRes.signature
+    };
+  }
+  return pkg;
 }
 
 function buildHardenedRuntime(divId, innerFetchOrKeyLogic) {
@@ -641,8 +853,6 @@ function buildHardenedRuntime(divId, innerFetchOrKeyLogic) {
   const prime = [3, 5, 7, 11, 13][rb(1)[0] % 5];
   const fnS = rid('_s');
   const fnB = rid('_b');
-  const fnCC = rid('_c');
-  const fnSB = rid('_x');
   const fnDec = rid('_d');
   const fnHosts = rid('_h');
   const fnUnwrap = rid('_u');
@@ -689,18 +899,18 @@ function buildHardenedRuntime(divId, innerFetchOrKeyLogic) {
     },1600);
 
     const ${fnB}=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
-    const ${fnCC}=(k,n,d)=>{const s=new Uint32Array(16),x=new Uint32Array(16),b=new Uint8Array(64),o=new Uint8Array(d.length);s[0]=0x61707865;s[1]=0x3320646e;s[2]=0x79622d32;s[3]=0x6b206574;for(let i=0;i<8;i++)s[4+i]=k[i*4]|k[i*4+1]<<8|k[i*4+2]<<16|k[i*4+3]<<24;s[12]=1;for(let i=0;i<3;i++)s[13+i]=n[i*4]|n[i*4+1]<<8|n[i*4+2]<<16|n[i*4+3]<<24;const q=(a,B,c,D)=>{x[a]=(x[a]+x[B])|0;x[D]^=x[a];x[D]=x[D]<<16|x[D]>>>16;x[c]=(x[c]+x[D])|0;x[B]^=x[c];x[B]=x[B]<<12|x[B]>>>20;x[a]=(x[a]+x[B])|0;x[D]^=x[a];x[D]=x[D]<<8|x[D]>>>24;x[c]=(x[c]+x[D])|0;x[B]^=x[c];x[B]=x[B]<<7|x[B]>>>25;};for(let f=0;f<d.length;f+=64){x.set(s);for(let r=0;r<10;r++){q(0,4,8,12);q(1,5,9,13);q(2,6,10,14);q(3,7,11,15);q(0,5,10,15);q(1,6,11,12);q(2,7,8,13);q(3,4,9,14);}for(let i=0;i<16;i++){const v=(x[i]+s[i])|0;b[i*4]=v&255;b[i*4+1]=v>>>8&255;b[i*4+2]=v>>>16&255;b[i*4+3]=v>>>24&255;}s[12]=(s[12]+1)|0;for(let i=0;i<Math.min(64,d.length-f);i++)o[f+i]=d[f+i]^b[i];}return o;};
-    const ${fnSB}=(k,n,d)=>{const p=${fnCC}(k,n,new Uint8Array(513)),sb=new Uint8Array(256),iv=new Uint8Array(256);for(let i=0;i<256;i++)sb[i]=i;for(let i=255;i>0;i--){const j=((p[i*2]<<8)|p[i*2+1])%(i+1),t=sb[i];sb[i]=sb[j];sb[j]=t;}for(let i=0;i<256;i++)iv[sb[i]]=i;const r=(p[0]%7)+1;let pv=p[512];const o=new Uint8Array(d.length);for(let i=0;i<d.length;i++){const c=d[i],s=((c>>>r)|(c<<(8-r)))&255;o[i]=iv[s]^pv;pv=c;}return o;};
     const ${fnDec}=async(_m,_p,_ct,_aad)=>{
-      const _ik=await crypto.subtle.importKey(${H('raw')},_m,${H('HKDF')},false,[${H('deriveBits')}]);
-      const _bt=new Uint8Array(await crypto.subtle.deriveBits({name:${H('HKDF')},hash:${H('SHA-512')},salt:${fnB}(_p.s),info:new TextEncoder().encode(${H('ENC-V4-QUAD')})},_ik,1024));
-      const _k1=await crypto.subtle.importKey(${H('raw')},_bt.subarray(0,32),${H('AES-GCM')},false,[${H('decrypt')}]);
-      const _k2=_bt.subarray(32,64),_k3=_bt.subarray(64,96);
-      const _k4=await crypto.subtle.importKey(${H('raw')},_bt.subarray(96,128),${H('AES-GCM')},false,[${H('decrypt')}]);
-      const _a=new TextEncoder().encode(_aad);
-      const _d4=new Uint8Array(await crypto.subtle.decrypt({name:${H('AES-GCM')},iv:${fnB}(_p.i4),additionalData:_a},_k4,_ct));
-      const _d3=${fnSB}(_k3,${fnB}(_p.sn),_d4);
-      const _d2=${fnCC}(_k2,${fnB}(_p.n2),_d3);
+      const _s=${fnB}(_p.s),_te=new TextEncoder(),_a=_te.encode(_aad);
+      const _dr=(inf,alg)=>crypto.subtle.deriveKey({name:${H('HKDF')},hash:${H('SHA-512')},salt:_s,info:_te.encode(inf)},_m,{name:alg,length:256},false,[${H('decrypt')}]);
+      const [_k1,_k2,_k3,_k4]=await Promise.all([
+        _dr(${H('V5-L1-GCM')},${H('AES-GCM')}),
+        _dr(${H('V5-L2-CBC')},${H('AES-CBC')}),
+        _dr(${H('V5-L3-CTR')},${H('AES-CTR')}),
+        _dr(${H('V5-L4-GCM')},${H('AES-GCM')})
+      ]);
+      const _d4=await crypto.subtle.decrypt({name:${H('AES-GCM')},iv:${fnB}(_p.i4),additionalData:_a},_k4,_ct);
+      const _d3=await crypto.subtle.decrypt({name:${H('AES-CTR')},counter:${fnB}(_p.c3),length:64},_k3,_d4);
+      const _d2=await crypto.subtle.decrypt({name:${H('AES-CBC')},iv:${fnB}(_p.i2)},_k2,_d3);
       return new Uint8Array(await crypto.subtle.decrypt({name:${H('AES-GCM')},iv:${fnB}(_p.i1),additionalData:_a},_k1,_d2));
     };
 
@@ -721,8 +931,8 @@ function buildHardenedRuntime(divId, innerFetchOrKeyLogic) {
         for(const _l of _lk){
           try{
             const _ik=await crypto.subtle.importKey(${H('raw')},_te.encode(_h),${H('PBKDF2')},false,[${H('deriveKey')}]);
-            const _wk=await crypto.subtle.deriveKey({name:${H('PBKDF2')},salt:${fnB}(_l.s),iterations:150000,hash:${H('SHA-512')}},_ik,{name:${H('AES-GCM')},length:256},false,[${H('decrypt')}]);
-            return new Uint8Array(await crypto.subtle.decrypt({name:${H('AES-GCM')},iv:${fnB}(_l.i)},_wk,${fnB}(_l.w)));
+            const _wk=await crypto.subtle.deriveKey({name:${H('PBKDF2')},salt:${fnB}(_l.s),iterations:150000,hash:${H('SHA-512')}},_ik,{name:${H('AES-GCM')},length:256},false,[${H('unwrapKey')}]);
+            return await crypto.subtle.unwrapKey(${H('raw')},${fnB}(_l.w),_wk,{name:${H('AES-GCM')},iv:${fnB}(_l.i)},${H('HKDF')},false,[${H('deriveKey')}]);
           }catch{}
         }
       }
@@ -774,7 +984,7 @@ function generateGitHubPagesBinSnippet(slug, pagesBase) {
     if(!_rs.ok)throw 0;
     const _ab=await _rs.arrayBuffer();
     const _dv=new DataView(_ab),_u8=new Uint8Array(_ab);
-    if(_dv.getUint32(0)!==0x5634424E||_u8[4]!==4)throw 0;
+    if(_dv.getUint32(0)!==0x56354857||_u8[4]!==5)throw 0;
     const _ep=_dv.getUint32(5);
     const _ex=_dv.getFloat64(9);
     if(Date.now()>_ex)throw 0;
@@ -787,31 +997,40 @@ function generateGitHubPagesBinSnippet(slug, pagesBase) {
     if(!_kr.ok)throw 0;
     const _kab=await _kr.arrayBuffer();
     const _kdv=new DataView(_kab),_ku8=new Uint8Array(_kab);
-    if(_kdv.getUint32(0)!==0x56344B59||_ku8[4]!==4||_kdv.getUint32(5)!==_ep)throw 0;
+    if(_kdv.getUint32(0)!==0x56354B59||_ku8[4]!==5||_kdv.getUint32(5)!==_ep)throw 0;
     const _kIv=_ku8.subarray(9,21),_kCt=_ku8.subarray(21);
     const _kk=await crypto.subtle.importKey(${H('raw')},_ctHash,${H('AES-GCM')},false,[${H('decrypt')}]);
-    const _kDec=await crypto.subtle.decrypt({name:${H('AES-GCM')},iv:_kIv,additionalData:new TextEncoder().encode(${H('V4KY|')}+_ep+'|'+${H(safeSlug)})},_kk,_kCt);
+    const _kDec=await crypto.subtle.decrypt({name:${H('AES-GCM')},iv:_kIv,additionalData:new TextEncoder().encode(${H('V5KY|')}+_ep+'|'+${H(safeSlug)})},_kk,_kCt);
     const _ko=JSON.parse(new TextDecoder().decode(_kDec));
 
-    const _m=(_ko.locks&&_ko.locks.length)?await ${fnUnwrap}(_ko.locks):${fnB}(_ko.ek);
-    const _pt=await ${fnDec}(_m,_mt,_ct,${H('V4|')}+_ep+'|'+_ex+'|'+${H(safeSlug)});
+    let _m;
+    if(_ko.locks&&_ko.locks.length){
+      _m=await ${fnUnwrap}(_ko.locks);
+    }else{
+      const _rb=${fnB}(_ko.ek);
+      _m=await crypto.subtle.importKey(${H('raw')},_rb,${H('HKDF')},false,[${H('deriveKey')}]);
+      _rb.fill(0);
+    }
+    const _pt=await ${fnDec}(_m,_mt,_ct,${H('V5|')}+_ep+'|'+_ex+'|'+${H(safeSlug)});
   `);
   return `<div id="${v}" class="aes-v" style="width:100%;display:block;position:relative;aspect-ratio:16/9;background:transparent;margin:0 auto;overflow:hidden;border-radius:10px;"><span style="display:none">.</span></div><script>${runtime}<\/script>`;
 }
 
-async function generateOfflineQuadSnippet(html, pw, domainsStr) {
+async function generateOfflineHwSnippet(html, pw, domainsStr) {
   const payload = await packPayload(html);
   const masterSeed = await crypto.subtle.digest('SHA-512', enc.encode(pw + '|' + abToB64(rb(24))));
   const master64 = new Uint8Array(masterSeed);
-  const aad = 'OFFLINE-V4|' + abToB64(rb(8));
-  const encRes = await quadEncrypt(payload, master64, aad);
+  const ikmKey = await crypto.subtle.importKey('raw', master64, 'HKDF', false, ['deriveKey']);
+  const aad = 'OFFLINE-V5|' + abToB64(rb(8));
+  const encRes = await quadEncryptHw(payload, ikmKey, aad);
   const locks = await wrapKeyForDomains(master64, domainsStr);
-  const metaJson = JSON.stringify({ s: encRes.s, i1: encRes.i1, n2: encRes.n2, sn: encRes.sn, i4: encRes.i4 });
+  const metaJson = JSON.stringify({ s: encRes.s, i1: encRes.i1, i2: encRes.i2, c3: encRes.c3, i4: encRes.i4 });
 
   const v = rid('_o');
   const runtime = buildHardenedRuntime(v, ({ H, fnB, fnDec, fnUnwrap }) => {
     let keyLogic;
     if (locks) {
+      master64.fill(0);
       keyLogic = `const _m=await ${fnUnwrap}(${JSON.stringify(locks)});`;
     } else {
       const mask = rb(24);
@@ -820,7 +1039,8 @@ async function generateOfflineQuadSnippet(html, pw, domainsStr) {
         const xr = x ^ mask[i % mask.length];
         return ((xr << rot) | (xr >>> (8 - rot))) & 255;
       });
-      keyLogic = `const _mk=[${Array.from(mask).join(',')}];const _m=new Uint8Array([${obf.join(',')}].map((v,i)=>(((v>>>${rot})|(v<<(8-${rot})))&255)^_mk[i%${mask.length}]));`;
+      master64.fill(0);
+      keyLogic = `const _mk=[${Array.from(mask).join(',')}];const _rb=new Uint8Array([${obf.join(',')}].map((v,i)=>(((v>>>${rot})|(v<<(8-${rot})))&255)^_mk[i%${mask.length}]));const _m=await crypto.subtle.importKey(${H('raw')},_rb,${H('HKDF')},false,[${H('deriveKey')}]);_rb.fill(0);`;
     }
     return `
       ${keyLogic}
@@ -837,13 +1057,21 @@ const ghRepoEl = document.getElementById('ghRepo');
 const pagesBaseEl = document.getElementById('pagesBase');
 const slugEl = document.getElementById('slug');
 const ghPatEl = document.getElementById('ghPat');
+const pwEl = document.getElementById('pw');
 const domainsEl = document.getElementById('domains');
 const pwLabel = document.getElementById('pwLabel');
 const publishBtn = document.getElementById('publishOneClick');
 const genBtn = document.getElementById('gen');
 const copyBtn = document.getElementById('copy');
+const copyPubKeyBtn = document.getElementById('copyPubKey');
 const previewBtn = document.getElementById('previewBtn');
 const clearSavedBtn = document.getElementById('clearSaved');
+const btnRegisterHw = document.getElementById('btnRegisterHw');
+const btnUnlockVault = document.getElementById('btnUnlockVault');
+const btnSaveVault = document.getElementById('btnSaveVault');
+const hwBadge = document.getElementById('hwBadge');
+const hwStateText = document.getElementById('hwStateText');
+const hwPubBox = document.getElementById('hwPubBox');
 const outEl = document.getElementById('out');
 const diagBox = document.getElementById('diagBox');
 const statSize = document.getElementById('statSize');
@@ -857,42 +1085,134 @@ function showToast(msg, type = 'ok') {
   toast.className = 'toast show' + (type === 'warn' ? ' warn' : type === 'err' ? ' err' : '');
   setTimeout(() => toast.classList.remove('show'), 3500);
 }
-
 function setStatus(text, style = '') {
   outStatus.textContent = text;
   outStatus.className = 'badge' + (style ? ' ' + style : '');
 }
-
 function showDiag(htmlMsg, isOk = false) {
   if (!htmlMsg) { diagBox.className = 'diag-box'; diagBox.innerHTML = ''; return; }
   diagBox.innerHTML = htmlMsg;
   diagBox.className = 'diag-box show' + (isOk ? ' ok' : '');
 }
 
-function saveConfig() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify({
+function renderHwUi(sealedRec) {
+  if (cachedHwCred) {
+    hwBadge.textContent = cachedHwCred.prfReported ? 'HARDWARE FIDO2 + PRF' : 'HARDWARE FIDO2 (ECDSA)';
+    hwBadge.className = 'badge';
+    hwStateText.innerHTML = `<strong>Llave vinculada:</strong> <code>${cachedHwCred.credId.slice(0, 14)}...</code> (${cachedHwCred.rpId})`;
+    hwPubBox.innerHTML = `<strong>Secret para GitHub Actions (<code>VAULT_HARDWARE_PUBKEYS</code>):</strong><br>${cachedHwCred.spkiB64}`;
+    hwPubBox.classList.add('show');
+    copyPubKeyBtn.style.display = 'flex';
+  } else if (canUseWebAuthn()) {
+    hwBadge.textContent = 'SOLO IDB NO-EXTRAÍBLE';
+    hwBadge.className = 'badge working';
+    hwStateText.textContent = 'Sin llave física FIDO2 vinculada. Vinculá YubiKey / Touch ID / Passkey para firma y PRF por hardware.';
+    hwPubBox.classList.remove('show');
+    copyPubKeyBtn.style.display = 'none';
+  } else {
+    hwBadge.textContent = 'SIN HTTPS (FILE://)';
+    hwBadge.className = 'badge err';
+    hwStateText.textContent = 'Abrí el panel en HTTPS (GitHub Pages) para habilitar WebAuthn Hardware. Se usa IndexedDB no-extraíble.';
+    hwPubBox.classList.remove('show');
+    copyPubKeyBtn.style.display = 'none';
+  }
+  btnUnlockVault.style.display = sealedRec ? 'flex' : 'none';
+}
+
+function currentCfgPayload() {
+  return {
     ghRepo: ghRepoEl.value.trim(),
     pagesBase: pagesBaseEl.value.trim(),
     slug: slugEl.value.trim(),
     ghPat: ghPatEl.value.trim(),
+    pw: pwEl.value,
     domains: domainsEl.value.trim()
-  }));
+  };
 }
 
-function loadConfig() {
+function applyCfgPayload(cfg) {
+  if (!cfg) return;
+  if (cfg.ghRepo) ghRepoEl.value = cfg.ghRepo;
+  if (cfg.pagesBase) pagesBaseEl.value = cfg.pagesBase;
+  if (cfg.slug) slugEl.value = cfg.slug;
+  if (cfg.ghPat) ghPatEl.value = cfg.ghPat;
+  if (cfg.pw) pwEl.value = cfg.pw;
+  if (cfg.domains) domainsEl.value = cfg.domains;
+}
+
+async function initVault() {
   try {
-    const cfg = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-    if (cfg.ghRepo) ghRepoEl.value = cfg.ghRepo;
-    if (cfg.pagesBase) pagesBaseEl.value = cfg.pagesBase;
-    if (cfg.slug) slugEl.value = cfg.slug;
-    if (cfg.ghPat) ghPatEl.value = cfg.ghPat;
-    if (cfg.domains) domainsEl.value = cfg.domains;
-  } catch {}
-}
-loadConfig();
+    // Migrar automáticamente si había algo viejo en texto plano en localStorage
+    const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEY);
+    cachedHwCred = await idbGet('hw_cred');
+    const sealed = await idbGet('sealed_cfg');
 
-[ghRepoEl, pagesBaseEl, slugEl, ghPatEl, domainsEl].forEach(el => {
-  el.addEventListener('input', saveConfig);
+    if (legacyRaw && !sealed) {
+      try {
+        const old = JSON.parse(legacyRaw);
+        applyCfgPayload(old);
+        await sealVaultInIdb(currentCfgPayload());
+        showToast('Config migrada de localStorage a IndexedDB cifrado');
+      } catch {}
+    } else if (sealed && !sealed.sealedWithPrf) {
+      // Si estaba sellado con DeviceKey no-extraíble sin PRF, se desbloquea automáticamente
+      try { applyCfgPayload(await unsealVaultFromIdb()); } catch {}
+    }
+    renderHwUi(await idbGet('sealed_cfg'));
+  } catch (e) {
+    renderHwUi(null);
+  }
+}
+initVault();
+
+btnRegisterHw.addEventListener('click', async () => {
+  try {
+    btnRegisterHw.disabled = true;
+    const hw = await registerHardwareKey();
+    renderHwUi(await idbGet('sealed_cfg'));
+    showToast('Llave Hardware vinculada. Copiá VAULT_HARDWARE_PUBKEYS a GitHub.');
+    if (ghPatEl.value.trim() || pwEl.value) {
+      await sealVaultInIdb(currentCfgPayload());
+      renderHwUi(await idbGet('sealed_cfg'));
+    }
+  } catch (e) {
+    showToast('Error WebAuthn: ' + e.message, 'err');
+  } finally {
+    btnRegisterHw.disabled = false;
+  }
+});
+
+btnUnlockVault.addEventListener('click', async () => {
+  try {
+    btnUnlockVault.disabled = true;
+    const cfg = await unsealVaultFromIdb();
+    if (!cfg) { showToast('No hay bóveda guardada aún', 'warn'); return; }
+    applyCfgPayload(cfg);
+    showToast('Bóveda desbloqueada por hardware');
+  } catch (e) {
+    showToast('No se pudo desbloquear: ' + e.message, 'err');
+  } finally {
+    btnUnlockVault.disabled = false;
+  }
+});
+
+btnSaveVault.addEventListener('click', async () => {
+  try {
+    btnSaveVault.disabled = true;
+    await sealVaultInIdb(currentCfgPayload());
+    renderHwUi(await idbGet('sealed_cfg'));
+    showToast(cachedPrfSecret ? 'Sellado en IndexedDB con Hardware PRF' : 'Sellado en IndexedDB con CryptoKey no-extraíble');
+  } catch (e) {
+    showToast('Error al sellar: ' + e.message, 'err');
+  } finally {
+    btnSaveVault.disabled = false;
+  }
+});
+
+copyPubKeyBtn.addEventListener('click', async () => {
+  if (!cachedHwCred?.spkiB64) return;
+  await navigator.clipboard.writeText(cachedHwCred.spkiB64);
+  showToast('VAULT_HARDWARE_PUBKEYS copiado al portapapeles');
 });
 
 ghRepoEl.addEventListener('input', () => {
@@ -902,34 +1222,36 @@ ghRepoEl.addEventListener('input', () => {
     pagesBaseEl.value = repo.toLowerCase() === `${owner.toLowerCase()}.github.io`
       ? `https://${owner}.github.io`
       : `https://${owner}.github.io/${repo}`;
-    saveConfig();
   }
 });
 
-clearSavedBtn.addEventListener('click', () => {
-  localStorage.removeItem(STORAGE_KEY);
-  ghRepoEl.value = ''; pagesBaseEl.value = ''; ghPatEl.value = ''; domainsEl.value = '';
-  showToast('Datos guardados borrados');
+clearSavedBtn.addEventListener('click', async () => {
+  try { localStorage.removeItem(LEGACY_STORAGE_KEY); } catch {}
+  await idbClear();
+  cachedHwCred = null;
+  cachedPrfSecret = null;
+  ghRepoEl.value = ''; pagesBaseEl.value = ''; ghPatEl.value = ''; pwEl.value = ''; domainsEl.value = '';
+  renderHwUi(null);
+  showToast('Bóveda IndexedDB y llaves purgadas');
 });
 
 modeEl.addEventListener('change', () => {
   const isGh = modeEl.value === 'gh';
   ghBox.classList.toggle('active', isGh);
   publishBtn.style.display = isGh ? 'flex' : 'none';
-  genBtn.textContent = isGh ? 'Solo Compilar Snippet' : 'Compilar Snippet Máximo';
+  genBtn.textContent = isGh ? 'Solo Compilar Snippet' : 'Compilar Snippet V5-HW';
   pwLabel.textContent = isGh ? 'VAULT_ARCHIVE_SECRET (Tu clave secreta)' : 'Entropía / Semilla Maestra';
 });
 
 function compileSnippetOnly() {
   const slug = cleanSlug(slugEl.value);
   slugEl.value = slug;
-  saveConfig();
   const pagesBase = pagesBaseEl.value.trim();
-  if (!slug || !pagesBase) { showToast('Completa Slug y Repositorio/URL Pages', 'warn'); return false; }
+  if (!slug || !pagesBase) { showToast('Completa Slug y URL Pages', 'warn'); return false; }
   const snip = generateGitHubPagesBinSnippet(slug, pagesBase);
   outEl.textContent = snip;
   statSize.textContent = new Blob([snip]).size + ' bytes';
-  statLayers.textContent = 'Capas: Doble .bin SHA256 + HKDF + AES256 + ChaCha20 + SBox-CBC + AES256';
+  statLayers.textContent = 'Capas V5-HW: Doble .bin SHA256 + HKDF-unwrapKey(non-extractable) + AES-GCM/CBC/CTR/GCM';
   return true;
 }
 
@@ -941,10 +1263,7 @@ async function diagnoseFailedRun(repo, headers, runId) {
     for (const job of (jd.jobs || [])) {
       const failedStep = (job.steps || []).find(s => s.conclusion === 'failure');
       if (failedStep) {
-        if (failedStep.name.includes('Rotate 512-bit')) {
-          return `<strong>Falló en:</strong> <code>${failedStep.name}</code><br>Causa: 1) Falta Secret <code>VAULT_ARCHIVE_SECRET</code> o 2) Quedó un archivo viejo en <code>vault-sources/</code> con otra clave.`;
-        }
-        return `<strong>Falló en:</strong> <code>${failedStep.name}</code> (Run #${runId}).`;
+        return `<strong>Falló en:</strong> <code>${failedStep.name}</code> (Run #${runId}). Verificá <code>VAULT_ARCHIVE_SECRET</code> y <code>VAULT_HARDWARE_PUBKEYS</code>.`;
       }
     }
     return `El Action falló (Run #${runId}).`;
@@ -983,8 +1302,7 @@ async function waitDispatchRun(repo, headers, sinceMs) {
 async function rollbackPagesLegacy(repo, headers, defBranch) {
   try {
     await fetch(`https://api.github.com/repos/${repo}/pages`, {
-      method: 'PUT',
-      headers,
+      method: 'PUT', headers,
       body: JSON.stringify({ build_type: 'legacy', source: { branch: defBranch || 'main', path: '/' } })
     });
   } catch {}
@@ -992,8 +1310,7 @@ async function rollbackPagesLegacy(repo, headers, defBranch) {
 
 async function ensurePagesWorkflowSafely(repo, headers, defBranch) {
   const pr = await fetch(`https://api.github.com/repos/${repo}/pages`, { headers, cache: 'no-store' });
-  let needDispatch = false;
-  let wasLegacy = false;
+  let needDispatch = false, wasLegacy = false;
   if (pr.status === 404) {
     const res = await fetch(`https://api.github.com/repos/${repo}/pages`, {
       method: 'POST', headers, body: JSON.stringify({ build_type: 'workflow' })
@@ -1020,7 +1337,7 @@ async function ensurePagesWorkflowSafely(repo, headers, defBranch) {
     const dRun = await waitDispatchRun(repo, headers, nowMs);
     if (!dRun || dRun.conclusion !== 'success') {
       if (wasLegacy) await rollbackPagesLegacy(repo, headers, defBranch);
-      throw new Error('El deploy de GitHub Actions falló; Pages fue restaurado para evitar 404.');
+      throw new Error('El deploy de Actions falló; Pages fue restaurado.');
     }
   }
   return wasLegacy;
@@ -1050,21 +1367,21 @@ async function waitLive200(pagesBase, binUrl) {
 
 genBtn.addEventListener('click', async () => {
   const html = document.getElementById('html').value;
-  const pw = document.getElementById('pw').value;
+  const pw = pwEl.value;
   const domains = domainsEl.value;
   if (modeEl.value === 'gh') {
-    if (compileSnippetOnly()) { setStatus('Snippet Listo'); showToast('Snippet compilado'); }
+    if (compileSnippetOnly()) { setStatus('Snippet V5-HW Listo'); showToast('Snippet V5-HW compilado'); }
     return;
   }
   if (!html || !pw) { showToast('Introduce HTML y Semilla Maestra', 'warn'); return; }
   try {
     genBtn.disabled = true;
-    const snip = await generateOfflineQuadSnippet(html, pw, domains);
+    const snip = await generateOfflineHwSnippet(html, pw, domains);
     outEl.textContent = snip;
     statSize.textContent = new Blob([snip]).size + ' bytes';
-    statLayers.textContent = 'Capas: Gzip + Pad + HKDF + AES256 + ChaCha20 + SBox-CBC + AES256';
-    setStatus('Offline V4-QUAD');
-    showToast('Snippet Offline compilado');
+    statLayers.textContent = 'Capas V5-HW: Gzip + Pad + HKDF(non-extractable) + AES-GCM/CBC/CTR/GCM';
+    setStatus('Offline V5-HW');
+    showToast('Snippet Offline V5-HW compilado');
   } catch (e) {
     showToast('Error: ' + e.message, 'err');
   } finally {
@@ -1074,7 +1391,7 @@ genBtn.addEventListener('click', async () => {
 
 publishBtn.addEventListener('click', async () => {
   const html = document.getElementById('html').value;
-  const pw = document.getElementById('pw').value;
+  const pw = pwEl.value;
   const slug = cleanSlug(slugEl.value);
   slugEl.value = slug;
   const domains = domainsEl.value;
@@ -1083,15 +1400,14 @@ publishBtn.addEventListener('click', async () => {
   const pagesBase = pagesBaseEl.value.trim();
 
   if (!html || !pw || !slug || !repo || !pat || !pagesBase) {
-    showToast('Completá HTML, VAULT_ARCHIVE_SECRET, Repo, Slug y GitHub Token', 'warn');
+    showToast('Completá HTML, Secret, Repo, Slug y PAT', 'warn');
     return;
   }
-  saveConfig();
   showDiag('');
 
   try {
     publishBtn.disabled = true;
-    publishBtn.textContent = '1/4 Cifrando HTML...';
+    publishBtn.textContent = cachedHwCred ? '1/4 Cifrando y Firmando con Hardware...' : '1/4 Cifrando HTML...';
     setStatus('Cifrando...', 'working');
 
     const headers = {
@@ -1116,7 +1432,7 @@ publishBtn.addEventListener('click', async () => {
       method: 'PUT',
       headers,
       body: JSON.stringify({
-        message: `vault: update ${slug}`,
+        message: `vault: update ${slug}${pkg.hwSig ? ' [hw-signed]' : ''}`,
         content: contentB64,
         ...(sha ? { sha } : {})
       })
@@ -1127,7 +1443,7 @@ publishBtn.addEventListener('click', async () => {
     }
     const putData = await putRes.json();
 
-    publishBtn.textContent = '3/4 Rotando en GitHub...';
+    publishBtn.textContent = '3/4 Verificando firma y rotando...';
     compileSnippetOnly();
     setStatus('Ejecutando Action...', 'working');
     showToast('Subido! Esperando Action...');
@@ -1152,15 +1468,13 @@ publishBtn.addEventListener('click', async () => {
     const binUrl = getBinUrl(slug, pagesBase);
     const live = await waitLive200(pagesBase, binUrl);
     if (live.indexOk && live.binOk) {
-      setStatus('✅ 200 OK en Pages');
-      showDiag(`✅ <strong>¡Panel y .bin verificados (200 OK)!</strong><br><code>${binUrl}</code> ya responde en vivo.`, true);
+      setStatus('✅ 200 OK V5-HW');
+      showDiag(`✅ <strong>¡Verificado (200 OK)!</strong> ${pkg.hwSig ? 'Firmado por Hardware ECDSA P-256.' : 'Sin firma FIDO2 (recomendado vincular).'}<br><code>${binUrl}</code>`, true);
       showToast('✅ ¡Publicado y verificado!');
     } else {
-      if (!live.indexOk && wasLegacy) {
-        await rollbackPagesLegacy(repo, headers, defBranch);
-      }
+      if (!live.indexOk && wasLegacy) await rollbackPagesLegacy(repo, headers, defBranch);
       setStatus('⚠️ Sin 200 OK', 'err');
-      showDiag(`⚠️ Estado Pages → index.html: <b>${live.indexOk ? 'OK' : '404'}</b> | .bin: <b>${live.binOk ? 'OK' : '404'}</b>. Si dio 404 en index.html, se restauró la rama <code>${defBranch}</code> automáticamente.`, false);
+      showDiag(`⚠️ index.html: <b>${live.indexOk ? 'OK' : '404'}</b> | .bin: <b>${live.binOk ? 'OK' : '404'}</b>.`, false);
     }
   } catch (e) {
     setStatus('Error al publicar', 'err');
@@ -1168,7 +1482,7 @@ publishBtn.addEventListener('click', async () => {
     showToast('Error: ' + e.message, 'err');
   } finally {
     publishBtn.disabled = false;
-    publishBtn.innerHTML = `<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg> Publicar de Una (Subir + Rotar + Compilar)`;
+    publishBtn.innerHTML = `<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg> Firmar con Hardware y Publicar de Una`;
   }
 });
 
