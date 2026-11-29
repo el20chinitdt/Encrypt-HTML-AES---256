@@ -265,7 +265,7 @@ footer { margin-top: 26px; font-size: 12px; color: var(--text-muted); text-align
       </div>
 
       <div class="lock-banner">
-        <span><strong>Blindaje Máximo Activo:</strong> Sin prompt &bull; 4 capas (AES256+ChaCha20+SBox+AES256) &bull; Blob Auto-Revoke &bull; Anti-DevTools.</span>
+        <span><strong>Blindaje Máximo Activo:</strong> Sin prompt &bull; 4 capas (AES256+ChaCha20+SBox+AES256) &bull; Inyección en memoria sin srcdoc &bull; Anti-DevTools.</span>
         <button type="button" id="clearSaved" class="clear-link">Borrar datos guardados</button>
       </div>
 
@@ -502,7 +502,6 @@ function buildHardenedRuntime(innerFetchOrKeyLogic) {
   const fnDec = rid('_d');
   const fnHost = rid('_h');
   const fnUnwrap = rid('_u');
-  const fnWipe = rid('_w');
 
   const H = (str) => {
     const arr = Array.from(enc.encode(str)).map((b, i) => b ^ ((sk + i * 7) & 255));
@@ -514,16 +513,15 @@ function buildHardenedRuntime(innerFetchOrKeyLogic) {
   return `(async function(){
   const ${fnS}=a=>new TextDecoder().decode(new Uint8Array(a.map((v,i)=>v^((${sk}+i*7)&255))));
   const _c=document.currentScript.previousElementSibling;
-  const ${fnWipe}=()=>{try{_c.innerHTML='';_c.remove();}catch{}};
   try{
     document.addEventListener(${H('contextmenu')},e=>e.preventDefault());
     document.addEventListener(${H('keydown')},e=>{if(e.key===${H('F12')}||(e.ctrlKey&&e.shiftKey&&${H('IJCK')}.includes(e.key.toUpperCase()))||(e.ctrlKey&&${H('US')}.includes(e.key.toUpperCase())))e.preventDefault();});
+    let _dh=0;
     setInterval(()=>{
       const _t=performance.now();
       (function(){}).constructor(${H('debugger')})();
-      if(performance.now()-_t>100){${fnWipe}();}
-    },1200);
-    const _tp=/./;_tp.toString=()=>{${fnWipe}();return '';};setInterval(()=>{try{console.debug(_tp);}catch{}},2500);
+      if(performance.now()-_t>1200){if(++_dh>=2)_c.innerHTML='';}else{_dh=0;}
+    },1800);
 
     const ${fnB}=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
     const ${fnCC}=(k,n,d)=>{const s=new Uint32Array(16),x=new Uint32Array(16),b=new Uint8Array(64),o=new Uint8Array(d.length);s[0]=0x61707865;s[1]=0x3320646e;s[2]=0x79622d32;s[3]=0x6b206574;for(let i=0;i<8;i++)s[4+i]=k[i*4]|k[i*4+1]<<8|k[i*4+2]<<16|k[i*4+3]<<24;s[12]=1;for(let i=0;i<3;i++)s[13+i]=n[i*4]|n[i*4+1]<<8|n[i*4+2]<<16|n[i*4+3]<<24;const q=(a,B,c,D)=>{x[a]=(x[a]+x[B])|0;x[D]^=x[a];x[D]=x[D]<<16|x[D]>>>16;x[c]=(x[c]+x[D])|0;x[B]^=x[c];x[B]=x[B]<<12|x[B]>>>20;x[a]=(x[a]+x[B])|0;x[D]^=x[a];x[D]=x[D]<<8|x[D]>>>24;x[c]=(x[c]+x[D])|0;x[B]^=x[c];x[B]=x[B]<<7|x[B]>>>25;};for(let f=0;f<d.length;f+=64){x.set(s);for(let r=0;r<10;r++){q(0,4,8,12);q(1,5,9,13);q(2,6,10,14);q(3,7,11,15);q(0,5,10,15);q(1,6,11,12);q(2,7,8,13);q(3,4,9,14);}for(let i=0;i<16;i++){const v=(x[i]+s[i])|0;b[i*4]=v&255;b[i*4+1]=v>>>8&255;b[i*4+2]=v>>>16&255;b[i*4+3]=v>>>24&255;}s[12]=(s[12]+1)|0;for(let i=0;i<Math.min(64,d.length-f);i++)o[f+i]=d[f+i]^b[i];}return o;};
@@ -573,12 +571,13 @@ function buildHardenedRuntime(innerFetchOrKeyLogic) {
     const _f=document.createElement(${H('iframe')});
     _f.style=${H('width:100%;height:100%;border:none;display:block;margin:0;padding:0;position:absolute;top:0;left:0;')};
     _f.setAttribute(${H('allow')},${H('autoplay;fullscreen;encrypted-media;picture-in-picture;orientation-lock;screen-wake-lock;')});
-    const _bl=new Blob([_h],{type:${H('text/html')}});
-    const _u=URL.createObjectURL(_bl);
-    _f.onload=()=>setTimeout(()=>URL.revokeObjectURL(_u),1200);
-    _f.src=_u;
-    _c.innerHTML='';_c.appendChild(_f);
-  }catch(e){${fnWipe}();}
+    _f.setAttribute(${H('allowfullscreen')},'');
+    _c.innerHTML='';
+    _c.appendChild(_f);
+    const _dc=_f.contentWindow.document;
+    _dc.open();_dc.write(_h);_dc.close();
+    _h='';
+  }catch(e){}
 })();`;
 }
 
@@ -740,7 +739,6 @@ function compileSnippetOnly() {
   return true;
 }
 
-// Auto-configura GitHub Pages a modo "GitHub Actions" (workflow) usando el Token
 async function ensurePagesWorkflowMode(repo, headers) {
   try {
     const r = await fetch(`https://api.github.com/repos/${repo}/pages`, { headers, cache: 'no-store' });
@@ -761,7 +759,6 @@ async function ensurePagesWorkflowMode(repo, headers) {
   } catch {}
 }
 
-// Diagnostica el paso exacto que falló en GitHub Actions
 async function diagnoseFailedRun(repo, headers, runId) {
   try {
     const jr = await fetch(`https://api.github.com/repos/${repo}/actions/runs/${runId}/jobs`, { headers, cache: 'no-store' });
@@ -928,7 +925,7 @@ previewBtn.addEventListener('click', async () => {
     } catch {}
   }
   if (domainsEl.value.trim()) {
-    showToast('Aviso: si el dominio actual no coincide, el snippet se autodestruirá', 'warn');
+    showToast('Aviso: si el dominio actual no coincide, no descifrará', 'warn');
   }
   sandbox.srcdoc = `<!doctype html>
 <html lang="es" style="height:100%;width:100%;margin:0;padding:0;background:transparent;overflow:hidden;">
@@ -936,7 +933,7 @@ previewBtn.addEventListener('click', async () => {
 <body style="margin:0;padding:0;height:100%;width:100%;background:transparent;display:block;">
 ${snippet}
 </body></html>`;
-  showToast('Preview ejecutado (mantené F12 cerrado)');
+  showToast('Preview ejecutado');
 });
 </script>
 </body>
