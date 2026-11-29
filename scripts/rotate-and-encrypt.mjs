@@ -17,6 +17,15 @@ const b64 = (buf) => toUrlSafe(Buffer.from(buf).toString('base64'));
 const unb64 = (str) => new Uint8Array(Buffer.from(str.replace(/-/g, '+').replace(/_/g, '/'), 'base64'));
 const rb = (n) => new Uint8Array(crypto.randomBytes(n));
 
+const normHost = (d) =>
+  String(d || '')
+    .trim()
+    .toLowerCase()
+    .replace(/^https?:\/\//, '')
+    .split('/')[0]
+    .split(':')[0]
+    .replace(/^www\./, '');
+
 function chacha20(key32, nonce12, data) {
   const s = new Uint32Array(16);
   s[0] = 0x61707865; s[1] = 0x3320646e; s[2] = 0x79622d32; s[3] = 0x6b206574;
@@ -178,11 +187,12 @@ async function quadEncryptBinary(payloadBytes, master64, aadStr) {
 }
 
 async function wrapKeyForDomains(itemKey64, domains) {
-  if (!domains || !domains.length) return null;
+  const unique = [...new Set((domains || []).map(normHost).filter(Boolean))];
+  if (!unique.length) return null;
   const locks = [];
-  for (const dom of domains) {
+  for (const dom of unique) {
     const ds = rb(16), di = rb(12);
-    const ikm = await subtle.importKey('raw', enc.encode(dom.toLowerCase()), 'PBKDF2', false, ['deriveKey']);
+    const ikm = await subtle.importKey('raw', enc.encode(dom), 'PBKDF2', false, ['deriveKey']);
     const wk = await subtle.deriveKey(
       { name: 'PBKDF2', salt: ds, iterations: 150000, hash: 'SHA-512' },
       ikm, { name: 'AES-GCM', length: 256 }, false, ['encrypt']
@@ -199,7 +209,7 @@ function packV4Bin(epoch, expiresAt, metaObj, ctRaw) {
   const buf = new ArrayBuffer(total);
   const dv = new DataView(buf);
   const u8 = new Uint8Array(buf);
-  dv.setUint32(0, 0x5634424E); // "V4BN"
+  dv.setUint32(0, 0x5634424E);
   u8[4] = 4;
   dv.setUint32(5, epoch);
   dv.setFloat64(9, expiresAt);
@@ -214,7 +224,7 @@ function packV4Key(epoch, kIv, kCt) {
   const buf = new ArrayBuffer(total);
   const dv = new DataView(buf);
   const u8 = new Uint8Array(buf);
-  dv.setUint32(0, 0x56344B59); // "V4KY"
+  dv.setUint32(0, 0x56344B59);
   u8[4] = 4;
   dv.setUint32(5, epoch);
   u8.set(kIv, 9);
@@ -275,7 +285,6 @@ async function main() {
       const { meta, ctRaw } = await quadEncryptBinary(packed, itemKey64, aadStr);
       const locks = await wrapKeyForDomains(itemKey64, rawPkg.domains || []);
 
-      // Enlazar la llave criptográficamente al SHA-256 exacto del ciphertext
       const ctHash = new Uint8Array(await subtle.digest('SHA-256', ctRaw));
       const kKey = await subtle.importKey('raw', ctHash, 'AES-GCM', false, ['encrypt']);
       const kIv = rb(12);
@@ -299,7 +308,7 @@ async function main() {
     }
   }
 
-  console.log(`🚀 Listo: ${count} item(s) con doble binario rotativo`);
+  console.log(`🚀 Listo: ${count} item(s)`);
 }
 
 main().catch((err) => {
