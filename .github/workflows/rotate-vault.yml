@@ -24,7 +24,7 @@ jobs:
   rotate-and-deploy:
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.retry_deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -47,6 +47,11 @@ jobs:
         env:
           VAULT_ARCHIVE_SECRET: ${{ secrets.VAULT_ARCHIVE_SECRET }}
         run: node scripts/rotate-and-encrypt.mjs
+
+      - name: Preservar Panel index.html
+        run: |
+          mkdir -p public
+          if [ -f index.html ]; then cp -f index.html public/index.html; fi
 
       - name: Save rotated encrypted master.bin state
         uses: actions/cache/save@v4
@@ -82,4 +87,5 @@ jobs:
 
       - name: Retry Deploy to GitHub Pages
         if: steps.deployment.outcome == 'failure'
+        id: retry_deployment
         uses: actions/deploy-pages@v4
