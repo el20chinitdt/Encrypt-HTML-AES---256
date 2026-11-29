@@ -1,0 +1,73 @@
+name: Rotate Master Key & Deploy Protected Bins (GitHub Pages)
+
+on:
+  schedule:
+    - cron: '0 */3 * * *' # Rotación automática cada 3 horas
+  push:
+    paths:
+      - 'vault-sources/**'
+      - 'scripts/rotate-and-encrypt.mjs'
+      - '.github/workflows/rotate-vault.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-vault-v4
+  cancel-in-progress: false
+
+jobs:
+  rotate-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Restore encrypted master.bin state
+        uses: actions/cache/restore@v4
+        with:
+          path: vault-state
+          key: vault-master-${{ github.run_id }}
+          restore-keys: |
+            vault-master-
+
+      - name: Rotate 512-bit Master Key & Build Protected .bin Payloads
+        env:
+          VAULT_ARCHIVE_SECRET: ${{ secrets.VAULT_ARCHIVE_SECRET }}
+        run: node scripts/rotate-and-encrypt.mjs
+
+      - name: Save rotated encrypted master.bin state
+        uses: actions/cache/save@v4
+        with:
+          path: vault-state
+          key: vault-master-${{ github.run_id }}
+
+      - name: Upload encrypted master.bin backup artifact (Private to repo admins)
+        uses: actions/upload-artifact@v4
+        with:
+          name: encrypted-master-bin-epoch
+          path: vault-state/master.bin
+          retention-days: 7
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
