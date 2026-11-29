@@ -76,7 +76,6 @@ function sboxCbcEncrypt(key32, sNonce12, data) {
   return out;
 }
 
-// Cifra y descifra vault-state/master.bin usando VAULT_ARCHIVE_SECRET
 async function readMasterBin(filePath) {
   if (!fs.existsSync(filePath)) return null;
   const buf = new Uint8Array(fs.readFileSync(filePath));
@@ -113,18 +112,22 @@ async function writeMasterBin(filePath, obj) {
   fs.writeFileSync(filePath, out);
 }
 
-async function decryptArchiveSource(pkg) {
-  const ikm = await subtle.importKey('raw', enc.encode(VAULT_ARCHIVE_SECRET), 'PBKDF2', false, ['deriveKey']);
-  const key = await subtle.deriveKey(
-    { name: 'PBKDF2', salt: unb64(pkg.salt), iterations: 210000, hash: 'SHA-512' },
-    ikm, { name: 'AES-GCM', length: 256 }, false, ['decrypt']
-  );
-  const pt = await subtle.decrypt(
-    { name: 'AES-GCM', iv: unb64(pkg.iv), additionalData: enc.encode('ARCHIVE|' + pkg.slug) },
-    key,
-    unb64(pkg.ct)
-  );
-  return dec.decode(pt);
+async function decryptArchiveSource(pkg, filename) {
+  try {
+    const ikm = await subtle.importKey('raw', enc.encode(VAULT_ARCHIVE_SECRET), 'PBKDF2', false, ['deriveKey']);
+    const key = await subtle.deriveKey(
+      { name: 'PBKDF2', salt: unb64(pkg.salt), iterations: 210000, hash: 'SHA-512' },
+      ikm, { name: 'AES-GCM', length: 256 }, false, ['decrypt']
+    );
+    const pt = await subtle.decrypt(
+      { name: 'AES-GCM', iv: unb64(pkg.iv), additionalData: enc.encode('ARCHIVE|' + pkg.slug) },
+      key,
+      unb64(pkg.ct)
+    );
+    return dec.decode(pt);
+  } catch (e) {
+    throw new Error(`La clave VAULT_ARCHIVE_SECRET no coincide con el archivo vault-sources/${filename}`);
+  }
 }
 
 function packPayload(html) {
@@ -190,14 +193,13 @@ async function wrapKeyForDomains(itemKey64, domains) {
   return locks;
 }
 
-// Formato binario puro V4BN: [V4BN(4B)][Ver=4(1B)][Epoch(4B)][ExpiresAt(8B)][MetaLen(4B)][MetaJSON][CiphertextBin]
 function packV4Bin(epoch, expiresAt, metaObj, ctRaw) {
   const metaBytes = enc.encode(JSON.stringify(metaObj));
   const total = 21 + metaBytes.length + ctRaw.length;
   const buf = new ArrayBuffer(total);
   const dv = new DataView(buf);
   const u8 = new Uint8Array(buf);
-  dv.setUint32(0, 0x5634424E); // "V4BN"
+  dv.setUint32(0, 0x5634424E);
   u8[4] = 4;
   dv.setUint32(5, epoch);
   dv.setFloat64(9, expiresAt);
@@ -213,7 +215,6 @@ async function main() {
   try { prev = await readMasterBin(masterBinPath); } catch {}
   const nextEpoch = Number(prev?.epoch || 0) + 1;
 
-  // Rotar clave maestra de 512 bits y guardar master.bin cifrado
   const newMasterKey = rb(64);
   const masterFingerprint = crypto.createHash('sha256').update(newMasterKey).digest('hex');
 
@@ -224,15 +225,22 @@ async function main() {
     masterFingerprint,
     rotatedAt: new Date().toISOString()
   });
-  console.log(`✅ master.bin rotado -> Epoch #${nextEpoch} (${masterFingerprint.slice(0, 12)}...)`);
+  console.log(`✅ master.bin rotado -> Epoch #${nextEpoch}`);
 
   const sourcesDir = path.resolve('vault-sources');
   const outDir = path.resolve('public/v');
   fs.mkdirSync(outDir, { recursive: true });
   fs.writeFileSync(path.resolve('public/.nojekyll'), '');
-  fs.writeFileSync(path.resolve('public/index.html'), '<!doctype html><meta charset="utf-8"><title>403</title>');
 
-  const expiresAt = Date.now() + 4 * 60 * 60 * 1000;
+  // Conservar el panel index.html si existe en la raíz del repo
+  const rootIndex = path.resolve('index.html');
+  if (fs.existsSync(rootIndex)) {
+    fs.copyFileSync(rootIndex, path.resolve('public/index.html'));
+  } else {
+    fs.writeFileSync(path.resolve('public/index.html'), '<!doctype html><meta charset="utf-8"><title>403</title>');
+  }
+
+  const expiresAt = Date.now() + 4.5 * 60 * 60 * 1000;
   let count = 0;
 
   if (fs.existsSync(sourcesDir)) {
@@ -240,7 +248,7 @@ async function main() {
     for (const file of files) {
       const rawPkg = JSON.parse(fs.readFileSync(path.join(sourcesDir, file), 'utf8'));
       const slug = rawPkg.slug || file.replace(/\.enc\.json$/, '');
-      const html = await decryptArchiveSource(rawPkg);
+      const html = await decryptArchiveSource(rawPkg, file);
       const packed = packPayload(html);
 
       const ikm = await subtle.importKey('raw', newMasterKey, 'HKDF', false, ['deriveBits']);
@@ -257,14 +265,14 @@ async function main() {
       const binData = packV4Bin(nextEpoch, expiresAt, meta, ctRaw);
       fs.writeFileSync(path.join(outDir, `${slug}.bin`), binData);
       count++;
-      console.log(`🔐 Generado public/v/${slug}.bin (${binData.length} bytes, Epoch #${nextEpoch})`);
+      console.log(`🔐 Generado public/v/${slug}.bin (${binData.length} bytes)`);
     }
   }
 
-  console.log(`🚀 Listo para desplegar en GitHub Pages: ${count} archivo(s) .bin`);
+  console.log(`🚀 Listo: ${count} archivo(s) .bin`);
 }
 
 main().catch((err) => {
-  console.error('❌ Error:', err);
+  console.error('❌ Error:', err.message || err);
   process.exit(1);
 });
