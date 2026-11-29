@@ -398,7 +398,7 @@ footer {
       </div>
 
       <div class="lock-banner">
-        <span><strong>Blindaje Máximo Activo:</strong> Sin prompt &bull; Auto-Pages seguro &bull; Verificación 200 OK real &bull; Escudo <code>srcdoc</code>.</span>
+        <span><strong>Blindaje Máximo Activo:</strong> Sin prompt &bull; Auto-rollback anti-404 &bull; Escudo <code>srcdoc</code>.</span>
         <button type="button" id="clearSaved" class="clear-link">Borrar datos guardados</button>
       </div>
 
@@ -449,7 +449,7 @@ footer {
   </div>
 
   <footer>
-    Encrypt HTML V4-QUAD &middot; 100% GitHub Actions + Doble Binario Rotativo + Blindaje Inteligente Cero Falsos Positivos.
+    Encrypt HTML V4-QUAD &middot; 100% GitHub Actions + Doble Binario Rotativo + Auto-Rollback Anti-404.
   </footer>
 </div>
 
@@ -938,34 +938,36 @@ async function diagnoseFailedRun(repo, headers, runId) {
     const jr = await fetch(`https://api.github.com/repos/${repo}/actions/runs/${runId}/jobs`, { headers, cache: 'no-store' });
     if (!jr.ok) return 'El Action falló. Revisá la pestaña Actions en GitHub.';
     const jd = await jr.json();
-    const job = (jd.jobs || [])[0];
-    const failedStep = (job?.steps || []).find(s => s.conclusion === 'failure');
-    const stepName = failedStep ? failedStep.name : 'Desconocido';
-
-    if (stepName.includes('Rotate 512-bit')) {
-      return `<strong>Falló en el paso:</strong> <code>${stepName}</code><br>Causa probable: 1) No creaste el Secret <code>VAULT_ARCHIVE_SECRET</code> en Settings, o 2) Quedó un archivo viejo en <code>vault-sources/</code> cifrado con otra clave anterior.`;
+    for (const job of (jd.jobs || [])) {
+      const failedStep = (job.steps || []).find(s => s.conclusion === 'failure');
+      if (failedStep) {
+        if (failedStep.name.includes('Rotate 512-bit')) {
+          return `<strong>Falló en:</strong> <code>${failedStep.name}</code><br>Causa: 1) Falta Secret <code>VAULT_ARCHIVE_SECRET</code> o 2) Quedó un archivo viejo en <code>vault-sources/</code> con otra clave.`;
+        }
+        return `<strong>Falló en:</strong> <code>${failedStep.name}</code> (Run #${runId}).`;
+      }
     }
-    return `<strong>Falló el paso:</strong> <code>${stepName}</code> (Run #${runId}).`;
+    return `El Action falló (Run #${runId}).`;
   } catch {
     return 'El Action falló en GitHub.';
   }
 }
 
 async function waitRunBySha(repo, headers, commitSha) {
-  for (let i = 0; i < 35; i++) {
+  for (let i = 0; i < 40; i++) {
     await new Promise(r => setTimeout(r, 4000));
     const r = await fetch(`https://api.github.com/repos/${repo}/actions/runs?head_sha=${commitSha}&per_page=5`, { headers, cache: 'no-store' });
     if (!r.ok) continue;
     const run = ((await r.json()).workflow_runs || [])[0];
     if (!run) { setStatus('Iniciando Action...', 'working'); continue; }
-    if (run.status !== 'completed') { setStatus('Rotando .bin en GitHub...', 'working'); continue; }
+    if (run.status !== 'completed') { setStatus('Publicando Pages...', 'working'); continue; }
     return run;
   }
   return null;
 }
 
 async function waitDispatchRun(repo, headers, sinceMs) {
-  for (let i = 0; i < 35; i++) {
+  for (let i = 0; i < 40; i++) {
     await new Promise(r => setTimeout(r, 4000));
     const r = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/rotate-vault.yml/runs?event=workflow_dispatch&per_page=5`, { headers, cache: 'no-store' });
     if (!r.ok) continue;
@@ -978,47 +980,72 @@ async function waitDispatchRun(repo, headers, sinceMs) {
   return null;
 }
 
-async function ensurePagesWorkflowAfterGreen(repo, headers) {
+async function rollbackPagesLegacy(repo, headers, defBranch) {
   try {
-    const pr = await fetch(`https://api.github.com/repos/${repo}/pages`, { headers, cache: 'no-store' });
-    let needDispatch = false;
-    if (pr.status === 404) {
-      await fetch(`https://api.github.com/repos/${repo}/pages`, {
-        method: 'POST', headers, body: JSON.stringify({ build_type: 'workflow' })
-      });
-      needDispatch = true;
-    } else if (pr.ok) {
-      const info = await pr.json();
-      if (info.build_type !== 'workflow') {
-        await fetch(`https://api.github.com/repos/${repo}/pages`, {
-          method: 'PUT', headers, body: JSON.stringify({ build_type: 'workflow' })
-        });
-        needDispatch = true;
-      }
-    }
-    if (needDispatch) {
-      setStatus('Activando Pages Actions...', 'working');
-      const repoInfo = await (await fetch(`https://api.github.com/repos/${repo}`, { headers, cache: 'no-store' })).json();
-      const defBranch = repoInfo.default_branch || 'main';
-      const nowMs = Date.now();
-      await fetch(`https://api.github.com/repos/${repo}/actions/workflows/rotate-vault.yml/dispatches`, {
-        method: 'POST', headers, body: JSON.stringify({ ref: defBranch })
-      });
-      await waitDispatchRun(repo, headers, nowMs);
-    }
+    await fetch(`https://api.github.com/repos/${repo}/pages`, {
+      method: 'PUT',
+      headers,
+      body: JSON.stringify({ build_type: 'legacy', source: { branch: defBranch || 'main', path: '/' } })
+    });
   } catch {}
 }
 
-async function waitBinLive(binUrl) {
-  for (let i = 0; i < 12; i++) {
+async function ensurePagesWorkflowSafely(repo, headers, defBranch) {
+  const pr = await fetch(`https://api.github.com/repos/${repo}/pages`, { headers, cache: 'no-store' });
+  let needDispatch = false;
+  let wasLegacy = false;
+  if (pr.status === 404) {
+    const res = await fetch(`https://api.github.com/repos/${repo}/pages`, {
+      method: 'POST', headers, body: JSON.stringify({ build_type: 'workflow' })
+    });
+    if (!res.ok) throw new Error('No se pudo activar Pages (' + res.status + ')');
+    needDispatch = true;
+  } else if (pr.ok) {
+    const info = await pr.json();
+    if (info.build_type !== 'workflow') {
+      wasLegacy = true;
+      const res = await fetch(`https://api.github.com/repos/${repo}/pages`, {
+        method: 'PUT', headers, body: JSON.stringify({ build_type: 'workflow' })
+      });
+      if (!res.ok) throw new Error('No se pudo pasar Pages a Actions (' + res.status + ')');
+      needDispatch = true;
+    }
+  }
+  if (needDispatch) {
+    setStatus('Desplegando vía Actions...', 'working');
+    const nowMs = Date.now();
+    await fetch(`https://api.github.com/repos/${repo}/actions/workflows/rotate-vault.yml/dispatches`, {
+      method: 'POST', headers, body: JSON.stringify({ ref: defBranch })
+    });
+    const dRun = await waitDispatchRun(repo, headers, nowMs);
+    if (!dRun || dRun.conclusion !== 'success') {
+      if (wasLegacy) await rollbackPagesLegacy(repo, headers, defBranch);
+      throw new Error('El deploy de GitHub Actions falló; Pages fue restaurado para evitar 404.');
+    }
+  }
+  return wasLegacy;
+}
+
+async function waitLive200(pagesBase, binUrl) {
+  const cleanBase = pagesBase.replace(/\/+$/, '');
+  for (let i = 0; i < 15; i++) {
     try {
-      const chk = await fetch(binUrl + '?t=' + Date.now(), { cache: 'no-store' });
-      if (chk.ok) return true;
+      const [r1, r2] = await Promise.all([
+        fetch(cleanBase + '/index.html?t=' + Date.now(), { cache: 'no-store' }),
+        fetch(binUrl + '?t=' + Date.now(), { cache: 'no-store' })
+      ]);
+      if (r1.ok && r2.ok) return { indexOk: true, binOk: true };
     } catch {}
-    setStatus('Propagando CDN Pages...', 'working');
+    setStatus('Esperando CDN Pages...', 'working');
     await new Promise(r => setTimeout(r, 3000));
   }
-  return false;
+  try {
+    const r1 = await fetch(cleanBase + '/index.html?t=' + Date.now(), { cache: 'no-store' });
+    const r2 = await fetch(binUrl + '?t=' + Date.now(), { cache: 'no-store' });
+    return { indexOk: r1.ok, binOk: r2.ok };
+  } catch {
+    return { indexOk: false, binOk: false };
+  }
 }
 
 genBtn.addEventListener('click', async () => {
@@ -1073,6 +1100,9 @@ publishBtn.addEventListener('click', async () => {
       'Content-Type': 'application/json'
     };
 
+    const repoInfo = await (await fetch(`https://api.github.com/repos/${repo}`, { headers, cache: 'no-store' })).json();
+    const defBranch = repoInfo.default_branch || 'main';
+
     const pkg = await buildEncryptedSourcePackage(html, pw, slug, domains);
     const contentB64 = utf8ToStdB64(JSON.stringify(pkg, null, 2));
     const apiUrl = `https://api.github.com/repos/${repo}/contents/vault-sources/${encodeURIComponent(slug)}.enc.json`;
@@ -1097,15 +1127,15 @@ publishBtn.addEventListener('click', async () => {
     }
     const putData = await putRes.json();
 
-    publishBtn.textContent = '3/4 Compilando y rotando...';
+    publishBtn.textContent = '3/4 Rotando en GitHub...';
     compileSnippetOnly();
-    setStatus('Rotando .bin en GitHub...', 'working');
-    showToast('Subido! Esperando confirmación real...');
+    setStatus('Ejecutando Action...', 'working');
+    showToast('Subido! Esperando Action...');
 
     const run = await waitRunBySha(repo, headers, putData.commit.sha);
     if (!run) {
       setStatus('Timeout Action', 'working');
-      showDiag('⏳ El Action sigue corriendo en GitHub. Probá Preview en 30 segundos.', false);
+      showDiag('⏳ El Action sigue corriendo. Probá Preview en 30 segundos.', false);
       return;
     }
     if (run.conclusion !== 'success') {
@@ -1116,18 +1146,21 @@ publishBtn.addEventListener('click', async () => {
       return;
     }
 
-    publishBtn.textContent = '4/4 Verificando URL .bin...';
-    await ensurePagesWorkflowAfterGreen(repo, headers);
-    const binUrl = getBinUrl(slug, pagesBase);
-    const live = await waitBinLive(binUrl);
+    publishBtn.textContent = '4/4 Verificando 200 OK...';
+    const wasLegacy = await ensurePagesWorkflowSafely(repo, headers, defBranch);
 
-    if (live) {
+    const binUrl = getBinUrl(slug, pagesBase);
+    const live = await waitLive200(pagesBase, binUrl);
+    if (live.indexOk && live.binOk) {
       setStatus('✅ 200 OK en Pages');
-      showDiag(`✅ <strong>¡Verificado en vivo (200 OK)!</strong> El archivo <code>${binUrl}</code> ya existe y responde bien. Tocá <b>Interpretar Preview</b> o pegalo en tu web.`, true);
-      showToast('✅ ¡Listo y verificado (200 OK)!');
+      showDiag(`✅ <strong>¡Panel y .bin verificados (200 OK)!</strong><br><code>${binUrl}</code> ya responde en vivo.`, true);
+      showToast('✅ ¡Publicado y verificado!');
     } else {
-      setStatus('⚠️ Aún sin 200 OK', 'err');
-      showDiag(`⚠️ El Action salió verde pero <code>${binUrl}</code> sigue dando 404. Revisá que hayas subido los 3 archivos nuevos (<code>rotate-vault.yml</code>, <code>rotate-and-encrypt.mjs</code> e <code>index.html</code>) en la rama principal.`, false);
+      if (!live.indexOk && wasLegacy) {
+        await rollbackPagesLegacy(repo, headers, defBranch);
+      }
+      setStatus('⚠️ Sin 200 OK', 'err');
+      showDiag(`⚠️ Estado Pages → index.html: <b>${live.indexOk ? 'OK' : '404'}</b> | .bin: <b>${live.binOk ? 'OK' : '404'}</b>. Si dio 404 en index.html, se restauró la rama <code>${defBranch}</code> automáticamente.`, false);
     }
   } catch (e) {
     setStatus('Error al publicar', 'err');
@@ -1154,7 +1187,7 @@ previewBtn.addEventListener('click', async () => {
     try {
       const chk = await fetch(url + '?t=' + Date.now(), { cache: 'no-store' });
       if (!chk.ok) {
-        showDiag(`⚠️ <code>${url}</code> devuelve <b>${chk.status}</b>. Tocá <b>Publicar de Una</b> después de actualizar los 3 archivos en tu repo.`, false);
+        showDiag(`⚠️ <code>${url}</code> devuelve <b>${chk.status}</b>.`, false);
         showToast('El .bin aún no existe en Pages (' + chk.status + ')', 'warn');
         return;
       }
