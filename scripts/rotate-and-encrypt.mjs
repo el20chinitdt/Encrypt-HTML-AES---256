@@ -125,8 +125,8 @@ async function decryptArchiveSource(pkg, filename) {
       unb64(pkg.ct)
     );
     return dec.decode(pt);
-  } catch (e) {
-    throw new Error(`La clave VAULT_ARCHIVE_SECRET no coincide con el archivo vault-sources/${filename}`);
+  } catch {
+    throw new Error(`La clave VAULT_ARCHIVE_SECRET no coincide con vault-sources/${filename}`);
   }
 }
 
@@ -184,7 +184,7 @@ async function wrapKeyForDomains(itemKey64, domains) {
     const ds = rb(16), di = rb(12);
     const ikm = await subtle.importKey('raw', enc.encode(dom.toLowerCase()), 'PBKDF2', false, ['deriveKey']);
     const wk = await subtle.deriveKey(
-      { name: 'PBKDF2', salt: ds, iterations: 100000, hash: 'SHA-512' },
+      { name: 'PBKDF2', salt: ds, iterations: 150000, hash: 'SHA-512' },
       ikm, { name: 'AES-GCM', length: 256 }, false, ['encrypt']
     );
     const wrapped = await subtle.encrypt({ name: 'AES-GCM', iv: di }, wk, itemKey64);
@@ -199,13 +199,26 @@ function packV4Bin(epoch, expiresAt, metaObj, ctRaw) {
   const buf = new ArrayBuffer(total);
   const dv = new DataView(buf);
   const u8 = new Uint8Array(buf);
-  dv.setUint32(0, 0x5634424E);
+  dv.setUint32(0, 0x5634424E); // "V4BN"
   u8[4] = 4;
   dv.setUint32(5, epoch);
   dv.setFloat64(9, expiresAt);
   dv.setUint32(17, metaBytes.length);
   u8.set(metaBytes, 21);
   u8.set(ctRaw, 21 + metaBytes.length);
+  return u8;
+}
+
+function packV4Key(epoch, kIv, kCt) {
+  const total = 21 + kCt.length;
+  const buf = new ArrayBuffer(total);
+  const dv = new DataView(buf);
+  const u8 = new Uint8Array(buf);
+  dv.setUint32(0, 0x56344B59); // "V4KY"
+  u8[4] = 4;
+  dv.setUint32(5, epoch);
+  u8.set(kIv, 9);
+  u8.set(kCt, 21);
   return u8;
 }
 
@@ -227,20 +240,21 @@ async function main() {
   });
   console.log(`✅ master.bin rotado -> Epoch #${nextEpoch}`);
 
-  const sourcesDir = path.resolve('vault-sources');
-  const outDir = path.resolve('public/v');
-  fs.mkdirSync(outDir, { recursive: true });
-  fs.writeFileSync(path.resolve('public/.nojekyll'), '');
+  const publicDir = path.resolve('public');
+  fs.rmSync(publicDir, { recursive: true, force: true });
+  const outV = path.join(publicDir, 'v');
+  const outK = path.join(publicDir, 'k');
+  fs.mkdirSync(outV, { recursive: true });
+  fs.mkdirSync(outK, { recursive: true });
+  fs.writeFileSync(path.join(publicDir, '.nojekyll'), '');
 
-  // Conservar el panel index.html si existe en la raíz del repo
   const rootIndex = path.resolve('index.html');
   if (fs.existsSync(rootIndex)) {
-    fs.copyFileSync(rootIndex, path.resolve('public/index.html'));
-  } else {
-    fs.writeFileSync(path.resolve('public/index.html'), '<!doctype html><meta charset="utf-8"><title>403</title>');
+    fs.copyFileSync(rootIndex, path.join(publicDir, 'index.html'));
   }
 
-  const expiresAt = Date.now() + 4.5 * 60 * 60 * 1000;
+  const sourcesDir = path.resolve('vault-sources');
+  const expiresAt = Math.floor(Date.now() + 4.5 * 60 * 60 * 1000);
   let count = 0;
 
   if (fs.existsSync(sourcesDir)) {
@@ -257,19 +271,35 @@ async function main() {
         ikm, 512
       ));
 
-      const { meta, ctRaw } = await quadEncryptBinary(packed, itemKey64, `V4|${nextEpoch}|${slug}`);
+      const aadStr = `V4|${nextEpoch}|${expiresAt}|${slug}`;
+      const { meta, ctRaw } = await quadEncryptBinary(packed, itemKey64, aadStr);
       const locks = await wrapKeyForDomains(itemKey64, rawPkg.domains || []);
-      if (locks) meta.locks = locks;
-      else meta.ek = b64(itemKey64);
+
+      // Enlazar la llave criptográficamente al SHA-256 exacto del ciphertext
+      const ctHash = new Uint8Array(await subtle.digest('SHA-256', ctRaw));
+      const kKey = await subtle.importKey('raw', ctHash, 'AES-GCM', false, ['encrypt']);
+      const kIv = rb(12);
+      const keyPayload = enc.encode(JSON.stringify(locks ? { locks } : { ek: b64(itemKey64) }));
+      const kCt = new Uint8Array(await subtle.encrypt(
+        { name: 'AES-GCM', iv: kIv, additionalData: enc.encode(`V4KY|${nextEpoch}|${slug}`) },
+        kKey,
+        keyPayload
+      ));
+
+      const kt = crypto.createHmac('sha256', newMasterKey).update(`${nextEpoch}|${slug}`).digest('hex').slice(0, 24);
+      meta.kt = kt;
 
       const binData = packV4Bin(nextEpoch, expiresAt, meta, ctRaw);
-      fs.writeFileSync(path.join(outDir, `${slug}.bin`), binData);
+      const keyData = packV4Key(nextEpoch, kIv, kCt);
+
+      fs.writeFileSync(path.join(outV, `${slug}.bin`), binData);
+      fs.writeFileSync(path.join(outK, `${kt}.bin`), keyData);
       count++;
-      console.log(`🔐 Generado public/v/${slug}.bin (${binData.length} bytes)`);
+      console.log(`🔐 Generado /v/${slug}.bin + /k/${kt}.bin (Epoch #${nextEpoch})`);
     }
   }
 
-  console.log(`🚀 Listo: ${count} archivo(s) .bin`);
+  console.log(`🚀 Listo: ${count} item(s) con doble binario rotativo`);
 }
 
 main().catch((err) => {
