@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Encrypt HTML V4-QUAD // 100% GitHub Actions Vault</title>
+<title>Encrypt HTML V4-QUAD // Panel 1-Clic GitHub Vault</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -78,6 +78,7 @@ header p { margin: 0; font-size: 13px; color: var(--text-muted); }
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
 }
 
 .panel-title span {
@@ -104,6 +105,19 @@ header p { margin: 0; font-size: 13px; color: var(--text-muted); }
   color: #34d399;
   border: 1px solid rgba(16, 185, 129, 0.35);
   font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge.working {
+  background: rgba(245, 158, 11, 0.15);
+  color: #fbbf24;
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+.badge.err {
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+  border-color: rgba(239, 68, 68, 0.35);
 }
 
 label {
@@ -174,7 +188,25 @@ textarea {
   color: #a7f3d0;
   margin-bottom: 18px;
   line-height: 1.45;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
 }
+
+.clear-link {
+  color: #94a3b8;
+  font-size: 11px;
+  text-decoration: underline;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+  min-width: auto;
+  flex: 0;
+}
+.clear-link:hover { color: #fff; background: none; }
 
 .btn-group {
   display: flex;
@@ -295,15 +327,15 @@ footer {
 
 <div class="container">
   <header>
-    <h1>Encrypt HTML V4-QUAD // 100% GitHub Actions Vault</h1>
-    <p>Cero servicios externos &middot; Gzip + Padding CSPRNG + HKDF-SHA512 + AES-256-GCM + ChaCha20 + S-Box CBC + AES-256-GCM + Rotación .bin cada 3h</p>
+    <h1>Encrypt HTML V4-QUAD // Panel 1-Clic GitHub Vault</h1>
+    <p>Cifrá, subí a GitHub, rotá el .bin y compilá el snippet final desde acá sin tocar nada más</p>
   </header>
 
   <div class="studio-grid">
     <div class="panel">
       <div class="panel-title">
         <span>Configuración y Origen</span>
-        <div class="badge">100% GITHUB // MÁXIMO FORZADO</div>
+        <div class="badge">V4-QUAD // MÁXIMO FORZADO</div>
       </div>
 
       <div class="form-group">
@@ -315,14 +347,14 @@ footer {
         <div class="form-group">
           <label for="mode">Modo de Entrega</label>
           <select id="mode">
-            <option value="gh">GitHub Actions + GitHub Pages .bin (Rotación 3h)</option>
+            <option value="gh">GitHub Actions + Pages .bin (1-Clic + Rotación 3h)</option>
             <option value="auto">Autoejecutable Offline Máximo (Sin red)</option>
           </select>
         </div>
 
         <div class="form-group">
-          <label for="pw" id="pwLabel">VAULT_ARCHIVE_SECRET (Mismo Secret de GitHub)</label>
-          <input id="pw" type="password" autocomplete="new-password" placeholder="Clave secreta fuerte...">
+          <label for="pw" id="pwLabel">VAULT_ARCHIVE_SECRET (Tu clave secreta)</label>
+          <input id="pw" type="password" autocomplete="new-password" placeholder="La misma clave del Secret de GitHub...">
         </div>
       </div>
 
@@ -343,39 +375,39 @@ footer {
             <input id="pagesBase" type="url" placeholder="https://tuusuario.github.io/mi-vault">
           </div>
           <div class="form-group" style="margin-bottom:0">
-            <label for="ghPat">GitHub PAT (Opcional, solo para subir desde aquí)</label>
-            <input id="ghPat" type="password" placeholder="github_pat_... (nunca va al snippet)">
+            <label for="ghPat">GitHub Token (PAT) — Se recuerda solo en tu PC</label>
+            <input id="ghPat" type="password" placeholder="github_pat_... (nunca sale en el snippet)">
           </div>
         </div>
       </div>
 
       <div class="form-group">
-        <label for="domains">Bloqueo Criptográfico de Dominio (Recomendado, separado por comas)</label>
+        <label for="domains">Bloqueo Criptográfico de Dominio (Opcional — dejá vacío para probar)</label>
         <input id="domains" type="text" placeholder="ej: midominio.com, www.midominio.com">
       </div>
 
       <div class="lock-banner">
-        <strong>Blindaje Permanente Activo:</strong> Sin prompt &bull; 4 capas cifradas (AES-256-GCM + ChaCha20 + S-Box CBC + AES-256-GCM) &bull; Archivo binario puro <code>.bin</code> &bull; Blob URL Auto-Revoke &bull; Anti-DevTools + autodestrucción &bull; Cero APIs externas.
+        <span><strong>Blindaje Máximo Activo:</strong> Sin prompt &bull; 4 capas (AES256+ChaCha20+SBox+AES256) &bull; Blob Auto-Revoke &bull; Anti-DevTools.</span>
+        <button type="button" id="clearSaved" class="clear-link">Borrar datos guardados</button>
       </div>
 
       <div class="btn-group">
-        <button id="gen">
-          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-          Compilar Snippet Máximo
+        <button id="publishOneClick" class="success">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          Publicar de Una (Subir + Rotar + Compilar)
         </button>
-        <button id="downloadEncBtn" class="secondary">Descargar .enc.json</button>
-        <button id="pushGhBtn" class="success">Subir a GitHub y Rotar</button>
+        <button id="gen" class="secondary" style="flex:0.6">Solo Compilar Snippet</button>
       </div>
     </div>
 
     <div class="panel">
       <div class="panel-title">
-        <span>Salida Compilada &amp; Sandbox</span>
+        <span>Salida Compilada &amp; Vista Previa</span>
         <div class="badge" id="outStatus">Esperando</div>
       </div>
 
       <div class="form-group" style="margin-bottom: 8px;">
-        <label>Snippet Final Autoejecutable (Sin prompt)</label>
+        <label>Snippet Final Autoejecutable (Pegalo en tu web)</label>
         <pre id="out">// El snippet cifrado V4-QUAD aparecerá aquí...</pre>
         <div class="stats-bar">
           <span id="statSize">0 bytes</span>
@@ -406,6 +438,7 @@ footer {
 
 <script>
 const enc = new TextEncoder();
+const STORAGE_KEY = 'v4_quad_studio_cfg';
 
 function toUrlSafe(b64) { return b64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
 function abToB64(buffer) {
@@ -415,6 +448,14 @@ function abToB64(buffer) {
     bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
   }
   return toUrlSafe(btoa(bin));
+}
+function utf8ToStdB64(str) {
+  const bytes = enc.encode(str);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) {
+    bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  }
+  return btoa(bin);
 }
 function rb(n) { return crypto.getRandomValues(new Uint8Array(n)); }
 function rid(p = '_q') { return p + Array.from(rb(3), b => b.toString(16).padStart(2, '0')).join(''); }
@@ -661,7 +702,6 @@ function buildHardenedRuntime(innerFetchOrKeyLogic) {
 })();`;
 }
 
-// MODO 1: 100% GitHub Pages .bin (Formato binario V4BN)
 function generateGitHubPagesBinSnippet(slug, pagesBase) {
   const cleanBase = pagesBase.replace(/\/+$/, '');
   const binUrl = `${cleanBase}/v/${slug}.bin`;
@@ -685,7 +725,6 @@ function generateGitHubPagesBinSnippet(slug, pagesBase) {
   return `<div id="${v}" class="aes-v" style="width:100%;display:block;position:relative;aspect-ratio:16/9;background:transparent;margin:0 auto;overflow:hidden;border-radius:10px;"></div><script>${runtime}<\/script>`;
 }
 
-// MODO 2: Offline Máximo
 async function generateOfflineQuadSnippet(html, pw, domainsStr) {
   const payload = await packPayload(html);
   const masterSeed = await crypto.subtle.digest('SHA-512', enc.encode(pw + '|' + abToB64(rb(24))));
@@ -717,17 +756,20 @@ async function generateOfflineQuadSnippet(html, pw, domainsStr) {
   return `<div id="${v}" class="aes-v" style="width:100%;display:block;position:relative;aspect-ratio:16/9;background:transparent;margin:0 auto;overflow:hidden;border-radius:10px;"></div><script>${runtime}<\/script>`;
 }
 
-// UI & Eventos
+// --- Elementos UI ---
 const modeEl = document.getElementById('mode');
 const ghBox = document.getElementById('ghBox');
 const ghRepoEl = document.getElementById('ghRepo');
 const pagesBaseEl = document.getElementById('pagesBase');
+const slugEl = document.getElementById('slug');
+const ghPatEl = document.getElementById('ghPat');
+const domainsEl = document.getElementById('domains');
 const pwLabel = document.getElementById('pwLabel');
-const downloadEncBtn = document.getElementById('downloadEncBtn');
-const pushGhBtn = document.getElementById('pushGhBtn');
+const publishBtn = document.getElementById('publishOneClick');
 const genBtn = document.getElementById('gen');
 const copyBtn = document.getElementById('copy');
 const previewBtn = document.getElementById('previewBtn');
+const clearSavedBtn = document.getElementById('clearSaved');
 const outEl = document.getElementById('out');
 const statSize = document.getElementById('statSize');
 const statLayers = document.getElementById('statLayers');
@@ -738,8 +780,40 @@ const toast = document.getElementById('toast');
 function showToast(msg, type = 'ok') {
   toast.textContent = msg;
   toast.className = 'toast show' + (type === 'warn' ? ' warn' : type === 'err' ? ' err' : '');
-  setTimeout(() => toast.classList.remove('show'), 3000);
+  setTimeout(() => toast.classList.remove('show'), 3200);
 }
+
+function setStatus(text, style = '') {
+  outStatus.textContent = text;
+  outStatus.className = 'badge' + (style ? ' ' + style : '');
+}
+
+// Recordar configuración en el navegador (localStorage)
+function saveConfig() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify({
+    ghRepo: ghRepoEl.value.trim(),
+    pagesBase: pagesBaseEl.value.trim(),
+    slug: slugEl.value.trim(),
+    ghPat: ghPatEl.value.trim(),
+    domains: domainsEl.value.trim()
+  }));
+}
+
+function loadConfig() {
+  try {
+    const cfg = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    if (cfg.ghRepo) ghRepoEl.value = cfg.ghRepo;
+    if (cfg.pagesBase) pagesBaseEl.value = cfg.pagesBase;
+    if (cfg.slug) slugEl.value = cfg.slug;
+    if (cfg.ghPat) ghPatEl.value = cfg.ghPat;
+    if (cfg.domains) domainsEl.value = cfg.domains;
+  } catch {}
+}
+loadConfig();
+
+[ghRepoEl, pagesBaseEl, slugEl, ghPatEl, domainsEl].forEach(el => {
+  el.addEventListener('input', saveConfig);
+});
 
 ghRepoEl.addEventListener('input', () => {
   const parts = ghRepoEl.value.trim().split('/');
@@ -748,132 +822,188 @@ ghRepoEl.addEventListener('input', () => {
     pagesBaseEl.value = repo.toLowerCase() === `${owner.toLowerCase()}.github.io`
       ? `https://${owner}.github.io`
       : `https://${owner}.github.io/${repo}`;
+    saveConfig();
   }
+});
+
+clearSavedBtn.addEventListener('click', () => {
+  localStorage.removeItem(STORAGE_KEY);
+  ghRepoEl.value = '';
+  pagesBaseEl.value = '';
+  ghPatEl.value = '';
+  domainsEl.value = '';
+  showToast('Datos guardados borrados de este navegador');
 });
 
 modeEl.addEventListener('change', () => {
   const isGh = modeEl.value === 'gh';
   ghBox.classList.toggle('active', isGh);
-  downloadEncBtn.style.display = isGh ? 'flex' : 'none';
-  pushGhBtn.style.display = isGh ? 'flex' : 'none';
+  publishBtn.style.display = isGh ? 'flex' : 'none';
+  genBtn.textContent = isGh ? 'Solo Compilar Snippet' : 'Compilar Snippet Máximo';
   pwLabel.textContent = isGh
-    ? 'VAULT_ARCHIVE_SECRET (Mismo Secret de GitHub)'
+    ? 'VAULT_ARCHIVE_SECRET (Tu clave secreta)'
     : 'Entropía / Semilla Maestra';
 });
+
+function compileSnippetOnly() {
+  const slug = slugEl.value.trim();
+  const pagesBase = pagesBaseEl.value.trim();
+  if (!slug || !pagesBase) {
+    showToast('Completa Slug y Repositorio/URL Pages', 'warn'); return false;
+  }
+  const snip = generateGitHubPagesBinSnippet(slug, pagesBase);
+  outEl.textContent = snip;
+  statSize.textContent = new Blob([snip]).size + ' bytes';
+  statLayers.textContent = 'Capas: .bin V4BN (3h) + HKDF + AES256 + ChaCha20 + SBox-CBC + AES256';
+  return true;
+}
 
 genBtn.addEventListener('click', async () => {
   const html = document.getElementById('html').value;
   const pw = document.getElementById('pw').value;
-  const domains = document.getElementById('domains').value;
-  const m = modeEl.value;
-
-  if (m === 'auto' && (!html || !pw)) {
-    showToast('Introduce HTML y Semilla Maestra', 'warn'); return;
+  const domains = domainsEl.value;
+  if (modeEl.value === 'gh') {
+    if (compileSnippetOnly()) {
+      setStatus('Snippet Listo');
+      showToast('Snippet compilado');
+    }
+    return;
   }
-
+  if (!html || !pw) { showToast('Introduce HTML y Semilla Maestra', 'warn'); return; }
   try {
     genBtn.disabled = true;
-    let snip = '';
-    if (m === 'gh') {
-      const slug = document.getElementById('slug').value.trim();
-      const pagesBase = pagesBaseEl.value.trim();
-      if (!slug || !pagesBase) {
-        showToast('Completa Slug y URL de GitHub Pages (o usuario/repo)', 'warn');
-        return;
-      }
-      snip = generateGitHubPagesBinSnippet(slug, pagesBase);
-      statLayers.textContent = 'Capas: .bin V4BN (3h) + HKDF + AES256 + ChaCha20 + SBox-CBC + AES256';
-      outStatus.textContent = 'GitHub .bin V4';
-    } else {
-      snip = await generateOfflineQuadSnippet(html, pw, domains);
-      statLayers.textContent = 'Capas: Gzip + Pad + HKDF + AES256 + ChaCha20 + SBox-CBC + AES256';
-      outStatus.textContent = 'Offline V4-QUAD';
-    }
+    const snip = await generateOfflineQuadSnippet(html, pw, domains);
     outEl.textContent = snip;
     statSize.textContent = new Blob([snip]).size + ' bytes';
-    showToast('Snippet V4-QUAD compilado al máximo');
+    statLayers.textContent = 'Capas: Gzip + Pad + HKDF + AES256 + ChaCha20 + SBox-CBC + AES256';
+    setStatus('Offline V4-QUAD');
+    showToast('Snippet Offline compilado');
   } catch (e) {
-    console.error(e);
-    showToast('Error criptográfico: ' + e.message, 'err');
+    showToast('Error: ' + e.message, 'err');
   } finally {
     genBtn.disabled = false;
   }
 });
 
-downloadEncBtn.addEventListener('click', async () => {
-  const html = document.getElementById('html').value;
-  const pw = document.getElementById('pw').value;
-  const slug = document.getElementById('slug').value.trim();
-  const domains = document.getElementById('domains').value;
-  if (!html || !pw || !slug) {
-    showToast('Necesitas HTML, Slug y VAULT_ARCHIVE_SECRET', 'warn'); return;
+// Monitorear en vivo el Action de GitHub tras el push
+async function pollGitHubAction(repo, pat, commitSha) {
+  const headers = {
+    'Authorization': `Bearer ${pat}`,
+    'Accept': 'application/vnd.github+json'
+  };
+  for (let i = 0; i < 30; i++) {
+    await new Promise(r => setTimeout(r, 4000));
+    try {
+      const r = await fetch(`https://api.github.com/repos/${repo}/actions/runs?head_sha=${commitSha}&per_page=5`, {
+        headers, cache: 'no-store'
+      });
+      if (r.status === 403) {
+        setStatus('Subido (Esperá ~45s)', 'working');
+        return;
+      }
+      if (!r.ok) continue;
+      const data = await r.json();
+      const run = (data.workflow_runs || [])[0];
+      if (!run) {
+        setStatus('Iniciando Action...', 'working');
+        continue;
+      }
+      if (run.status !== 'completed') {
+        setStatus('Rotando .bin en GitHub...', 'working');
+        continue;
+      }
+      if (run.conclusion === 'success') {
+        setStatus('✅ Publicado en Pages');
+        showToast('✅ ¡Publicado y rotado! Ya podés copiar o probar Preview');
+      } else {
+        setStatus('❌ Falló Action (' + run.conclusion + ')', 'err');
+        showToast('❌ El Action falló: revisá tu Secret VAULT_ARCHIVE_SECRET', 'err');
+      }
+      return;
+    } catch {}
   }
-  const pkg = await buildEncryptedSourcePackage(html, pw, slug, domains);
-  const blob = new Blob([JSON.stringify(pkg, null, 2)], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `${slug}.enc.json`;
-  a.click();
-  URL.revokeObjectURL(a.href);
-  showToast(`Descargado ${slug}.enc.json -> súbelo a vault-sources/`);
-});
+  setStatus('Subido (Revisar Actions)', 'working');
+}
 
-pushGhBtn.addEventListener('click', async () => {
+// Botón 1-CLIC: Cifra -> Sube -> Compila -> Monitorea
+publishBtn.addEventListener('click', async () => {
   const html = document.getElementById('html').value;
   const pw = document.getElementById('pw').value;
-  const slug = document.getElementById('slug').value.trim();
-  const domains = document.getElementById('domains').value;
+  const slug = slugEl.value.trim();
+  const domains = domainsEl.value;
   const repo = ghRepoEl.value.trim();
-  const pat = document.getElementById('ghPat').value.trim();
-  if (!html || !pw || !slug || !repo || !pat) {
-    showToast('Completa HTML, VAULT_ARCHIVE_SECRET, Slug, Repo y GitHub PAT', 'warn'); return;
+  const pat = ghPatEl.value.trim();
+  const pagesBase = pagesBaseEl.value.trim();
+
+  if (!html || !pw || !slug || !repo || !pat || !pagesBase) {
+    showToast('Completá HTML, VAULT_ARCHIVE_SECRET, Repo, Slug y GitHub Token (PAT)', 'warn');
+    return;
   }
+
+  saveConfig();
+
   try {
-    pushGhBtn.disabled = true;
-    pushGhBtn.textContent = 'Cifrando y subiendo...';
+    publishBtn.disabled = true;
+    publishBtn.textContent = '1/3 Cifrando HTML...';
+    setStatus('Cifrando...', 'working');
+
     const pkg = await buildEncryptedSourcePackage(html, pw, slug, domains);
-    const contentB64 = btoa(unescape(encodeURIComponent(JSON.stringify(pkg, null, 2))));
+    const contentB64 = utf8ToStdB64(JSON.stringify(pkg, null, 2));
     const apiUrl = `https://api.github.com/repos/${repo}/contents/vault-sources/${slug}.enc.json`;
     const headers = {
       'Authorization': `Bearer ${pat}`,
       'Accept': 'application/vnd.github+json',
       'Content-Type': 'application/json'
     };
+
+    publishBtn.textContent = '2/3 Subiendo a GitHub...';
     let sha;
-    const check = await fetch(apiUrl, { headers });
+    const check = await fetch(apiUrl, { headers, cache: 'no-store' });
     if (check.ok) { sha = (await check.json()).sha; }
 
     const putRes = await fetch(apiUrl, {
       method: 'PUT',
       headers,
       body: JSON.stringify({
-        message: `vault: update encrypted source ${slug}`,
+        message: `vault: update ${slug}`,
         content: contentB64,
         ...(sha ? { sha } : {})
       })
     });
-    if (!putRes.ok) throw new Error('GitHub API ' + putRes.status);
-    showToast('Subido a vault-sources/ — GitHub Actions ya está rotando el .bin!');
+    if (!putRes.ok) {
+      const errTxt = await putRes.text();
+      throw new Error(`GitHub ${putRes.status}: ${errTxt.slice(0, 120)}`);
+    }
+    const putData = await putRes.json();
+
+    publishBtn.textContent = '3/3 Compilando Snippet...';
+    compileSnippetOnly();
+    setStatus('Rotando .bin en GitHub...', 'working');
+    showToast('Subido! Esperando que GitHub Pages publique...');
+
+    await pollGitHubAction(repo, pat, putData.commit.sha);
   } catch (e) {
-    showToast('Error GitHub API: ' + e.message, 'err');
+    console.error(e);
+    setStatus('Error al publicar', 'err');
+    showToast('Error: ' + e.message, 'err');
   } finally {
-    pushGhBtn.disabled = false;
-    pushGhBtn.textContent = 'Subir a GitHub y Rotar';
+    publishBtn.disabled = false;
+    publishBtn.innerHTML = `<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg> Publicar de Una (Subir + Rotar + Compilar)`;
   }
 });
 
 copyBtn.addEventListener('click', async () => {
   const txt = outEl.textContent;
-  if (!txt || txt.startsWith('//')) { showToast('Compila un snippet primero', 'warn'); return; }
+  if (!txt || txt.startsWith('//')) { showToast('Compilá o publicá primero', 'warn'); return; }
   await navigator.clipboard.writeText(txt);
   showToast('Copiado al portapapeles');
 });
 
 previewBtn.addEventListener('click', () => {
   const snippet = outEl.textContent;
-  if (!snippet || snippet.startsWith('//')) { showToast('Compila un snippet primero', 'warn'); return; }
-  if (document.getElementById('domains').value.trim()) {
-    showToast('Aviso: si el dominio actual no coincide con el bloqueo, se autodestruirá', 'warn');
+  if (!snippet || snippet.startsWith('//')) { showToast('Compilá o publicá primero', 'warn'); return; }
+  if (domainsEl.value.trim()) {
+    showToast('Aviso: si el dominio actual no coincide, el snippet se autodestruirá', 'warn');
   }
   sandbox.srcdoc = `<!doctype html>
 <html lang="es" style="height:100%;width:100%;margin:0;padding:0;background:transparent;overflow:hidden;">
@@ -881,7 +1011,7 @@ previewBtn.addEventListener('click', () => {
 <body style="margin:0;padding:0;height:100%;width:100%;background:transparent;display:block;">
 ${snippet}
 </body></html>`;
-  showToast('Preview renderizado (mantén DevTools cerrado)');
+  showToast('Preview ejecutado (mantené F12 cerrado)');
 });
 </script>
 </body>
