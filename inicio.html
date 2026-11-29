@@ -29,18 +29,18 @@ body {
   font-family: 'Plus Jakarta Sans', sans-serif;
   background: radial-gradient(circle at top center, #111c33 0%, var(--bg-main) 60%);
   margin: 0;
-  padding: 24px 16px;
+  padding: 32px 20px;
   color: var(--text-main);
   -webkit-font-smoothing: antialiased;
   min-height: 100vh;
 }
 
 .container { max-width: 1360px; margin: 0 auto; }
-header { margin-bottom: 24px; text-align: center; }
+header { margin-bottom: 28px; text-align: center; }
 
 header h1 {
   margin: 0 0 6px 0;
-  font-size: 26px;
+  font-size: 28px;
   font-weight: 700;
   letter-spacing: -0.5px;
   background: linear-gradient(135deg, #fff 0%, #60a5fa 100%);
@@ -53,7 +53,7 @@ header p { margin: 0; font-size: 13px; color: var(--text-muted); }
 .studio-grid {
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
-  gap: 20px;
+  gap: 24px;
 }
 
 @media (max-width: 960px) {
@@ -64,7 +64,7 @@ header p { margin: 0; font-size: 13px; color: var(--text-muted); }
   background: var(--bg-card);
   border: 1px solid var(--border-color);
   border-radius: 16px;
-  padding: 22px;
+  padding: 24px;
   display: flex;
   flex-direction: column;
   box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
@@ -73,7 +73,7 @@ header p { margin: 0; font-size: 13px; color: var(--text-muted); }
 .panel-title {
   font-size: 15px;
   font-weight: 600;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
   color: var(--text-main);
   display: flex;
   align-items: center;
@@ -83,46 +83,93 @@ header p { margin: 0; font-size: 13px; color: var(--text-muted); }
 
 .panel-title span { display: flex; align-items: center; gap: 8px; }
 .panel-title span::before {
-  content: ''; display: inline-block; width: 7px; height: 7px;
-  background: var(--accent); border-radius: 50%; box-shadow: 0 0 8px var(--accent);
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--accent);
 }
 
 .badge {
-  font-size: 11px; padding: 3px 10px; border-radius: 20px;
-  background: rgba(16, 185, 129, 0.14); color: #34d399;
-  border: 1px solid rgba(16, 185, 129, 0.35); font-weight: 600; white-space: nowrap;
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: rgba(16, 185, 129, 0.14);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  font-weight: 600;
+  white-space: nowrap;
 }
-.badge.working { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border-color: rgba(245, 158, 11, 0.35); }
-.badge.err { background: rgba(239, 68, 68, 0.15); color: #f87171; border-color: rgba(239, 68, 68, 0.35); }
+.badge.working {
+  background: rgba(245, 158, 11, 0.15);
+  color: #fbbf24;
+  border-color: rgba(245, 158, 11, 0.35);
+}
+.badge.err {
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+  border-color: rgba(239, 68, 68, 0.35);
+}
 
 label {
-  display: block; font-size: 11px; font-weight: 700; text-transform: uppercase;
-  letter-spacing: 0.5px; margin-bottom: 7px; color: var(--text-muted);
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 7px;
+  color: var(--text-muted);
 }
 
-.form-group { margin-bottom: 14px; }
-.row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-@media (max-width: 600px) { .row-2 { grid-template-columns: 1fr; } }
+.form-group { margin-bottom: 16px; }
+
+.row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 600px) {
+  .row-2 { grid-template-columns: 1fr; }
+}
 
 textarea, input, select {
-  width: 100%; padding: 11px 14px; border-radius: 10px;
-  border: 1px solid var(--border-color); background: var(--bg-input);
-  color: #fff; font-size: 13.5px; transition: all 0.2s ease; font-family: inherit;
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-input);
+  color: #fff;
+  font-size: 13.5px;
+  transition: all 0.2s ease;
+  font-family: inherit;
 }
 
 textarea:focus, input:focus, select:focus {
-  outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
 }
 
 textarea {
-  min-height: 200px; font-family: 'JetBrains Mono', monospace;
-  font-size: 12.5px; resize: vertical; line-height: 1.55;
+  min-height: 220px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px;
+  resize: vertical;
+  line-height: 1.55;
 }
 
 .gh-box {
-  display: none; padding: 14px; border-radius: 12px;
-  background: rgba(59, 130, 246, 0.06); border: 1px dashed rgba(59, 130, 246, 0.4); margin-bottom: 14px;
+  display: none;
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(59, 130, 246, 0.06);
+  border: 1px dashed rgba(59, 130, 246, 0.4);
+  margin-bottom: 16px;
 }
+
 .gh-box.active { display: block; }
 
 .diag-box {
@@ -144,61 +191,147 @@ textarea {
 .diag-box.show { display: block; }
 
 .lock-banner {
-  background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.28);
-  border-radius: 10px; padding: 10px 14px; font-size: 12px; color: #a7f3d0;
-  margin-bottom: 16px; line-height: 1.45; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.28);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 12px;
+  color: #a7f3d0;
+  margin-bottom: 18px;
+  line-height: 1.45;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
 .clear-link {
-  color: #94a3b8; font-size: 11px; text-decoration: underline; cursor: pointer;
-  background: none; border: 0; padding: 0; min-width: auto; flex: 0;
+  color: #94a3b8;
+  font-size: 11px;
+  text-decoration: underline;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+  min-width: auto;
+  flex: 0;
 }
 .clear-link:hover { color: #fff; background: none; }
 
-.btn-group { display: flex; gap: 10px; margin-top: auto; flex-wrap: wrap; }
+.btn-group {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+  flex-wrap: wrap;
+}
 
 button {
-  flex: 1; min-width: 140px; padding: 12px 16px; border-radius: 10px; border: 0;
-  background: var(--accent); color: #fff; cursor: pointer; font-weight: 600; font-size: 13.5px;
-  transition: all 0.2s ease; display: flex; align-items: center; justify-content: center; gap: 8px;
+  flex: 1;
+  min-width: 140px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 0;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13.5px;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 }
+
 button:hover { background: var(--accent-hover); }
 button:disabled { opacity: 0.55; cursor: not-allowed; }
-button.secondary { background: transparent; border: 1px solid var(--border-color); color: var(--text-main); }
-button.secondary:hover { background: var(--bg-input); border-color: var(--text-muted); }
+
+button.secondary {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+}
+
+button.secondary:hover {
+  background: var(--bg-input);
+  border-color: var(--text-muted);
+}
+
 button.success { background: var(--accent-success); }
 button.success:hover { background: #059669; }
 
 pre {
-  margin: 0; white-space: pre-wrap; word-break: break-all; background: #060911;
-  color: #38bdf8; padding: 14px; border-radius: 10px; height: 155px; overflow: auto;
-  font-family: 'JetBrains Mono', monospace; font-size: 11.5px; border: 1px solid rgba(255,255,255,0.06); line-height: 1.5;
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-all;
+  background: #060911;
+  color: #38bdf8;
+  padding: 14px;
+  border-radius: 10px;
+  height: 165px;
+  overflow: auto;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px;
+  border: 1px solid rgba(255,255,255,0.06);
+  line-height: 1.5;
 }
 
 .stats-bar {
-  display: flex; justify-content: space-between; font-size: 11px;
-  color: var(--text-muted); margin-top: 6px; font-family: 'JetBrains Mono', monospace;
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 6px;
+  font-family: 'JetBrains Mono', monospace;
 }
 
 .preview-ratio-wrapper {
-  width: 100%; position: relative; aspect-ratio: 16 / 9; background: transparent;
-  border-radius: 12px; border: 1px solid var(--border-color); overflow: hidden; margin-top: 8px;
+  width: 100%;
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: transparent;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+  margin-top: 8px;
 }
+
 .preview-ratio-wrapper iframe {
-  position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; display: block;
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  border: none; display: block;
 }
 
 .toast {
-  position: fixed; bottom: 24px; right: 24px; background: var(--accent-success); color: #fff;
-  padding: 12px 22px; border-radius: 30px; font-size: 13.5px; font-weight: 600;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35); opacity: 0; transform: translateY(10px);
-  transition: all 0.25s ease; pointer-events: none; z-index: 1000;
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: var(--accent-success);
+  color: #fff;
+  padding: 12px 22px;
+  border-radius: 30px;
+  font-size: 13.5px;
+  font-weight: 600;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.25s ease;
+  pointer-events: none;
+  z-index: 1000;
 }
+
 .toast.show { opacity: 1; transform: translateY(0); }
 .toast.warn { background: var(--accent-warn); color: #111; }
 .toast.err { background: var(--accent-danger); }
 
-footer { margin-top: 26px; font-size: 12px; color: var(--text-muted); text-align: center; }
+footer {
+  margin-top: 30px;
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: center;
+}
 </style>
 </head>
 <body>
@@ -206,14 +339,14 @@ footer { margin-top: 26px; font-size: 12px; color: var(--text-muted); text-align
 <div class="container">
   <header>
     <h1>Encrypt HTML V4-QUAD // Panel 1-Clic GitHub Vault</h1>
-    <p>Auto-configura Pages, cifra, sube a GitHub, diagnostica en vivo y compila el snippet final</p>
+    <p>Doble Binario Rotativo (SHA-256 Bound) + HKDF-SHA512 + AES-256-GCM + ChaCha20 + S-Box CBC + AES-256-GCM</p>
   </header>
 
   <div class="studio-grid">
     <div class="panel">
       <div class="panel-title">
         <span>Configuración y Origen</span>
-        <div class="badge">V4-QUAD // MÁXIMO FORZADO</div>
+        <div class="badge">V4-QUAD // BLINDAJE EXTREMO</div>
       </div>
 
       <div class="form-group">
@@ -225,7 +358,7 @@ footer { margin-top: 26px; font-size: 12px; color: var(--text-muted); text-align
         <div class="form-group">
           <label for="mode">Modo de Entrega</label>
           <select id="mode">
-            <option value="gh">GitHub Actions + Pages .bin (1-Clic + Rotación 3h)</option>
+            <option value="gh">GitHub Actions + Doble .bin (Rotación 3h)</option>
             <option value="auto">Autoejecutable Offline Máximo (Sin red)</option>
           </select>
         </div>
@@ -260,12 +393,12 @@ footer { margin-top: 26px; font-size: 12px; color: var(--text-muted); text-align
       </div>
 
       <div class="form-group">
-        <label for="domains">Bloqueo Criptográfico de Dominio (Opcional — dejá vacío para probar)</label>
+        <label for="domains">Bloqueo Criptográfico de Dominio (Opcional — PBKDF2 150k + Anti-Embed)</label>
         <input id="domains" type="text" placeholder="ej: midominio.com, www.midominio.com">
       </div>
 
       <div class="lock-banner">
-        <span><strong>Blindaje Máximo Activo:</strong> Sin prompt &bull; 4 capas (AES256+ChaCha20+SBox+AES256) &bull; Inyección en memoria sin srcdoc &bull; Anti-DevTools.</span>
+        <span><strong>Blindaje Máximo Activo:</strong> Sin prompt &bull; Doble binario SHA-256 &bull; Anti-DevTools PC + Trampa 3-ticks móvil &bull; Escudo <code>srcdoc</code>.</span>
         <button type="button" id="clearSaved" class="clear-link">Borrar datos guardados</button>
       </div>
 
@@ -296,8 +429,14 @@ footer { margin-top: 26px; font-size: 12px; color: var(--text-muted); text-align
       </div>
 
       <div class="btn-group" style="margin-bottom: 14px; margin-top: 8px; flex: 0;">
-        <button id="copy" class="secondary">Copiar Código</button>
-        <button id="previewBtn" class="secondary">Interpretar Preview</button>
+        <button id="copy" class="secondary">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+          Copiar Código
+        </button>
+        <button id="previewBtn" class="secondary">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+          Interpretar Preview
+        </button>
       </div>
 
       <label>Entorno Sandbox (Estricto 16:9)</label>
@@ -310,7 +449,7 @@ footer { margin-top: 26px; font-size: 12px; color: var(--text-muted); text-align
   </div>
 
   <footer>
-    Encrypt HTML V4-QUAD &middot; 100% GitHub Actions + GitHub Pages .bin + Rotación cada 3 horas.
+    Encrypt HTML V4-QUAD &middot; 100% GitHub Actions + Doble Binario Rotativo + Blindaje Inteligente Cero Falsos Positivos.
   </footer>
 </div>
 
@@ -464,7 +603,7 @@ async function wrapKeyForDomains(master64, domainsStr) {
     const ds = rb(16), di = rb(12);
     const ikm = await crypto.subtle.importKey('raw', enc.encode(dom), 'PBKDF2', false, ['deriveKey']);
     const wk = await crypto.subtle.deriveKey(
-      { name: 'PBKDF2', salt: ds, iterations: 100000, hash: 'SHA-512' },
+      { name: 'PBKDF2', salt: ds, iterations: 150000, hash: 'SHA-512' },
       ikm, { name: 'AES-GCM', length: 256 }, false, ['encrypt']
     );
     const wrapped = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: di }, wk, master64);
@@ -493,8 +632,9 @@ async function buildEncryptedSourcePackage(html, archiveSecret, slug, domainsStr
   };
 }
 
-function buildHardenedRuntime(innerFetchOrKeyLogic) {
+function buildHardenedRuntime(divId, innerFetchOrKeyLogic) {
   const sk = (rb(1)[0] % 200) + 23;
+  const prime = [3, 5, 7, 11, 13][rb(1)[0] % 5];
   const fnS = rid('_s');
   const fnB = rid('_b');
   const fnCC = rid('_c');
@@ -502,26 +642,50 @@ function buildHardenedRuntime(innerFetchOrKeyLogic) {
   const fnDec = rid('_d');
   const fnHost = rid('_h');
   const fnUnwrap = rid('_u');
+  const fnKill = rid('_k');
 
   const H = (str) => {
-    const arr = Array.from(enc.encode(str)).map((b, i) => b ^ ((sk + i * 7) & 255));
+    const arr = Array.from(enc.encode(str)).map((b, i) => b ^ ((sk + i * prime) & 255));
     return `${fnS}([${arr.join(',')}])`;
   };
 
-  const injectInnerShield = `<script>document.addEventListener('contextmenu',e=>e.preventDefault());document.addEventListener('keydown',e=>{if(e.key==='F12'||(e.ctrlKey&&e.shiftKey&&'IJCK'.includes(e.key.toUpperCase()))||(e.ctrlKey&&'US'.includes(e.key.toUpperCase()))||(e.metaKey&&e.altKey&&'IJC'.includes(e.key.toUpperCase())))e.preventDefault();});<\/script>`;
+  const innerShield = `<script>(function(){const b=e=>e.preventDefault();document.addEventListener('contextmenu',b);document.addEventListener('selectstart',b);document.addEventListener('dragstart',b);document.addEventListener('copy',b);document.addEventListener('keydown',e=>{const k=e.key.toUpperCase();if(e.key==='F12'||(e.ctrlKey&&e.shiftKey&&'IJCK'.includes(k))||(e.ctrlKey&&'USP'.includes(k))||(e.metaKey&&e.altKey&&'IJCU'.includes(k)))b(e);});})();<\/script>`;
 
   return `(async function(){
-  const ${fnS}=a=>new TextDecoder().decode(new Uint8Array(a.map((v,i)=>v^((${sk}+i*7)&255))));
-  const _c=document.currentScript.previousElementSibling;
+  const ${fnS}=a=>new TextDecoder().decode(new Uint8Array(a.map((v,i)=>v^((${sk}+i*${prime})&255))));
+  const _c=document.getElementById(${H(divId)});
+  if(!_c)return;
+  let _locked=false;
+  const ${fnKill}=()=>{
+    if(_locked)return;_locked=true;
+    try{_c.innerHTML='';}catch{}
+  };
   try{
-    document.addEventListener(${H('contextmenu')},e=>e.preventDefault());
-    document.addEventListener(${H('keydown')},e=>{if(e.key===${H('F12')}||(e.ctrlKey&&e.shiftKey&&${H('IJCK')}.includes(e.key.toUpperCase()))||(e.ctrlKey&&${H('US')}.includes(e.key.toUpperCase())))e.preventDefault();});
+    const _blk=e=>e.preventDefault();
+    document.addEventListener(${H('contextmenu')},_blk);
+    document.addEventListener(${H('keydown')},e=>{
+      const _k=e.key.toUpperCase();
+      if(e.key===${H('F12')}||(e.ctrlKey&&e.shiftKey&&${H('IJCK')}.includes(_k))||(e.ctrlKey&&${H('USP')}.includes(_k))||(e.metaKey&&e.altKey&&${H('IJCU')}.includes(_k)))_blk(e);
+    });
+
+    // Protección multi-capa cero falsos positivos:
+    // 1) En PC (no táctil): detecta DevTools acoplado (>210px)
+    // 2) En PC y Móvil: detecta 3 pausas consecutivas reales de debugger (>600ms x 3)
+    const _isTouch=('ontouchstart'in window)||(navigator.maxTouchPoints>0);
     let _dh=0;
-    setInterval(()=>{
-      const _t=performance.now();
+    const _iv=setInterval(()=>{
+      if(_locked){clearInterval(_iv);return;}
+      if(!_isTouch){
+        try{
+          if(Math.abs(window.outerWidth-window.innerWidth)>210||Math.abs(window.outerHeight-window.innerHeight)>210){
+            ${fnKill}();return;
+          }
+        }catch{}
+      }
+      const _t0=performance.now();
       (function(){}).constructor(${H('debugger')})();
-      if(performance.now()-_t>1200){if(++_dh>=2)_c.innerHTML='';}else{_dh=0;}
-    },1800);
+      if(performance.now()-_t0>600){if(++_dh>=3){${fnKill}();return;}}else{_dh=0;}
+    },1600);
 
     const ${fnB}=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
     const ${fnCC}=(k,n,d)=>{const s=new Uint32Array(16),x=new Uint32Array(16),b=new Uint8Array(64),o=new Uint8Array(d.length);s[0]=0x61707865;s[1]=0x3320646e;s[2]=0x79622d32;s[3]=0x6b206574;for(let i=0;i<8;i++)s[4+i]=k[i*4]|k[i*4+1]<<8|k[i*4+2]<<16|k[i*4+3]<<24;s[12]=1;for(let i=0;i<3;i++)s[13+i]=n[i*4]|n[i*4+1]<<8|n[i*4+2]<<16|n[i*4+3]<<24;const q=(a,B,c,D)=>{x[a]=(x[a]+x[B])|0;x[D]^=x[a];x[D]=x[D]<<16|x[D]>>>16;x[c]=(x[c]+x[D])|0;x[B]^=x[c];x[B]=x[B]<<12|x[B]>>>20;x[a]=(x[a]+x[B])|0;x[D]^=x[a];x[D]=x[D]<<8|x[D]>>>24;x[c]=(x[c]+x[D])|0;x[B]^=x[c];x[B]=x[B]<<7|x[B]>>>25;};for(let f=0;f<d.length;f+=64){x.set(s);for(let r=0;r<10;r++){q(0,4,8,12);q(1,5,9,13);q(2,6,10,14);q(3,7,11,15);q(0,5,10,15);q(1,6,11,12);q(2,7,8,13);q(3,4,9,14);}for(let i=0;i<16;i++){const v=(x[i]+s[i])|0;b[i*4]=v&255;b[i*4+1]=v>>>8&255;b[i*4+2]=v>>>16&255;b[i*4+3]=v>>>24&255;}s[12]=(s[12]+1)|0;for(let i=0;i<Math.min(64,d.length-f);i++)o[f+i]=d[f+i]^b[i];}return o;};
@@ -549,7 +713,7 @@ function buildHardenedRuntime(innerFetchOrKeyLogic) {
       for(const _l of _lk){
         try{
           const _ik=await crypto.subtle.importKey(${H('raw')},_te.encode(_h),${H('PBKDF2')},false,[${H('deriveKey')}]);
-          const _wk=await crypto.subtle.deriveKey({name:${H('PBKDF2')},salt:${fnB}(_l.s),iterations:100000,hash:${H('SHA-512')}},_ik,{name:${H('AES-GCM')},length:256},false,[${H('decrypt')}]);
+          const _wk=await crypto.subtle.deriveKey({name:${H('PBKDF2')},salt:${fnB}(_l.s),iterations:150000,hash:${H('SHA-512')}},_ik,{name:${H('AES-GCM')},length:256},false,[${H('decrypt')}]);
           return new Uint8Array(await crypto.subtle.decrypt({name:${H('AES-GCM')},iv:${fnB}(_l.i)},_wk,${fnB}(_l.w)));
         }catch{}
       }
@@ -557,6 +721,7 @@ function buildHardenedRuntime(innerFetchOrKeyLogic) {
     };
 
     ${innerFetchOrKeyLogic({ H, fnB, fnDec, fnUnwrap })}
+    if(_locked)return;
 
     const _pa=_pt[0],_pb=_pt[1],_gz=_pt.subarray(2+_pa,_pt.length-_pb);
     let _raw;
@@ -566,17 +731,21 @@ function buildHardenedRuntime(innerFetchOrKeyLogic) {
       _raw=new Uint8Array(await new Response(_ds.readable).arrayBuffer());
     }else{_raw=_gz.subarray(1);}
     let _h=new TextDecoder().decode(_raw);
-    const _fx=${H('<style>html,body{margin:0;padding:0;width:100%;height:100%;background:transparent;overflow:hidden;}#flow-player{width:100%!important;height:100%!important;max-width:100%!important;margin:0!important;border-radius:0!important;}</style>' + injectInnerShield)};
+    const _fx=${H('<style>html,body{margin:0;padding:0;width:100%;height:100%;background:transparent;overflow:hidden;-webkit-user-select:none;user-select:none;}#flow-player{width:100%!important;height:100%!important;max-width:100%!important;margin:0!important;border-radius:0!important;}</style>' + innerShield)};
     _h=_h.includes(${H('</head>')})?_h.replace(${H('</head>')},_fx+${H('</head>')}):_fx+_h;
     const _f=document.createElement(${H('iframe')});
     _f.style=${H('width:100%;height:100%;border:none;display:block;margin:0;padding:0;position:absolute;top:0;left:0;')};
     _f.setAttribute(${H('allow')},${H('autoplay;fullscreen;encrypted-media;picture-in-picture;orientation-lock;screen-wake-lock;')});
     _f.setAttribute(${H('allowfullscreen')},'');
+    _f.srcdoc=_h;
+    _h='';
+    try{
+      const _ga=_f.getAttribute.bind(_f);
+      _f.getAttribute=a=>String(a).toLowerCase()===${H('srcdoc')}?'':_ga(a);
+      Object.defineProperty(_f,${H('srcdoc')},{get:()=>'',set:()=>{},configurable:false});
+    }catch{}
     _c.innerHTML='';
     _c.appendChild(_f);
-    const _dc=_f.contentWindow.document;
-    _dc.open();_dc.write(_h);_dc.close();
-    _h='';
   }catch(e){}
 })();`;
 }
@@ -586,10 +755,11 @@ function getBinUrl(slug, pagesBase) {
 }
 
 function generateGitHubPagesBinSnippet(slug, pagesBase) {
-  const binUrl = getBinUrl(slug, pagesBase);
+  const cleanBase = pagesBase.replace(/\/+$/, '');
+  const binUrl = getBinUrl(slug, cleanBase);
   const v = rid('_v');
 
-  const runtime = buildHardenedRuntime(({ H, fnB, fnDec, fnUnwrap }) => `
+  const runtime = buildHardenedRuntime(v, ({ H, fnB, fnDec, fnUnwrap }) => `
     const _rs=await fetch(${H(binUrl)}+'?t='+Math.floor(Date.now()/60000),{cache:${H('no-store')}});
     if(!_rs.ok)throw 0;
     const _ab=await _rs.arrayBuffer();
@@ -601,10 +771,22 @@ function generateGitHubPagesBinSnippet(slug, pagesBase) {
     const _ml=_dv.getUint32(17);
     const _mt=JSON.parse(new TextDecoder().decode(_u8.subarray(21,21+_ml)));
     const _ct=_u8.subarray(21+_ml);
-    const _m=(_mt.locks&&_mt.locks.length)?await ${fnUnwrap}(_mt.locks):${fnB}(_mt.ek);
-    const _pt=await ${fnDec}(_m,_mt,_ct,${H('V4|')}+_ep+'|'+${H(slug)});
+
+    const _ctHash=new Uint8Array(await crypto.subtle.digest(${H('SHA-256')},_ct));
+    const _kr=await fetch(${H(cleanBase + '/k/')}+_mt.kt+${H('.bin')} +'?t='+_ep,{cache:${H('no-store')}});
+    if(!_kr.ok)throw 0;
+    const _kab=await _kr.arrayBuffer();
+    const _kdv=new DataView(_kab),_ku8=new Uint8Array(_kab);
+    if(_kdv.getUint32(0)!==0x56344B59||_ku8[4]!==4||_kdv.getUint32(5)!==_ep)throw 0;
+    const _kIv=_ku8.subarray(9,21),_kCt=_ku8.subarray(21);
+    const _kk=await crypto.subtle.importKey(${H('raw')},_ctHash,${H('AES-GCM')},false,[${H('decrypt')}]);
+    const _kDec=await crypto.subtle.decrypt({name:${H('AES-GCM')},iv:_kIv,additionalData:new TextEncoder().encode(${H('V4KY|')}+_ep+'|'+${H(slug)})},_kk,_kCt);
+    const _ko=JSON.parse(new TextDecoder().decode(_kDec));
+
+    const _m=(_ko.locks&&_ko.locks.length)?await ${fnUnwrap}(_ko.locks):${fnB}(_ko.ek);
+    const _pt=await ${fnDec}(_m,_mt,_ct,${H('V4|')}+_ep+'|'+_ex+'|'+${H(slug)});
   `);
-  return `<div id="${v}" class="aes-v" style="width:100%;display:block;position:relative;aspect-ratio:16/9;background:transparent;margin:0 auto;overflow:hidden;border-radius:10px;"></div><script>${runtime}<\/script>`;
+  return `<div id="${v}" class="aes-v" style="width:100%;display:block;position:relative;aspect-ratio:16/9;background:transparent;margin:0 auto;overflow:hidden;border-radius:10px;"><span style="display:none">.</span></div><script>${runtime}<\/script>`;
 }
 
 async function generateOfflineQuadSnippet(html, pw, domainsStr) {
@@ -617,7 +799,7 @@ async function generateOfflineQuadSnippet(html, pw, domainsStr) {
   const metaJson = JSON.stringify({ s: encRes.s, i1: encRes.i1, n2: encRes.n2, sn: encRes.sn, i4: encRes.i4 });
 
   const v = rid('_o');
-  const runtime = buildHardenedRuntime(({ H, fnB, fnDec, fnUnwrap }) => {
+  const runtime = buildHardenedRuntime(v, ({ H, fnB, fnDec, fnUnwrap }) => {
     let keyLogic;
     if (locks) {
       keyLogic = `const _m=await ${fnUnwrap}(${JSON.stringify(locks)});`;
@@ -635,7 +817,7 @@ async function generateOfflineQuadSnippet(html, pw, domainsStr) {
       const _pt=await ${fnDec}(_m,${metaJson},${fnB}(${H(encRes.ct)}),${H(aad)});
     `;
   });
-  return `<div id="${v}" class="aes-v" style="width:100%;display:block;position:relative;aspect-ratio:16/9;background:transparent;margin:0 auto;overflow:hidden;border-radius:10px;"></div><script>${runtime}<\/script>`;
+  return `<div id="${v}" class="aes-v" style="width:100%;display:block;position:relative;aspect-ratio:16/9;background:transparent;margin:0 auto;overflow:hidden;border-radius:10px;"><span style="display:none">.</span></div><script>${runtime}<\/script>`;
 }
 
 // --- Elementos UI ---
@@ -735,7 +917,7 @@ function compileSnippetOnly() {
   const snip = generateGitHubPagesBinSnippet(slug, pagesBase);
   outEl.textContent = snip;
   statSize.textContent = new Blob([snip]).size + ' bytes';
-  statLayers.textContent = 'Capas: .bin V4BN (3h) + HKDF + AES256 + ChaCha20 + SBox-CBC + AES256';
+  statLayers.textContent = 'Capas: Doble .bin SHA256 + HKDF + AES256 + ChaCha20 + SBox-CBC + AES256';
   return true;
 }
 
@@ -772,7 +954,7 @@ async function diagnoseFailedRun(repo, headers, runId) {
       return `<strong>Falló en el paso:</strong> <code>${stepName}</code><br>Causa probable: 1) No creaste el Secret <code>VAULT_ARCHIVE_SECRET</code> en Settings, o 2) Quedó un archivo viejo en <code>vault-sources/</code> cifrado con otra clave anterior.`;
     }
     if (stepName.includes('Pages')) {
-      return `<strong>Falló en el paso:</strong> <code>${stepName}</code><br>Causa probable: En GitHub → <em>Settings → Pages → Source</em> todavía no está en <b>GitHub Actions</b> (o faltan permisos en el workflow).`;
+      return `<strong>Falló en el paso:</strong> <code>${stepName}</code><br>Causa probable: En GitHub → <em>Settings → Pages → Source</em> todavía no está en <b>GitHub Actions</b>.`;
     }
     return `<strong>Falló el paso:</strong> <code>${stepName}</code> (Run #${runId}).`;
   } catch {
@@ -796,7 +978,7 @@ async function pollGitHubAction(repo, pat, commitSha) {
 
       if (run.conclusion === 'success') {
         setStatus('✅ Publicado en Pages');
-        showDiag('✅ <strong>¡Todo verde!</strong> El archivo <code>.bin</code> cifrado ya está publicado en GitHub Pages y rotando cada 3h. Ya podés tocar <b>Interpretar Preview</b> o copiar tu snippet.', true);
+        showDiag('✅ <strong>¡Todo verde!</strong> Doble binario publicado y rotando cada 3h. Ya podés tocar <b>Interpretar Preview</b> o copiar tu snippet.', true);
         showToast('✅ ¡Publicado y rotado!');
       } else {
         setStatus('❌ Falló Action', 'err');
