@@ -2,7 +2,7 @@ name: Rotate Master Key & Deploy Protected Bins (V5-HW)
 
 on:
   schedule:
-    - cron: '0 */3 * * *'
+    - cron: '19 */3 * * *'
   push:
     paths:
       - 'vault-sources/**'
@@ -22,8 +22,6 @@ concurrency:
 
 jobs:
   build:
-    # Para hardware TPM 2.0 real en el servidor, cambia la línea de abajo a:
-    # runs-on: [self-hosted, linux, tpm2]
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
