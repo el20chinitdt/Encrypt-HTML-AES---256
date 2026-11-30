@@ -402,7 +402,7 @@ footer {
         <div class="form-group">
           <label for="mode">Modo de Entrega</label>
           <select id="mode">
-            <option value="gh">GitHub Actions + Doble .bin V5-HW (Rotación 3h)</option>
+            <option value="gh">GitHub Actions + Doble .bin V5-HW (Rotación sin expiración)</option>
             <option value="auto">Autoejecutable Offline Máximo V5-HW (Sin red)</option>
           </select>
         </div>
@@ -530,7 +530,6 @@ function normHost(d) {
   return String(d || '').trim().toLowerCase().replace(/^https?:\/\//, '').split('/')[0].split(':')[0].replace(/^www\./, '');
 }
 
-// --- IndexedDB para CryptoKeys no-extraíbles y Bóveda cifrada ---
 function openVaultDb() {
   return new Promise((resolve, reject) => {
     const req = indexedDB.open(IDB_NAME, 1);
@@ -576,7 +575,7 @@ async function getOrCreateDeviceWrapKey() {
   if (!key) {
     key = await crypto.subtle.generateKey(
       { name: 'AES-GCM', length: 256 },
-      false, // NO EXTRAÍBLE: el material crudo nunca sale al heap JS
+      false,
       ['encrypt', 'decrypt']
     );
     await idbSet('device_wrap_key', key);
@@ -584,9 +583,8 @@ async function getOrCreateDeviceWrapKey() {
   return key;
 }
 
-// --- WebAuthn FIDO2 (PRF + Firma ECDSA P-256) ---
 let cachedHwCred = null;
-let cachedPrfSecret = null; // 32 bytes transitorios mientras la sesión está desbloqueada
+let cachedPrfSecret = null;
 
 function canUseWebAuthn() {
   return Boolean(window.isSecureContext && navigator.credentials && window.PublicKeyCredential && location.protocol !== 'file:');
@@ -606,7 +604,7 @@ async function registerHardwareKey() {
         name: 'vault-admin-hw',
         displayName: 'Vault Admin (Hardware)'
       },
-      pubKeyCredParams: [{ alg: -7, type: 'public-key' }], // ES256 (P-256)
+      pubKeyCredParams: [{ alg: -7, type: 'public-key' }],
       authenticatorSelection: {
         residentKey: 'preferred',
         userVerification: 'required'
@@ -673,7 +671,6 @@ async function sealVaultInIdb(payloadObj) {
   const ivDev = rb(12);
   const jsonBytes = enc.encode(JSON.stringify(payloadObj));
 
-  // Capa 1: si hay secreto PRF de hardware, ciframos primero con PRF-HKDF
   let innerData = jsonBytes;
   let prfIvB64 = null;
   let sealedWithPrf = false;
@@ -699,7 +696,6 @@ async function sealVaultInIdb(payloadObj) {
     }
   }
 
-  // Capa 2: ciframos SIEMPRE con la CryptoKey no-extraíble almacenada en IndexedDB
   const devCt = new Uint8Array(await crypto.subtle.encrypt(
     { name: 'AES-GCM', iv: ivDev, additionalData: enc.encode('V5-DEV-VAULT') },
     deviceKey, innerData
@@ -744,7 +740,6 @@ async function unsealVaultFromIdb() {
   return JSON.parse(dec.decode(plainBytes));
 }
 
-// --- Criptografía V5-HW (4 Capas Aceleradas por Silicio + Claves No-Extraíbles) ---
 async function packPayload(html) {
   const raw = enc.encode(html);
   let gz;
@@ -856,47 +851,25 @@ function buildHardenedRuntime(divId, innerFetchOrKeyLogic) {
   const fnDec = rid('_d');
   const fnHosts = rid('_h');
   const fnUnwrap = rid('_u');
-  const fnKill = rid('_k');
 
   const H = (str) => {
     const arr = Array.from(enc.encode(str)).map((b, i) => b ^ ((sk + i * prime) & 255));
     return `${fnS}([${arr.join(',')}])`;
   };
 
-  const innerShield = `<script>(function(){const b=e=>e.preventDefault();document.addEventListener('contextmenu',b);document.addEventListener('selectstart',b);document.addEventListener('dragstart',b);document.addEventListener('copy',b);document.addEventListener('keydown',e=>{const k=e.key.toUpperCase();if(e.key==='F12'||(e.ctrlKey&&e.shiftKey&&'IJCK'.includes(k))||(e.ctrlKey&&'USP'.includes(k))||(e.metaKey&&e.altKey&&'IJCU'.includes(k)))b(e);});})();<\/script>`;
+  const innerShield = `<script>(function(){const b=e=>e.preventDefault();document.addEventListener('contextmenu',b);document.addEventListener('selectstart',b);document.addEventListener('dragstart',b);document.addEventListener('copy',b);document.addEventListener('keydown',e=>{const k=(e.key||'').toUpperCase();if(e.key==='F12'||(e.ctrlKey&&e.shiftKey&&'IJCK'.includes(k))||(e.ctrlKey&&'USP'.includes(k))||(e.metaKey&&e.altKey&&'IJCU'.includes(k)))b(e);});})();<\/script>`;
 
   return `(async function(){
   const ${fnS}=a=>new TextDecoder().decode(new Uint8Array(a.map((v,i)=>v^((${sk}+i*${prime})&255))));
   const _c=document.getElementById(${H(divId)});
   if(!_c)return;
-  let _locked=false;
-  const ${fnKill}=()=>{
-    if(_locked)return;_locked=true;
-    try{_c.innerHTML='';}catch{}
-  };
   try{
     const _blk=e=>e.preventDefault();
     document.addEventListener(${H('contextmenu')},_blk);
     document.addEventListener(${H('keydown')},e=>{
-      const _k=e.key.toUpperCase();
+      const _k=(e.key||'').toUpperCase();
       if(e.key===${H('F12')}||(e.ctrlKey&&e.shiftKey&&${H('IJCK')}.includes(_k))||(e.ctrlKey&&${H('USP')}.includes(_k))||(e.metaKey&&e.altKey&&${H('IJCU')}.includes(_k)))_blk(e);
     });
-
-    const _isTouch=('ontouchstart'in window)||(navigator.maxTouchPoints>0);
-    let _dh=0;
-    const _iv=setInterval(()=>{
-      if(_locked){clearInterval(_iv);return;}
-      if(!_isTouch&&window.self===window.top){
-        try{
-          if(Math.abs(window.outerWidth-window.innerWidth)>210||Math.abs(window.outerHeight-window.innerHeight)>210){
-            ${fnKill}();return;
-          }
-        }catch{}
-      }
-      const _t0=performance.now();
-      (function(){}).constructor(${H('debugger')})();
-      if(performance.now()-_t0>600){if(++_dh>=3){${fnKill}();return;}}else{_dh=0;}
-    },1600);
 
     const ${fnB}=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
     const ${fnDec}=async(_m,_p,_ct,_aad)=>{
@@ -940,7 +913,6 @@ function buildHardenedRuntime(divId, innerFetchOrKeyLogic) {
     };
 
     ${innerFetchOrKeyLogic({ H, fnB, fnDec, fnUnwrap })}
-    if(_locked)return;
 
     const _pa=_pt[0],_pb=_pt[1],_gz=_pt.subarray(2+_pa,_pt.length-_pb);
     let _raw;
@@ -980,21 +952,19 @@ function generateGitHubPagesBinSnippet(slug, pagesBase) {
   const v = rid('_v');
 
   const runtime = buildHardenedRuntime(v, ({ H, fnB, fnDec, fnUnwrap }) => `
-    const _rs=await fetch(${H(binUrl)}+'?t='+Math.floor(Date.now()/60000),{cache:${H('no-store')}});
-    if(!_rs.ok)throw 0;
+    const _ft=async u=>{for(let i=0;i<3;i++){try{const r=await fetch(u,{cache:${H('no-store')}});if(r.ok)return r;}catch{}if(i<2)await new Promise(r=>setTimeout(r,350*(i+1)));}throw 0;};
+    const _rs=await _ft(${H(binUrl)}+'?t='+Math.floor(Date.now()/60000));
     const _ab=await _rs.arrayBuffer();
     const _dv=new DataView(_ab),_u8=new Uint8Array(_ab);
     if(_dv.getUint32(0)!==0x56354857||_u8[4]!==5)throw 0;
     const _ep=_dv.getUint32(5);
     const _ex=_dv.getFloat64(9);
-    if(Date.now()>_ex)throw 0;
     const _ml=_dv.getUint32(17);
     const _mt=JSON.parse(new TextDecoder().decode(_u8.subarray(21,21+_ml)));
     const _ct=_u8.subarray(21+_ml);
 
     const _ctHash=new Uint8Array(await crypto.subtle.digest(${H('SHA-256')},_ct));
-    const _kr=await fetch(${H(cleanBase + '/k/')}+_mt.kt+${H('.bin')}+'?t='+_ep,{cache:${H('no-store')}});
-    if(!_kr.ok)throw 0;
+    const _kr=await _ft(${H(cleanBase + '/k/')}+_mt.kt+${H('.bin')}+'?t='+_ep);
     const _kab=await _kr.arrayBuffer();
     const _kdv=new DataView(_kab),_ku8=new Uint8Array(_kab);
     if(_kdv.getUint32(0)!==0x56354B59||_ku8[4]!==5||_kdv.getUint32(5)!==_ep)throw 0;
@@ -1050,7 +1020,6 @@ async function generateOfflineHwSnippet(html, pw, domainsStr) {
   return `<div id="${v}" class="aes-v" style="width:100%;display:block;position:relative;aspect-ratio:16/9;background:transparent;margin:0 auto;overflow:hidden;border-radius:10px;"><span style="display:none">.</span></div><script>${runtime}<\/script>`;
 }
 
-// --- Elementos UI ---
 const modeEl = document.getElementById('mode');
 const ghBox = document.getElementById('ghBox');
 const ghRepoEl = document.getElementById('ghRepo');
@@ -1142,7 +1111,6 @@ function applyCfgPayload(cfg) {
 
 async function initVault() {
   try {
-    // Migrar automáticamente si había algo viejo en texto plano en localStorage
     const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEY);
     cachedHwCred = await idbGet('hw_cred');
     const sealed = await idbGet('sealed_cfg');
@@ -1155,7 +1123,6 @@ async function initVault() {
         showToast('Config migrada de localStorage a IndexedDB cifrado');
       } catch {}
     } else if (sealed && !sealed.sealedWithPrf) {
-      // Si estaba sellado con DeviceKey no-extraíble sin PRF, se desbloquea automáticamente
       try { applyCfgPayload(await unsealVaultFromIdb()); } catch {}
     }
     renderHwUi(await idbGet('sealed_cfg'));
@@ -1168,7 +1135,7 @@ initVault();
 btnRegisterHw.addEventListener('click', async () => {
   try {
     btnRegisterHw.disabled = true;
-    const hw = await registerHardwareKey();
+    await registerHardwareKey();
     renderHwUi(await idbGet('sealed_cfg'));
     showToast('Llave Hardware vinculada. Copiá VAULT_HARDWARE_PUBKEYS a GitHub.');
     if (ghPatEl.value.trim() || pwEl.value) {
