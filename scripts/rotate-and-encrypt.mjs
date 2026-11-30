@@ -35,7 +35,6 @@ const normHost = (d) =>
     .split(':')[0]
     .replace(/^www\./, '');
 
-// --- Integración opcional con Hardware TPM 2.0 físico (Self-Hosted Runner) ---
 function useTpm2() {
   if (VAULT_HW_MODE === 'tpm2') {
     if (!fs.existsSync('/dev/tpmrm0')) {
@@ -52,7 +51,6 @@ function getHardwareEntropy64() {
   const hex = execFileSync('tpm2_getrandom', ['64', '--hex'], { encoding: 'utf8' }).trim();
   const hwRand = Buffer.from(hex, 'hex');
   if (hwRand.length !== 64) throw new Error('tpm2_getrandom devolvió longitud inválida.');
-  // Mezclamos TRNG físico del TPM + CSPRNG del kernel vía SHA-512
   return new Uint8Array(crypto.createHash('sha512').update(swRand).update(hwRand).digest());
 }
 
@@ -67,7 +65,6 @@ async function deriveMasterBinWrappingKey(salt) {
     return subtle.importKey('raw', swBits, 'AES-GCM', false, ['encrypt', 'decrypt']);
   }
 
-  // En modo TPM 2.0, el chip firma el salt con su clave primaria persistente no-extraíble
   const tpmHmacHex = execFileSync(
     'tpm2_hmac',
     ['-c', VAULT_TPM_HANDLE, '-g', 'sha256', '--hex'],
@@ -78,7 +75,6 @@ async function deriveMasterBinWrappingKey(salt) {
   return subtle.importKey('raw', combined, 'AES-GCM', false, ['encrypt', 'decrypt']);
 }
 
-// --- Verificación de Firma de Hardware WebAuthn (ECDSA P-256) ---
 function parseAllowedHardwarePubKeys() {
   const raw = VAULT_HARDWARE_PUBKEYS.trim();
   if (!raw) return [];
@@ -95,7 +91,7 @@ function parseAllowedHardwarePubKeys() {
 }
 
 function verifyWebAuthnSignature(rawPkg, filename, pubKeyObjs) {
-  if (!pubKeyObjs.length) return; // Sin llaves configuradas -> no obligatorio
+  if (!pubKeyObjs.length) return;
   const sig = rawPkg.hwSig;
   if (!sig || !sig.clientDataJSON || !sig.authenticatorData || !sig.signature) {
     throw new Error(`Falta firma WebAuthn de hardware (hwSig) en vault-sources/${filename}`);
@@ -114,7 +110,6 @@ function verifyWebAuthnSignature(rawPkg, filename, pubKeyObjs) {
     throw new Error(`clientData.type inválido en ${filename}`);
   }
 
-  // Verificar challenge == SHA-256(v|slug|ct|updatedAt)
   const pkgVer = rawPkg.v ?? 4;
   const canonical = `${pkgVer}|${rawPkg.slug}|${rawPkg.ct}|${rawPkg.updatedAt}`;
   const expectedChallenge = b64(crypto.createHash('sha256').update(enc.encode(canonical)).digest());
@@ -124,7 +119,6 @@ function verifyWebAuthnSignature(rawPkg, filename, pubKeyObjs) {
     throw new Error(`Challenge WebAuthn manipulado o no coincide con el payload en ${filename}`);
   }
 
-  // Verificar rpIdHash y flags UP (0x01) + UV (0x04 = verificación biométrica/PIN en hardware)
   const expectedRpId = VAULT_RP_ID.trim() || String(sig.rpId || '').trim();
   if (!expectedRpId) {
     throw new Error(`Falta rpId en firma WebAuthn de ${filename}`);
@@ -145,7 +139,6 @@ function verifyWebAuthnSignature(rawPkg, filename, pubKeyObjs) {
     throw new Error(`El autenticador no confirmó presencia ni verificación de usuario (UP+UV) en ${filename}`);
   }
 
-  // signedData = authenticatorData || SHA-256(clientDataJSON)
   const clientHash = crypto.createHash('sha256').update(clientDataBuf).digest();
   const signedData = Buffer.concat([authDataBuf, clientHash]);
 
@@ -155,7 +148,6 @@ function verifyWebAuthnSignature(rawPkg, filename, pubKeyObjs) {
   }
 }
 
-// --- Gestión de master.bin ---
 async function readMasterBin(filePath) {
   if (!fs.existsSync(filePath)) return null;
   const buf = new Uint8Array(fs.readFileSync(filePath));
@@ -219,7 +211,6 @@ function packPayload(html) {
   return out;
 }
 
-// --- Cifrado V5-HW (4 Capas nativas aceleradas por silicio + HKDF no-extraíble) ---
 async function quadEncryptBinaryHw(payloadBytes, itemKey64, aadStr) {
   const salt = rb(32);
   const ikm = await subtle.importKey('raw', itemKey64, 'HKDF', false, ['deriveKey']);
@@ -272,7 +263,7 @@ function packV5Bin(epoch, expiresAt, metaObj, ctRaw) {
   const buf = new ArrayBuffer(total);
   const dv = new DataView(buf);
   const u8 = new Uint8Array(buf);
-  dv.setUint32(0, 0x56354857); // 'V5HW'
+  dv.setUint32(0, 0x56354857);
   u8[4] = 5;
   dv.setUint32(5, epoch);
   dv.setFloat64(9, expiresAt);
@@ -287,7 +278,7 @@ function packV5Key(epoch, kIv, kCt) {
   const buf = new ArrayBuffer(total);
   const dv = new DataView(buf);
   const u8 = new Uint8Array(buf);
-  dv.setUint32(0, 0x56354B59); // 'V5KY'
+  dv.setUint32(0, 0x56354B59);
   u8[4] = 5;
   dv.setUint32(5, epoch);
   u8.set(kIv, 9);
@@ -332,15 +323,14 @@ async function main() {
   }
 
   const sourcesDir = path.resolve('vault-sources');
-  const expiresAt = Math.floor(Date.now() + 4.5 * 60 * 60 * 1000);
+  // Sin caducidad por reloj: incluso snippets anteriores siguen funcionando mientras rotan los .bin
+  const expiresAt = 4102444800000;
   let count = 0;
 
   if (fs.existsSync(sourcesDir)) {
     const files = fs.readdirSync(sourcesDir).filter(f => f.endsWith('.enc.json')).sort();
     for (const file of files) {
       const rawPkg = JSON.parse(fs.readFileSync(path.join(sourcesDir, file), 'utf8'));
-
-      // 1. Verificación obligatoria de firma de llave física si VAULT_HARDWARE_PUBKEYS está configurado
       verifyWebAuthnSignature(rawPkg, file, hwPubKeys);
 
       const slug = cleanSlug(rawPkg.slug || file.replace(/\.enc\.json$/, ''));
