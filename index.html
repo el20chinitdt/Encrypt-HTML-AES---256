@@ -3,72 +3,148 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Encrypt HTML V5-HW // Panel Hardware-Bound GitHub Vault</title>
+<title>Encrypt HTML V6-GPU // Panel Hardware &amp; WebGL2 Ping-Pong Vault</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg-main:#070b14;--bg-card:#101726;--bg-input:#1a2335;--border-color:#2b384e;--text-main:#f3f4f6;--text-muted:#94a3b8;--accent:#3b82f6;--accent-hover:#2563eb;--accent-success:#10b981;--accent-warn:#f59e0b;--accent-danger:#ef4444}
-*{box-sizing:border-box}
-body{font-family:'Plus Jakarta Sans',sans-serif;background:radial-gradient(circle at top center,#111c33 0%,var(--bg-main) 60%);margin:0;padding:32px 20px;color:var(--text-main);-webkit-font-smoothing:antialiased;min-height:100vh}
-.container{max-width:1360px;margin:0 auto}
-header{margin-bottom:28px;text-align:center}
-header h1{margin:0 0 6px 0;font-size:28px;font-weight:700;letter-spacing:-0.5px;background:linear-gradient(135deg,#fff 0%,#34d399 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-header p{margin:0;font-size:13px;color:var(--text-muted)}
-.studio-grid{display:grid;grid-template-columns:1.05fr 0.95fr;gap:24px}
-@media(max-width:960px){.studio-grid{grid-template-columns:1fr}}
-.panel{background:var(--bg-card);border:1px solid var(--border-color);border-radius:16px;padding:24px;display:flex;flex-direction:column;box-shadow:0 12px 35px rgba(0,0,0,0.35)}
-.panel-title{font-size:15px;font-weight:600;margin-bottom:18px;color:var(--text-main);display:flex;align-items:center;justify-content:space-between;gap:8px}
-.panel-title span{display:flex;align-items:center;gap:8px}
-.panel-title span::before{content:'';display:inline-block;width:7px;height:7px;background:var(--accent-success);border-radius:50%;box-shadow:0 0 8px var(--accent-success)}
-.badge{font-size:11px;padding:3px 10px;border-radius:20px;background:rgba(16,185,129,0.14);color:#34d399;border:1px solid rgba(16,185,129,0.35);font-weight:600;white-space:nowrap}
-.badge.working{background:rgba(245,158,11,0.15);color:#fbbf24;border-color:rgba(245,158,11,0.35)}
-.badge.err{background:rgba(239,68,68,0.15);color:#f87171;border-color:rgba(239,68,68,0.35)}
-label{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:7px;color:var(--text-muted)}
-.form-group{margin-bottom:16px}
-.row-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:600px){.row-2{grid-template-columns:1fr}}
-textarea,input,select{width:100%;padding:11px 14px;border-radius:10px;border:1px solid var(--border-color);background:var(--bg-input);color:#fff;font-size:13.5px;transition:all 0.2s ease;font-family:inherit}
-textarea:focus,input:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(59,130,246,0.15)}
-textarea{min-height:200px;font-family:'JetBrains Mono',monospace;font-size:12.5px;resize:vertical;line-height:1.55}
-.hw-box{padding:14px;border-radius:12px;background:rgba(16,185,129,0.06);border:1px solid rgba(16,185,129,0.35);margin-bottom:16px}
-.hw-status-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;font-size:12.5px}
-.hw-pubkey-box{display:none;margin-top:10px;padding:10px;border-radius:8px;background:#060911;border:1px solid rgba(255,255,255,0.08);font-family:'JetBrains Mono',monospace;font-size:11px;color:#34d399;word-break:break-all}
-.hw-pubkey-box.show{display:block}
-.gh-box{display:none;padding:14px;border-radius:12px;background:rgba(59,130,246,0.06);border:1px dashed rgba(59,130,246,0.4);margin-bottom:16px}
-.gh-box.active{display:block}
-.diag-box{display:none;padding:12px 14px;border-radius:10px;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.4);color:#fecaca;font-size:12.5px;margin-bottom:14px;line-height:1.45}
-.diag-box.ok{background:rgba(16,185,129,0.1);border-color:rgba(16,185,129,0.4);color:#a7f3d0}
-.diag-box.show{display:block}
-.lock-banner{background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.28);border-radius:10px;padding:10px 14px;font-size:12px;color:#a7f3d0;margin-bottom:16px;line-height:1.45;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.clear-link{color:#94a3b8;font-size:11px;text-decoration:underline;cursor:pointer;background:none;border:0;padding:0;min-width:auto;flex:0}
-.clear-link:hover{color:#fff;background:none}
-.btn-group{display:flex;gap:10px;margin-top:auto;flex-wrap:wrap}
-button{flex:1;min-width:130px;padding:11px 14px;border-radius:10px;border:0;background:var(--accent);color:#fff;cursor:pointer;font-weight:600;font-size:13px;transition:all 0.2s ease;display:flex;align-items:center;justify-content:center;gap:8px}
-button:hover{background:var(--accent-hover)}
-button:disabled{opacity:0.55;cursor:not-allowed}
-button.sm{padding:8px 12px;font-size:12px;min-width:110px}
-button.secondary{background:transparent;border:1px solid var(--border-color);color:var(--text-main)}
-button.secondary:hover{background:var(--bg-input);border-color:var(--text-muted)}
-button.success{background:var(--accent-success)}
-button.success:hover{background:#059669}
-button.warn{background:var(--accent-warn);color:#111}
-pre{margin:0;white-space:pre-wrap;word-break:break-all;background:#060911;color:#38bdf8;padding:14px;border-radius:10px;height:165px;overflow:auto;font-family:'JetBrains Mono',monospace;font-size:11.5px;border:1px solid rgba(255,255,255,0.06);line-height:1.5}
-.stats-bar{display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted);margin-top:6px;font-family:'JetBrains Mono',monospace}
-.preview-ratio-wrapper{width:100%;position:relative;aspect-ratio:16/9;background:transparent;border-radius:12px;border:1px solid var(--border-color);overflow:hidden;margin-top:8px}
-.preview-ratio-wrapper iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:none;display:block}
-.toast{position:fixed;bottom:24px;right:24px;background:var(--accent-success);color:#fff;padding:12px 22px;border-radius:30px;font-size:13.5px;font-weight:600;box-shadow:0 10px 25px rgba(0,0,0,0.35);opacity:0;transform:translateY(10px);transition:all 0.25s ease;pointer-events:none;z-index:1000}
-.toast.show{opacity:1;transform:translateY(0)}
-.toast.warn{background:var(--accent-warn);color:#111}
-.toast.err{background:var(--accent-danger)}
-footer{margin-top:30px;font-size:12px;color:var(--text-muted);text-align:center}
+:root {
+  --bg-main: #070b14; --bg-card: #101726; --bg-input: #1a2335; --border-color: #2b384e;
+  --text-main: #f3f4f6; --text-muted: #94a3b8; --accent: #3b82f6; --accent-hover: #2563eb;
+  --accent-success: #10b981; --accent-warn: #f59e0b; --accent-danger: #ef4444;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: radial-gradient(circle at top center, #111c33 0%, var(--bg-main) 60%);
+  margin: 0; padding: 32px 20px; color: var(--text-main);
+  -webkit-font-smoothing: antialiased; min-height: 100vh;
+}
+.container { max-width: 1360px; margin: 0 auto; }
+header { margin-bottom: 28px; text-align: center; }
+header h1 {
+  margin: 0 0 6px 0; font-size: 28px; font-weight: 700; letter-spacing: -0.5px;
+  background: linear-gradient(135deg, #fff 0%, #34d399 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+header p { margin: 0; font-size: 13px; color: var(--text-muted); }
+.studio-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 24px; }
+@media (max-width: 960px) { .studio-grid { grid-template-columns: 1fr; } }
+.panel {
+  background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px;
+  padding: 24px; display: flex; flex-direction: column; box-shadow: 0 12px 35px rgba(0,0,0,0.35);
+}
+.panel-title {
+  font-size: 15px; font-weight: 600; margin-bottom: 18px; color: var(--text-main);
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.panel-title span { display: flex; align-items: center; gap: 8px; }
+.panel-title span::before {
+  content: ''; display: inline-block; width: 7px; height: 7px;
+  background: var(--accent-success); border-radius: 50%; box-shadow: 0 0 8px var(--accent-success);
+}
+.badge {
+  font-size: 11px; padding: 3px 10px; border-radius: 20px;
+  background: rgba(16,185,129,0.14); color: #34d399; border: 1px solid rgba(16,185,129,0.35);
+  font-weight: 600; white-space: nowrap;
+}
+.badge.working { background: rgba(245,158,11,0.15); color: #fbbf24; border-color: rgba(245,158,11,0.35); }
+.badge.err { background: rgba(239,68,68,0.15); color: #f87171; border-color: rgba(239,68,68,0.35); }
+label {
+  display: block; font-size: 11px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.5px; margin-bottom: 7px; color: var(--text-muted);
+}
+.form-group { margin-bottom: 16px; }
+.row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 600px) { .row-2 { grid-template-columns: 1fr; } }
+textarea, input, select {
+  width: 100%; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--border-color);
+  background: var(--bg-input); color: #fff; font-size: 13.5px; transition: all 0.2s ease; font-family: inherit;
+}
+textarea:focus, input:focus, select:focus {
+  outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+}
+textarea { min-height: 200px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; resize: vertical; line-height: 1.55; }
+.hw-box {
+  padding: 14px; border-radius: 12px; background: rgba(16,185,129,0.06);
+  border: 1px solid rgba(16,185,129,0.35); margin-bottom: 16px;
+}
+.hw-status-row {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  flex-wrap: wrap; margin-bottom: 10px; font-size: 12.5px;
+}
+.hw-pubkey-box {
+  display: none; margin-top: 10px; padding: 10px; border-radius: 8px; background: #060911;
+  border: 1px solid rgba(255,255,255,0.08); font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: #34d399; word-break: break-all;
+}
+.hw-pubkey-box.show { display: block; }
+.gh-box {
+  display: none; padding: 14px; border-radius: 12px; background: rgba(59,130,246,0.06);
+  border: 1px dashed rgba(59,130,246,0.4); margin-bottom: 16px;
+}
+.gh-box.active { display: block; }
+.diag-box {
+  display: none; padding: 12px 14px; border-radius: 10px; background: rgba(239,68,68,0.1);
+  border: 1px solid rgba(239,68,68,0.4); color: #fecaca; font-size: 12.5px; margin-bottom: 14px; line-height: 1.45;
+}
+.diag-box.ok { background: rgba(16,185,129,0.1); border-color: rgba(16,185,129,0.4); color: #a7f3d0; }
+.diag-box.show { display: block; }
+.lock-banner {
+  background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.28); border-radius: 10px;
+  padding: 10px 14px; font-size: 12px; color: #a7f3d0; margin-bottom: 16px; line-height: 1.45;
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+}
+.clear-link {
+  color: #94a3b8; font-size: 11px; text-decoration: underline; cursor: pointer;
+  background: none; border: 0; padding: 0; min-width: auto; flex: 0;
+}
+.clear-link:hover { color: #fff; background: none; }
+.btn-group { display: flex; gap: 10px; margin-top: auto; flex-wrap: wrap; }
+button {
+  flex: 1; min-width: 130px; padding: 11px 14px; border-radius: 10px; border: 0;
+  background: var(--accent); color: #fff; cursor: pointer; font-weight: 600; font-size: 13px;
+  transition: all 0.2s ease; display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+button:hover { background: var(--accent-hover); }
+button:disabled { opacity: 0.55; cursor: not-allowed; }
+button.sm { padding: 8px 12px; font-size: 12px; min-width: 110px; }
+button.secondary { background: transparent; border: 1px solid var(--border-color); color: var(--text-main); }
+button.secondary:hover { background: var(--bg-input); border-color: var(--text-muted); }
+button.success { background: var(--accent-success); }
+button.success:hover { background: #059669; }
+button.warn { background: var(--accent-warn); color: #111; }
+pre {
+  margin: 0; white-space: pre-wrap; word-break: break-all; background: #060911; color: #38bdf8;
+  padding: 14px; border-radius: 10px; height: 165px; overflow: auto;
+  font-family: 'JetBrains Mono', monospace; font-size: 11.5px; border: 1px solid rgba(255,255,255,0.06); line-height: 1.5;
+}
+.stats-bar {
+  display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted);
+  margin-top: 6px; font-family: 'JetBrains Mono', monospace;
+}
+.preview-ratio-wrapper {
+  width: 100%; position: relative; aspect-ratio: 16/9; background: transparent;
+  border-radius: 12px; border: 1px solid var(--border-color); overflow: hidden; margin-top: 8px;
+}
+.preview-ratio-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; display: block; }
+.toast {
+  position: fixed; bottom: 24px; right: 24px; background: var(--accent-success); color: #fff;
+  padding: 12px 22px; border-radius: 30px; font-size: 13.5px; font-weight: 600;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.35); opacity: 0; transform: translateY(10px);
+  transition: all 0.25s ease; pointer-events: none; z-index: 1000;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+.toast.warn { background: var(--accent-warn); color: #111; }
+.toast.err { background: var(--accent-danger); }
+footer { margin-top: 30px; font-size: 12px; color: var(--text-muted); text-align: center; }
 </style>
 </head>
 <body>
 <div class="container">
   <header>
-    <h1>Encrypt HTML V5-HW // Panel Hardware-Bound GitHub Vault</h1>
-    <p>WebAuthn FIDO2 (PRF + Firma ECDSA P-256) + IndexedDB Non-Extractable + 4 Capas AES-NI (GCM / CBC / CTR / GCM)</p>
+    <h1>Encrypt HTML V6-GPU // Panel Hardware &amp; WebGL2 Ping-Pong Vault</h1>
+    <p>FIDO2 (PRF + ECDSA P-256) + IndexedDB Non-Extractable + WebGL2 8-Pass Ping-Pong FBO + 4 Capas AES-NI</p>
   </header>
 
   <div class="studio-grid">
@@ -99,8 +175,8 @@ footer{margin-top:30px;font-size:12px;color:var(--text-muted);text-align:center}
         <div class="form-group">
           <label for="mode">Modo de Entrega</label>
           <select id="mode">
-            <option value="gh">GitHub Actions + Doble .bin V5-HW (Rotación sin expiración)</option>
-            <option value="auto">Autoejecutable Offline Máximo V5-HW (Sin red)</option>
+            <option value="gh">GitHub Actions + Doble .bin V6-GPU (8-Pass FBO + Sin expiración)</option>
+            <option value="auto">Autoejecutable Offline Máximo V6-GPU (8-Pass FBO)</option>
           </select>
         </div>
         <div class="form-group">
@@ -138,7 +214,7 @@ footer{margin-top:30px;font-size:12px;color:var(--text-muted);text-align:center}
       </div>
 
       <div class="lock-banner">
-        <span><strong>V5-HW:</strong> PAT en IndexedDB &bull; Firma Hardware &bull; Anti-DevTools PC/Móvil + <code>srcdoc</code>.</span>
+        <span><strong>V6-GPU:</strong> WebGL2 8-Pass FBO &bull; Anti-Headless &bull; Anti-DevTools PC/Móvil &bull; FIDO2.</span>
         <button type="button" id="clearSaved" class="clear-link">Purgar bóveda y llaves</button>
       </div>
 
@@ -158,8 +234,8 @@ footer{margin-top:30px;font-size:12px;color:var(--text-muted);text-align:center}
       </div>
       <div id="diagBox" class="diag-box"></div>
       <div class="form-group" style="margin-bottom:8px;">
-        <label>Snippet Final Autoejecutable V5-HW (Pegalo en tu web)</label>
-        <pre id="out">// El snippet cifrado V5-HW aparecerá aquí...</pre>
+        <label>Snippet Final Autoejecutable V6-GPU (Pegalo en tu web)</label>
+        <pre id="out">// El snippet cifrado V6-GPU aparecerá aquí...</pre>
         <div class="stats-bar">
           <span id="statSize">0 bytes</span>
           <span id="statLayers">Capas: —</span>
@@ -180,7 +256,7 @@ footer{margin-top:30px;font-size:12px;color:var(--text-muted);text-align:center}
   </div>
 
   <footer>
-    Encrypt HTML V5-HW &middot; WebAuthn FIDO2 + IndexedDB Non-Extractable + 4 Capas AES-NI + GitHub Actions / TPM 2.0.
+    Encrypt HTML V6-GPU &middot; FIDO2 + IndexedDB Non-Extractable + WebGL2 8-Pass Ping-Pong FBO + 4 Capas AES-NI.
   </footer>
 </div>
 
@@ -222,13 +298,33 @@ function normHost(d) {
   return String(d || '').trim().toLowerCase().replace(/^https?:\/\//, '').split('/')[0].split(':')[0].replace(/^www\./, '');
 }
 
+function rot8(v, k) { v &= 255; return ((v << k) | (v >>> (8 - k))) & 255; }
+function gpu8PassHashJS(in32) {
+  const cur = Uint8Array.from(in32);
+  const nxt = new Uint8Array(32);
+  for (let r = 0; r < 8; r++) {
+    for (let x = 0; x < 8; x++) {
+      const nx = (x + 1 + r) & 7;
+      const px = (x ^ (1 + (r & 3))) & 7;
+      const ao = x * 4, bo = nx * 4, co = px * 4;
+      let k0 = (r + x) & 7; if (k0 === 0) k0 = 1;
+      let k1 = (r * 3 + x + 1) & 7; if (k1 === 0) k1 = 3;
+      const v0 = (rot8((cur[ao] + cur[bo + 1] + r * 37 + x * 13) & 255, k0) ^ cur[co + 2] ^ 0xA5) & 255;
+      const v1 = (rot8((cur[ao + 1] + cur[bo + 2] + v0 + 53) & 255, k1) ^ cur[co + 3] ^ 0x5A) & 255;
+      const v2 = rot8(((cur[ao + 2] ^ cur[bo + 3] ^ v1) + cur[co] + r * 19) & 255, k0);
+      const v3 = ((cur[ao + 3] + v2 + cur[bo] + cur[co + 1] + 0x9E) & 255) ^ rot8(v0, k1);
+      nxt[ao] = v0; nxt[ao + 1] = v1; nxt[ao + 2] = v2; nxt[ao + 3] = v3;
+    }
+    cur.set(nxt);
+  }
+  return cur;
+}
+
 function openVaultDb() {
   return new Promise((resolve, reject) => {
     const req = indexedDB.open(IDB_NAME, 1);
     req.onupgradeneeded = () => {
-      if (!req.result.objectStoreNames.contains(IDB_STORE)) {
-        req.result.createObjectStore(IDB_STORE);
-      }
+      if (!req.result.objectStoreNames.contains(IDB_STORE)) req.result.createObjectStore(IDB_STORE);
     };
     req.onsuccess = () => resolve(req.result);
     req.onerror = () => reject(req.error);
@@ -284,7 +380,7 @@ async function registerHardwareKey() {
   const cred = await navigator.credentials.create({
     publicKey: {
       challenge: rb(32),
-      rp: { name: 'Vault V5-HW Studio', id: location.hostname },
+      rp: { name: 'Vault V6-GPU Studio', id: location.hostname },
       user: { id: rb(16), name: 'vault-admin-hw', displayName: 'Vault Admin (Hardware)' },
       pubKeyCredParams: [{ alg: -7, type: 'public-key' }],
       authenticatorSelection: { residentKey: 'preferred', userVerification: 'required' },
@@ -439,8 +535,8 @@ async function deriveQuadHwKeys(ikmKey, salt32, usage) {
     ikmKey, { name: alg, length: 256 }, false, [usage]
   );
   const [k1, k2, k3, k4] = await Promise.all([
-    d('V5-L1-GCM', 'AES-GCM'), d('V5-L2-CBC', 'AES-CBC'),
-    d('V5-L3-CTR', 'AES-CTR'), d('V5-L4-GCM', 'AES-GCM')
+    d('V6-L1-GCM', 'AES-GCM'), d('V6-L2-CBC', 'AES-CBC'),
+    d('V6-L3-CTR', 'AES-CTR'), d('V6-L4-GCM', 'AES-GCM')
   ]);
   return { k1, k2, k3, k4 };
 }
@@ -483,7 +579,7 @@ async function buildEncryptedSourcePackage(html, archiveSecret, slug, domainsStr
   );
   const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv, additionalData: enc.encode('ARCHIVE|' + slug) }, key, enc.encode(html));
   const domains = [...new Set(domainsStr.split(',').map(normHost).filter(Boolean))];
-  const pkg = { v: 5, slug, domains, salt: abToB64(salt), iv: abToB64(iv), ct: abToB64(ct), updatedAt: new Date().toISOString() };
+  const pkg = { v: 6, slug, domains, salt: abToB64(salt), iv: abToB64(iv), ct: abToB64(ct), updatedAt: new Date().toISOString() };
 
   if (cachedHwCred) {
     const canonical = `${pkg.v}|${pkg.slug}|${pkg.ct}|${pkg.updatedAt}`;
@@ -507,6 +603,7 @@ function buildHardenedRuntime(divId, innerFetchOrKeyLogic) {
   const fnDec = rid('_d');
   const fnHosts = rid('_h');
   const fnUnwrap = rid('_u');
+  const fnGpu = rid('_g');
   const fnKill = rid('_k');
 
   const H = (str) => {
@@ -514,7 +611,10 @@ function buildHardenedRuntime(divId, innerFetchOrKeyLogic) {
     return `${fnS}([${arr.join(',')}])`;
   };
 
-  const innerShield = `<script>(function(){const b=e=>e.preventDefault();document.addEventListener('contextmenu',b);document.addEventListener('selectstart',b);document.addEventListener('dragstart',b);document.addEventListener('copy',b);document.addEventListener('keydown',e=>{const k=(e.key||'').toUpperCase();if(e.key==='F12'||(e.ctrlKey&&e.shiftKey&&'IJCK'.includes(k))||(e.ctrlKey&&'USP'.includes(k))||(e.metaKey&&e.altKey&&'IJCU'.includes(k)))b(e);});let d=0;const iv=setInterval(()=>{try{if(window.eruda||window.VConsole){clearInterval(iv);document.body.innerHTML='';return;}}catch{}const t=performance.now();(function(){}).constructor('debugger')();if(performance.now()-t>1200){if(++d>=3){clearInterval(iv);document.body.innerHTML='';}}else d=0;},2000);})();<\/script>`;
+  const vsSrc = `#version 300 es\nin vec2 p;\nvoid main(){gl_Position=vec4(p,0.0,1.0);}`;
+  const fsSrc = `#version 300 es\nprecision highp float;\nprecision highp int;\nuniform sampler2D u_tex;\nuniform int u_r;\nout vec4 o_col;\nuint rot8(uint v,uint k){return((v<<k)|(v>>(8u-k)))&255u;}\nvoid main(){\nint x=int(gl_FragCoord.x);\nint nx=(x+1+u_r)&7;\nint px=(x^(1+(u_r&3)))&7;\nuvec4 a=uvec4(round(texelFetch(u_tex,ivec2(x,0),0)*255.0));\nuvec4 b=uvec4(round(texelFetch(u_tex,ivec2(nx,0),0)*255.0));\nuvec4 c=uvec4(round(texelFetch(u_tex,ivec2(px,0),0)*255.0));\nuint r=uint(u_r),ux=uint(x);\nuint k0=(r+ux)&7u;if(k0==0u)k0=1u;\nuint k1=(r*3u+ux+1u)&7u;if(k1==0u)k1=3u;\nuint v0=rot8((a.r+b.g+r*37u+ux*13u)&255u,k0)^c.b^0xA5u;\nuint v1=rot8((a.g+b.b+v0+53u)&255u,k1)^c.a^0x5Au;\nuint v2=rot8(((a.b^b.a^v1)+c.r+r*19u)&255u,k0);\nuint v3=((a.a+v2+b.r+c.g+0x9Eu)&255u)^rot8(v0,k1);\no_col=vec4(float(v0),float(v1),float(v2),float(v3))/255.0;\n}`;
+
+  const innerShield = `<script>(function(){const b=e=>e.preventDefault();document.addEventListener('contextmenu',b);document.addEventListener('selectstart',b);document.addEventListener('dragstart',b);document.addEventListener('copy',b);document.addEventListener('keydown',e=>{const k=(e.key||'').toUpperCase();if(e.key==='F12'||(e.ctrlKey&&e.shiftKey&&'IJCK'.includes(k))||(e.ctrlKey&&'USP'.includes(k))||(e.metaKey&&e.altKey&&'IJCU'.includes(k)))b(e);});let d=0;const iv=setInterval(()=>{try{if(navigator.webdriver||window.eruda||window.VConsole){clearInterval(iv);if(document.body)document.body.innerHTML='';return;}}catch{}const t=performance.now();(function(){}).constructor('debugger')();if(performance.now()-t>1200){if(++d>=2){clearInterval(iv);if(document.body)document.body.innerHTML='';}}else d=0;},1800);})();<\/script>`;
 
   return `(async function(){
   const ${fnS}=a=>new TextDecoder().decode(new Uint8Array(a.map((v,i)=>v^((${sk}+i*${prime})&255))));
@@ -523,6 +623,7 @@ function buildHardenedRuntime(divId, innerFetchOrKeyLogic) {
   let _locked=false;
   const ${fnKill}=()=>{if(_locked)return;_locked=true;try{_c.innerHTML='';}catch{}};
   try{
+    if(navigator.webdriver||new RegExp(${H('HeadlessChrome|PhantomJS|Playwright|Puppeteer|SlimerJS')},'i').test(navigator.userAgent||'')){${fnKill}();return;}
     const _blk=e=>e.preventDefault();
     document.addEventListener(${H('contextmenu')},_blk);
     document.addEventListener(${H('keydown')},e=>{
@@ -534,6 +635,7 @@ function buildHardenedRuntime(divId, innerFetchOrKeyLogic) {
     let _dh=0;
     const _iv=setInterval(()=>{
       if(_locked){clearInterval(_iv);return;}
+      try{if(navigator.webdriver||window[${H('eruda')}]||window[${H('VConsole')}]||window[${H('__NIGHTMARE')}]){${fnKill}();return;}}catch{}
       if(!_isTouch&&window.self===window.top){
         try{
           if(Math.abs(window.outerWidth-window.innerWidth)>260||Math.abs(window.outerHeight-window.innerHeight)>260){
@@ -541,21 +643,79 @@ function buildHardenedRuntime(divId, innerFetchOrKeyLogic) {
           }
         }catch{}
       }
-      try{if(window[${H('eruda')}]||window[${H('VConsole')}]){${fnKill}();return;}}catch{}
       const _t0=performance.now();
       (function(){}).constructor(${H('debugger')})();
-      if(performance.now()-_t0>1200){if(++_dh>=3){${fnKill}();return;}}else{_dh=0;}
-    },2000);
+      if(performance.now()-_t0>1200){if(++_dh>=2){${fnKill}();return;}}else{_dh=0;}
+    },1800);
+
+    const ${fnGpu}=_in32=>{
+      const _cv=document.createElement(${H('canvas')});
+      _cv.width=8;_cv.height=1;
+      const _gl=_cv.getContext(${H('webgl2')},{antialias:false,depth:false,stencil:false,alpha:true,preserveDrawingBuffer:false});
+      if(!_gl)throw 0;
+      try{
+        const _dbg=_gl.getExtension(${H('WEBGL_debug_renderer_info')});
+        if(_dbg){
+          const _rn=String(_gl.getParameter(_dbg.UNMASKED_RENDERER_WEBGL)||'');
+          if(new RegExp(${H('SwiftShader|llvmpipe|Softpipe|Mesa OffScreen|VirtualBox|VMware')},'i').test(_rn))throw 0;
+        }
+      }catch(e){if(e===0)throw 0;}
+      const _cp=(t,s)=>{const _sh=_gl.createShader(t);_gl.shaderSource(_sh,s);_gl.compileShader(_sh);if(!_gl.getShaderParameter(_sh,_gl.COMPILE_STATUS))throw 0;return _sh;};
+      const _pr=_gl.createProgram();
+      const _vs=_cp(_gl.VERTEX_SHADER,${H(vsSrc)});
+      const _fs=_cp(_gl.FRAGMENT_SHADER,${H(fsSrc)});
+      _gl.attachShader(_pr,_vs);_gl.attachShader(_pr,_fs);_gl.linkProgram(_pr);
+      if(!_gl.getProgramParameter(_pr,_gl.LINK_STATUS))throw 0;
+      const _vao=_gl.createVertexArray();_gl.bindVertexArray(_vao);
+      const _vb=_gl.createBuffer();_gl.bindBuffer(_gl.ARRAY_BUFFER,_vb);
+      _gl.bufferData(_gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),_gl.STATIC_DRAW);
+      const _loc=_gl.getAttribLocation(_pr,${H('p')});
+      _gl.enableVertexAttribArray(_loc);_gl.vertexAttribPointer(_loc,2,_gl.FLOAT,false,0,0);
+      _gl.pixelStorei(_gl.UNPACK_ALIGNMENT,1);_gl.pixelStorei(_gl.PACK_ALIGNMENT,1);
+      const _mkTex=_dat=>{
+        const _tx=_gl.createTexture();_gl.bindTexture(_gl.TEXTURE_2D,_tx);
+        _gl.texParameteri(_gl.TEXTURE_2D,_gl.TEXTURE_MIN_FILTER,_gl.NEAREST);
+        _gl.texParameteri(_gl.TEXTURE_2D,_gl.TEXTURE_MAG_FILTER,_gl.NEAREST);
+        _gl.texParameteri(_gl.TEXTURE_2D,_gl.TEXTURE_WRAP_S,_gl.CLAMP_TO_EDGE);
+        _gl.texParameteri(_gl.TEXTURE_2D,_gl.TEXTURE_WRAP_T,_gl.CLAMP_TO_EDGE);
+        _gl.texImage2D(_gl.TEXTURE_2D,0,_gl.RGBA8,8,1,0,_gl.RGBA,_gl.UNSIGNED_BYTE,_dat);
+        _gl.bindTexture(_gl.TEXTURE_2D,null);
+        return _tx;
+      };
+      const _tx=[_mkTex(_in32),_mkTex(null)];
+      const _fb=_tx.map(_t=>{
+        const _f=_gl.createFramebuffer();_gl.bindFramebuffer(_gl.FRAMEBUFFER,_f);
+        _gl.framebufferTexture2D(_gl.FRAMEBUFFER,_gl.COLOR_ATTACHMENT0,_gl.TEXTURE_2D,_t,0);
+        if(_gl.checkFramebufferStatus(_gl.FRAMEBUFFER)!==_gl.FRAMEBUFFER_COMPLETE)throw 0;
+        return _f;
+      });
+      _gl.useProgram(_pr);_gl.viewport(0,0,8,1);
+      const _uT=_gl.getUniformLocation(_pr,${H('u_tex')}),_uR=_gl.getUniformLocation(_pr,${H('u_r')});
+      _gl.activeTexture(_gl.TEXTURE0);_gl.uniform1i(_uT,0);
+      for(let _r=0;_r<8;_r++){
+        const _src=_r&1,_dst=1-_src;
+        _gl.bindFramebuffer(_gl.FRAMEBUFFER,_fb[_dst]);
+        _gl.bindTexture(_gl.TEXTURE_2D,_tx[_src]);
+        _gl.uniform1i(_uR,_r);
+        _gl.drawArrays(_gl.TRIANGLES,0,3);
+      }
+      _gl.bindTexture(_gl.TEXTURE_2D,null);
+      _gl.bindFramebuffer(_gl.FRAMEBUFFER,_fb[0]);
+      const _out=new Uint8Array(32);
+      _gl.readPixels(0,0,8,1,_gl.RGBA,_gl.UNSIGNED_BYTE,_out);
+      try{_tx.forEach(t=>_gl.deleteTexture(t));_fb.forEach(f=>_gl.deleteFramebuffer(f));_gl.deleteBuffer(_vb);_gl.deleteVertexArray(_vao);_gl.deleteProgram(_pr);_gl.deleteShader(_vs);_gl.deleteShader(_fs);_gl.getExtension(${H('WEBGL_lose_context')})?.loseContext();}catch{}
+      return _out;
+    };
 
     const ${fnB}=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
     const ${fnDec}=async(_m,_p,_ct,_aad)=>{
       const _s=${fnB}(_p.s),_te=new TextEncoder(),_a=_te.encode(_aad);
       const _dr=(inf,alg)=>crypto.subtle.deriveKey({name:${H('HKDF')},hash:${H('SHA-512')},salt:_s,info:_te.encode(inf)},_m,{name:alg,length:256},false,[${H('decrypt')}]);
       const [_k1,_k2,_k3,_k4]=await Promise.all([
-        _dr(${H('V5-L1-GCM')},${H('AES-GCM')}),
-        _dr(${H('V5-L2-CBC')},${H('AES-CBC')}),
-        _dr(${H('V5-L3-CTR')},${H('AES-CTR')}),
-        _dr(${H('V5-L4-GCM')},${H('AES-GCM')})
+        _dr(${H('V6-L1-GCM')},${H('AES-GCM')}),
+        _dr(${H('V6-L2-CBC')},${H('AES-CBC')}),
+        _dr(${H('V6-L3-CTR')},${H('AES-CTR')}),
+        _dr(${H('V6-L4-GCM')},${H('AES-GCM')})
       ]);
       const _d4=await crypto.subtle.decrypt({name:${H('AES-GCM')},iv:${fnB}(_p.i4),additionalData:_a},_k4,_ct);
       const _d3=await crypto.subtle.decrypt({name:${H('AES-CTR')},counter:${fnB}(_p.c3),length:64},_k3,_d4);
@@ -588,7 +748,7 @@ function buildHardenedRuntime(divId, innerFetchOrKeyLogic) {
       throw 0;
     };
 
-    ${innerFetchOrKeyLogic({ H, fnB, fnDec, fnUnwrap })}
+    ${innerFetchOrKeyLogic({ H, fnB, fnDec, fnUnwrap, fnGpu })}
     if(_locked)return;
 
     const _pa=_pt[0],_pb=_pt[1],_gz=_pt.subarray(2+_pa,_pt.length-_pb);
@@ -628,26 +788,27 @@ function generateGitHubPagesBinSnippet(slug, pagesBase) {
   const binUrl = getBinUrl(safeSlug, cleanBase);
   const v = rid('_v');
 
-  const runtime = buildHardenedRuntime(v, ({ H, fnB, fnDec, fnUnwrap }) => `
+  const runtime = buildHardenedRuntime(v, ({ H, fnB, fnDec, fnUnwrap, fnGpu }) => `
     const _ft=async u=>{for(let i=0;i<3;i++){try{const r=await fetch(u,{cache:${H('no-store')}});if(r.ok)return r;}catch{}if(i<2)await new Promise(r=>setTimeout(r,350*(i+1)));}throw 0;};
     const _rs=await _ft(${H(binUrl)}+'?t='+Math.floor(Date.now()/60000));
     const _ab=await _rs.arrayBuffer();
     const _dv=new DataView(_ab),_u8=new Uint8Array(_ab);
-    if(_dv.getUint32(0)!==0x56354857||_u8[4]!==5)throw 0;
-    const _ep=_dv.getUint32(5);
-    const _ex=_dv.getFloat64(9);
-    const _ml=_dv.getUint32(17);
+    if(_dv.getUint32(0)!==0x56364750||_u8[4]!==6)throw 0;
+    const _ep=_dv.getUint32(5),_ex=_dv.getFloat64(9),_ml=_dv.getUint32(17);
     const _mt=JSON.parse(new TextDecoder().decode(_u8.subarray(21,21+_ml)));
     const _ct=_u8.subarray(21+_ml);
 
     const _ctHash=new Uint8Array(await crypto.subtle.digest(${H('SHA-256')},_ct));
+    const _gpuKey=${fnGpu}(_ctHash);
+
     const _kr=await _ft(${H(cleanBase + '/k/')}+_mt.kt+${H('.bin')}+'?t='+_ep);
     const _kab=await _kr.arrayBuffer();
     const _kdv=new DataView(_kab),_ku8=new Uint8Array(_kab);
-    if(_kdv.getUint32(0)!==0x56354B59||_ku8[4]!==5||_kdv.getUint32(5)!==_ep)throw 0;
+    if(_kdv.getUint32(0)!==0x56364B59||_ku8[4]!==6||_kdv.getUint32(5)!==_ep)throw 0;
     const _kIv=_ku8.subarray(9,21),_kCt=_ku8.subarray(21);
-    const _kk=await crypto.subtle.importKey(${H('raw')},_ctHash,${H('AES-GCM')},false,[${H('decrypt')}]);
-    const _kDec=await crypto.subtle.decrypt({name:${H('AES-GCM')},iv:_kIv,additionalData:new TextEncoder().encode(${H('V5KY|')}+_ep+'|'+${H(safeSlug)})},_kk,_kCt);
+    const _kk=await crypto.subtle.importKey(${H('raw')},_gpuKey,${H('AES-GCM')},false,[${H('decrypt')}]);
+    _gpuKey.fill(0);
+    const _kDec=await crypto.subtle.decrypt({name:${H('AES-GCM')},iv:_kIv,additionalData:new TextEncoder().encode(${H('V6KY|')}+_ep+'|'+${H(safeSlug)})},_kk,_kCt);
     const _ko=JSON.parse(new TextDecoder().decode(_kDec));
 
     let _m;
@@ -658,23 +819,28 @@ function generateGitHubPagesBinSnippet(slug, pagesBase) {
       _m=await crypto.subtle.importKey(${H('raw')},_rb,${H('HKDF')},false,[${H('deriveKey')}]);
       _rb.fill(0);
     }
-    const _pt=await ${fnDec}(_m,_mt,_ct,${H('V5|')}+_ep+'|'+_ex+'|'+${H(safeSlug)});
+    const _pt=await ${fnDec}(_m,_mt,_ct,${H('V6|')}+_ep+'|'+_ex+'|'+${H(safeSlug)});
   `);
   return `<div id="${v}" class="aes-v" style="width:100%;display:block;position:relative;aspect-ratio:16/9;background:transparent;margin:0 auto;overflow:hidden;border-radius:10px;"><span style="display:none">.</span></div><script>${runtime}<\/script>`;
 }
 
 async function generateOfflineHwSnippet(html, pw, domainsStr) {
   const payload = await packPayload(html);
+  const gpuIn = rb(32);
+  const gpuMask = gpu8PassHashJS(gpuIn);
+  for (let i = 0; i < payload.length; i++) payload[i] ^= gpuMask[i & 31];
+  gpuMask.fill(0);
+
   const masterSeed = await crypto.subtle.digest('SHA-512', enc.encode(pw + '|' + abToB64(rb(24))));
   const master64 = new Uint8Array(masterSeed);
   const ikmKey = await crypto.subtle.importKey('raw', master64, 'HKDF', false, ['deriveKey']);
-  const aad = 'OFFLINE-V5|' + abToB64(rb(8));
+  const aad = 'OFFLINE-V6|' + abToB64(rb(8));
   const encRes = await quadEncryptHw(payload, ikmKey, aad);
   const locks = await wrapKeyForDomains(master64, domainsStr);
   const metaJson = JSON.stringify({ s: encRes.s, i1: encRes.i1, i2: encRes.i2, c3: encRes.c3, i4: encRes.i4 });
 
   const v = rid('_o');
-  const runtime = buildHardenedRuntime(v, ({ H, fnB, fnDec, fnUnwrap }) => {
+  const runtime = buildHardenedRuntime(v, ({ H, fnB, fnDec, fnUnwrap, fnGpu }) => {
     let keyLogic;
     if (locks) {
       master64.fill(0);
@@ -688,7 +854,13 @@ async function generateOfflineHwSnippet(html, pw, domainsStr) {
       master64.fill(0);
       keyLogic = `const _mk=[${Array.from(mask).join(',')}];const _rb=new Uint8Array([${obf.join(',')}].map((v,i)=>(((v>>>${rot})|(v<<(8-${rot})))&255)^_mk[i%${mask.length}]));const _m=await crypto.subtle.importKey(${H('raw')},_rb,${H('HKDF')},false,[${H('deriveKey')}]);_rb.fill(0);`;
     }
-    return `${keyLogic}const _pt=await ${fnDec}(_m,${metaJson},${fnB}(${H(encRes.ct)}),${H(aad)});`;
+    return `
+      const _gm=${fnGpu}(${fnB}(${H(abToB64(gpuIn))}));
+      ${keyLogic}
+      const _pt=await ${fnDec}(_m,${metaJson},${fnB}(${H(encRes.ct)}),${H(aad)});
+      for(let i=0;i<_pt.length;i++)_pt[i]^=_gm[i&31];
+      _gm.fill(0);
+    `;
   });
   return `<div id="${v}" class="aes-v" style="width:100%;display:block;position:relative;aspect-ratio:16/9;background:transparent;margin:0 auto;overflow:hidden;border-radius:10px;"><span style="display:none">.</span></div><script>${runtime}<\/script>`;
 }
@@ -861,7 +1033,7 @@ modeEl.addEventListener('change', () => {
   const isGh = modeEl.value === 'gh';
   ghBox.classList.toggle('active', isGh);
   publishBtn.style.display = isGh ? 'flex' : 'none';
-  genBtn.textContent = isGh ? 'Solo Compilar Snippet' : 'Compilar Snippet V5-HW';
+  genBtn.textContent = isGh ? 'Solo Compilar Snippet' : 'Compilar Snippet V6-GPU';
   pwLabel.textContent = isGh ? 'VAULT_ARCHIVE_SECRET (Tu clave secreta)' : 'Entropía / Semilla Maestra';
 });
 
@@ -873,7 +1045,7 @@ function compileSnippetOnly() {
   const snip = generateGitHubPagesBinSnippet(slug, pagesBase);
   outEl.textContent = snip;
   statSize.textContent = new Blob([snip]).size + ' bytes';
-  statLayers.textContent = 'Capas V5-HW: Doble .bin SHA256 + HKDF-unwrapKey + AES-GCM/CBC/CTR/GCM';
+  statLayers.textContent = 'Capas V6-GPU: WebGL2 8-Pass Ping-Pong FBO + HKDF-unwrapKey + AES-GCM/CBC/CTR/GCM';
   return true;
 }
 
@@ -985,7 +1157,7 @@ genBtn.addEventListener('click', async () => {
   const html = document.getElementById('html').value;
   const pw = pwEl.value, domains = domainsEl.value;
   if (modeEl.value === 'gh') {
-    if (compileSnippetOnly()) { setStatus('Snippet V5-HW Listo'); showToast('Snippet V5-HW compilado'); }
+    if (compileSnippetOnly()) { setStatus('Snippet V6-GPU Listo'); showToast('Snippet V6-GPU compilado'); }
     return;
   }
   if (!html || !pw) { showToast('Introduce HTML y Semilla Maestra', 'warn'); return; }
@@ -994,9 +1166,9 @@ genBtn.addEventListener('click', async () => {
     const snip = await generateOfflineHwSnippet(html, pw, domains);
     outEl.textContent = snip;
     statSize.textContent = new Blob([snip]).size + ' bytes';
-    statLayers.textContent = 'Capas V5-HW: Gzip + Pad + HKDF(non-extractable) + AES-GCM/CBC/CTR/GCM';
-    setStatus('Offline V5-HW');
-    showToast('Snippet Offline V5-HW compilado');
+    statLayers.textContent = 'Capas V6-GPU: WebGL2 8-Pass FBO + Gzip + HKDF + AES-GCM/CBC/CTR/GCM';
+    setStatus('Offline V6-GPU');
+    showToast('Snippet Offline V6-GPU compilado');
   } catch (e) { showToast('Error: ' + e.message, 'err'); }
   finally { genBtn.disabled = false; }
 });
@@ -1057,8 +1229,8 @@ publishBtn.addEventListener('click', async () => {
     const binUrl = getBinUrl(slug, pagesBase);
     const live = await waitLive200(pagesBase, binUrl);
     if (live.indexOk && live.binOk) {
-      setStatus('✅ 200 OK V5-HW');
-      showDiag(`✅ <strong>¡Verificado (200 OK)!</strong> ${pkg.hwSig ? 'Firmado por Hardware ECDSA P-256.' : 'Sin firma FIDO2 (recomendado vincular).'}<br><code>${binUrl}</code>`, true);
+      setStatus('✅ 200 OK V6-GPU');
+      showDiag(`✅ <strong>¡Verificado (200 OK)!</strong> WebGL2 8-Pass FBO activo. ${pkg.hwSig ? 'Firmado por Hardware ECDSA P-256.' : ''}<br><code>${binUrl}</code>`, true);
       showToast('✅ ¡Publicado y verificado!');
     } else {
       if (!live.indexOk && wasLegacy) await rollbackPagesLegacy(repo, headers, defBranch);
