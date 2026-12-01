@@ -35,6 +35,33 @@ const normHost = (d) =>
     .split(':')[0]
     .replace(/^www\./, '');
 
+// Transformación exacta de 8 pasadas Ping-Pong FBO (idéntica al shader GLSL ES 3.00)
+function rot8(v, k) {
+  v &= 255;
+  return ((v << k) | (v >>> (8 - k))) & 255;
+}
+
+function gpu8PassHash(in32) {
+  const cur = Uint8Array.from(in32);
+  const nxt = new Uint8Array(32);
+  for (let r = 0; r < 8; r++) {
+    for (let x = 0; x < 8; x++) {
+      const nx = (x + 1 + r) & 7;
+      const px = (x ^ (1 + (r & 3))) & 7;
+      const ao = x * 4, bo = nx * 4, co = px * 4;
+      let k0 = (r + x) & 7; if (k0 === 0) k0 = 1;
+      let k1 = (r * 3 + x + 1) & 7; if (k1 === 0) k1 = 3;
+      const v0 = (rot8((cur[ao] + cur[bo + 1] + r * 37 + x * 13) & 255, k0) ^ cur[co + 2] ^ 0xA5) & 255;
+      const v1 = (rot8((cur[ao + 1] + cur[bo + 2] + v0 + 53) & 255, k1) ^ cur[co + 3] ^ 0x5A) & 255;
+      const v2 = rot8(((cur[ao + 2] ^ cur[bo + 3] ^ v1) + cur[co] + r * 19) & 255, k0);
+      const v3 = ((cur[ao + 3] + v2 + cur[bo] + cur[co + 1] + 0x9E) & 255) ^ rot8(v0, k1);
+      nxt[ao] = v0; nxt[ao + 1] = v1; nxt[ao + 2] = v2; nxt[ao + 3] = v3;
+    }
+    cur.set(nxt);
+  }
+  return cur;
+}
+
 function useTpm2() {
   if (VAULT_HW_MODE === 'tpm2') {
     if (!fs.existsSync('/dev/tpmrm0')) {
@@ -68,7 +95,7 @@ async function deriveMasterBinWrappingKey(salt) {
   const tpmHmacHex = execFileSync(
     'tpm2_hmac',
     ['-c', VAULT_TPM_HANDLE, '-g', 'sha256', '--hex'],
-    { input: Buffer.concat([Buffer.from('MASTER-BIN-V5-TPM|'), Buffer.from(salt)]), encoding: 'utf8' }
+    { input: Buffer.concat([Buffer.from('MASTER-BIN-V6-TPM|'), Buffer.from(salt)]), encoding: 'utf8' }
   ).trim();
   const tpmBits = Buffer.from(tpmHmacHex, 'hex');
   const combined = crypto.createHash('sha256').update(swBits).update(tpmBits).digest();
@@ -78,16 +105,10 @@ async function deriveMasterBinWrappingKey(salt) {
 function parseAllowedHardwarePubKeys() {
   const raw = VAULT_HARDWARE_PUBKEYS.trim();
   if (!raw) return [];
-  let list;
-  if (raw.startsWith('[')) {
-    list = JSON.parse(raw);
-  } else {
-    list = raw.split(/[\s,;]+/).map(s => s.trim()).filter(Boolean);
-  }
-  return list.map((spkiB64) => {
-    const der = Buffer.from(unb64(spkiB64));
-    return crypto.createPublicKey({ key: der, format: 'der', type: 'spki' });
-  });
+  const list = raw.startsWith('[')
+    ? JSON.parse(raw)
+    : raw.split(/[\s,;]+/).map(s => s.trim()).filter(Boolean);
+  return list.map((spkiB64) => crypto.createPublicKey({ key: Buffer.from(unb64(spkiB64)), format: 'der', type: 'spki' }));
 }
 
 function verifyWebAuthnSignature(rawPkg, filename, pubKeyObjs) {
@@ -100,15 +121,10 @@ function verifyWebAuthnSignature(rawPkg, filename, pubKeyObjs) {
   const clientDataBuf = Buffer.from(unb64(sig.clientDataJSON));
   const authDataBuf = Buffer.from(unb64(sig.authenticatorData));
   const sigBuf = Buffer.from(unb64(sig.signature));
-
-  if (authDataBuf.length < 37) {
-    throw new Error(`authenticatorData inválido en ${filename}`);
-  }
+  if (authDataBuf.length < 37) throw new Error(`authenticatorData inválido en ${filename}`);
 
   const clientData = JSON.parse(clientDataBuf.toString('utf8'));
-  if (clientData.type !== 'webauthn.get') {
-    throw new Error(`clientData.type inválido en ${filename}`);
-  }
+  if (clientData.type !== 'webauthn.get') throw new Error(`clientData.type inválido en ${filename}`);
 
   const pkgVer = rawPkg.v ?? 4;
   const canonical = `${pkgVer}|${rawPkg.slug}|${rawPkg.ct}|${rawPkg.updatedAt}`;
@@ -120,9 +136,7 @@ function verifyWebAuthnSignature(rawPkg, filename, pubKeyObjs) {
   }
 
   const expectedRpId = VAULT_RP_ID.trim() || String(sig.rpId || '').trim();
-  if (!expectedRpId) {
-    throw new Error(`Falta rpId en firma WebAuthn de ${filename}`);
-  }
+  if (!expectedRpId) throw new Error(`Falta rpId en firma WebAuthn de ${filename}`);
   if (VAULT_RP_ID.trim()) {
     const expectedOrigin = `https://${VAULT_RP_ID.trim()}`;
     if (clientData.origin !== expectedOrigin) {
@@ -141,7 +155,6 @@ function verifyWebAuthnSignature(rawPkg, filename, pubKeyObjs) {
 
   const clientHash = crypto.createHash('sha256').update(clientDataBuf).digest();
   const signedData = Buffer.concat([authDataBuf, clientHash]);
-
   const verified = pubKeyObjs.some((pubKey) => crypto.verify('sha256', signedData, pubKey, sigBuf));
   if (!verified) {
     throw new Error(`Firma ECDSA P-256 rechazada para vault-sources/${filename}: llave hardware no autorizada.`);
@@ -155,7 +168,7 @@ async function readMasterBin(filePath) {
   const iv = buf.subarray(32, 44);
   const ct = buf.subarray(44);
   const key = await deriveMasterBinWrappingKey(salt);
-  const pt = await subtle.decrypt({ name: 'AES-GCM', iv, additionalData: enc.encode('MASTER-BIN-V5') }, key, ct);
+  const pt = await subtle.decrypt({ name: 'AES-GCM', iv, additionalData: enc.encode('MASTER-BIN-V6') }, key, ct);
   return JSON.parse(dec.decode(pt));
 }
 
@@ -164,7 +177,7 @@ async function writeMasterBin(filePath, obj) {
   const iv = rb(12);
   const key = await deriveMasterBinWrappingKey(salt);
   const ct = new Uint8Array(await subtle.encrypt(
-    { name: 'AES-GCM', iv, additionalData: enc.encode('MASTER-BIN-V5') },
+    { name: 'AES-GCM', iv, additionalData: enc.encode('MASTER-BIN-V6') },
     key,
     enc.encode(JSON.stringify(obj))
   ));
@@ -220,10 +233,10 @@ async function quadEncryptBinaryHw(payloadBytes, itemKey64, aadStr) {
   );
 
   const [k1, k2, k3, k4] = await Promise.all([
-    drv('V5-L1-GCM', 'AES-GCM'),
-    drv('V5-L2-CBC', 'AES-CBC'),
-    drv('V5-L3-CTR', 'AES-CTR'),
-    drv('V5-L4-GCM', 'AES-GCM')
+    drv('V6-L1-GCM', 'AES-GCM'),
+    drv('V6-L2-CBC', 'AES-CBC'),
+    drv('V6-L3-CTR', 'AES-CTR'),
+    drv('V6-L4-GCM', 'AES-GCM')
   ]);
 
   const i1 = rb(12), i2 = rb(16), c3 = rb(16), i4 = rb(12);
@@ -257,14 +270,14 @@ async function wrapKeyForDomains(itemKey64, domains) {
   return locks;
 }
 
-function packV5Bin(epoch, expiresAt, metaObj, ctRaw) {
+function packV6Bin(epoch, expiresAt, metaObj, ctRaw) {
   const metaBytes = enc.encode(JSON.stringify(metaObj));
   const total = 21 + metaBytes.length + ctRaw.length;
   const buf = new ArrayBuffer(total);
   const dv = new DataView(buf);
   const u8 = new Uint8Array(buf);
-  dv.setUint32(0, 0x56354857);
-  u8[4] = 5;
+  dv.setUint32(0, 0x56364750); // 'V6GP'
+  u8[4] = 6;
   dv.setUint32(5, epoch);
   dv.setFloat64(9, expiresAt);
   dv.setUint32(17, metaBytes.length);
@@ -273,13 +286,13 @@ function packV5Bin(epoch, expiresAt, metaObj, ctRaw) {
   return u8;
 }
 
-function packV5Key(epoch, kIv, kCt) {
+function packV6Key(epoch, kIv, kCt) {
   const total = 21 + kCt.length;
   const buf = new ArrayBuffer(total);
   const dv = new DataView(buf);
   const u8 = new Uint8Array(buf);
-  dv.setUint32(0, 0x56354B59);
-  u8[4] = 5;
+  dv.setUint32(0, 0x56364B59); // 'V6KY'
+  u8[4] = 6;
   dv.setUint32(5, epoch);
   u8.set(kIv, 9);
   u8.set(kCt, 21);
@@ -289,7 +302,7 @@ function packV5Key(epoch, kIv, kCt) {
 async function main() {
   const hwPubKeys = parseAllowedHardwarePubKeys();
   const tpmActive = useTpm2();
-  console.log(`🛡️ Modo V5-HW | TPM2 físico: ${tpmActive ? 'ACTIVO (/dev/tpmrm0)' : 'No (Runner Cloud AES-NI)'} | Verificación FIDO2: ${hwPubKeys.length ? `OBLIGATORIA (${hwPubKeys.length} llave/s)` : 'Opcional (VAULT_HARDWARE_PUBKEYS vacío)'}`);
+  console.log(`🛡️ Modo V6-GPU | TPM2: ${tpmActive ? 'ACTIVO' : 'Cloud AES-NI'} | FIDO2: ${hwPubKeys.length ? `OBLIGATORIA (${hwPubKeys.length})` : 'Opcional'} | WebGL 8-Pass FBO: ACTIVO`);
 
   const masterBinPath = path.resolve('vault-state/master.bin');
   let prev = null;
@@ -323,7 +336,6 @@ async function main() {
   }
 
   const sourcesDir = path.resolve('vault-sources');
-  // Sin caducidad por reloj: incluso snippets anteriores siguen funcionando mientras rotan los .bin
   const expiresAt = 4102444800000;
   let count = 0;
 
@@ -343,37 +355,37 @@ async function main() {
         ikm, 512
       ));
 
-      const aadStr = `V5|${nextEpoch}|${expiresAt}|${slug}`;
+      const aadStr = `V6|${nextEpoch}|${expiresAt}|${slug}`;
       const { meta, ctRaw } = await quadEncryptBinaryHw(packed, itemKey64, aadStr);
       const locks = await wrapKeyForDomains(itemKey64, rawPkg.domains || []);
 
+      // Derivamos la clave de /k/*.bin pasando ctHash por las 8 rondas Ping-Pong GPU
       const ctHash = new Uint8Array(await subtle.digest('SHA-256', ctRaw));
-      const kKey = await subtle.importKey('raw', ctHash, 'AES-GCM', false, ['encrypt']);
+      const gpuKeyBytes = gpu8PassHash(ctHash);
+      const kKey = await subtle.importKey('raw', gpuKeyBytes, 'AES-GCM', false, ['encrypt']);
       const kIv = rb(12);
       const keyPayload = enc.encode(JSON.stringify(locks ? { locks } : { ek: b64(itemKey64) }));
       const kCt = new Uint8Array(await subtle.encrypt(
-        { name: 'AES-GCM', iv: kIv, additionalData: enc.encode(`V5KY|${nextEpoch}|${slug}`) },
+        { name: 'AES-GCM', iv: kIv, additionalData: enc.encode(`V6KY|${nextEpoch}|${slug}`) },
         kKey,
         keyPayload
       ));
 
       itemKey64.fill(0);
+      gpuKeyBytes.fill(0);
 
       const kt = crypto.createHmac('sha256', newMasterKey).update(`${nextEpoch}|${slug}`).digest('hex').slice(0, 24);
       meta.kt = kt;
 
-      const binData = packV5Bin(nextEpoch, expiresAt, meta, ctRaw);
-      const keyData = packV5Key(nextEpoch, kIv, kCt);
-
-      fs.writeFileSync(path.join(outV, `${slug}.bin`), binData);
-      fs.writeFileSync(path.join(outK, `${kt}.bin`), keyData);
+      fs.writeFileSync(path.join(outV, `${slug}.bin`), packV6Bin(nextEpoch, expiresAt, meta, ctRaw));
+      fs.writeFileSync(path.join(outK, `${kt}.bin`), packV6Key(nextEpoch, kIv, kCt));
       count++;
-      console.log(`🔐 Generado /v/${slug}.bin + /k/${kt}.bin (Epoch #${nextEpoch}${hwPubKeys.length ? ' [HW-VERIFIED]' : ''})`);
+      console.log(`🔐 Generado V6-GPU /v/${slug}.bin + /k/${kt}.bin (Epoch #${nextEpoch})`);
     }
   }
 
   newMasterKey.fill(0);
-  console.log(`🚀 Listo V5-HW: ${count} item(s)`);
+  console.log(`🚀 Listo V6-GPU: ${count} item(s)`);
 }
 
 main().catch((err) => {
