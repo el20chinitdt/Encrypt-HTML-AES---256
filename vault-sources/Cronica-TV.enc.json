@@ -1,0 +1,20 @@
+{
+  "v": 6,
+  "slug": "Cronica-TV",
+  "domains": [
+    "el20chinitdt.github.io",
+    "isdntek.com",
+    "canalesenvivodeargentina.blogspot.com"
+  ],
+  "salt": "tk5sbUY__hXuCARVDLfoGgMJCe7V_CrVqibstnnW1dw",
+  "iv": "zn6GJ9ihD-rXGrJD",
+  "ct": "7HvpwLiJp0xhID73mIuYlSucghoOVS8Nc4xCOj8VTC4mEo9LUUo91QpwruxXgrZkh5HjN1ilNqURn_9xcovmB43WFoakhICOd2UzCLYZ6qiSKb8-6ViYX_qCuJiocLPave8dUBxw2_8NOMhtZDQv0NEhUcW85V2wfovOIWi0yA-rel3U2MlxCoOxdaXBnb-DLuLejp26Z5wdVXrTdfhaBkFV_xInHLgkvmwJn5cDpN34pvDlasuUE6xtBBouuGTv6VnesXpSUJi5KrG_Q14ZlvwB0mQtC2aRI77DMajBGMUaZTAGPCA2xrlpqP3ak8DsnuGV_DqP8PSTps91OmnlFwqjJRZYO9z5o2atuj6Z0df4UPJQt2W8gJxfC2f-iqTVPTon_y4-164Ds8pTYvW58boaNoV9m-HiylE6FrElQCzwhVdscIasxBUoThEK4k1Ophr_zPHpVm17s_vXk_KpBvjMBaTw4WFYO0Kn7MhuizJRAqhVBA6HNUku47ZrRea00keCqvnlNEuFkx0",
+  "updatedAt": "2026-12-01T18:40:58.942Z",
+  "hwSig": {
+    "credId": "kOmO8e4isNGiQhk2ffF1yQ",
+    "rpId": "el20chinitdt.github.io",
+    "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiZEFVaDRTY3EzemI1QWJadkxkbEI3S0JnMEVJUnUyUDFsQVA2M0t2Q2ZWQSIsIm9yaWdpbiI6Imh0dHBzOi8vZWwyMGNoaW5pdGR0LmdpdGh1Yi5pbyIsImNyb3NzT3JpZ2luIjpmYWxzZX0",
+    "authenticatorData": "0dVBmSDQJGeV01CHO2NzFGYZ2C8lEz6Iz_KuRS43X5QdAAAAAA",
+    "signature": "MEQCIE8OyZs9QNAXvSrpCdMI8MtVQxNeUfAXw0lFlKZHmITUAiB5tjYho3gxvPEOvXtfx-MKDPzNn8X4_VjGuuZsX2S8fw"
+  }
+}
