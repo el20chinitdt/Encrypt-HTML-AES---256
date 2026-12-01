@@ -7,140 +7,367 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
 <style>
 :root {
-  --bg-main: #070b14; --bg-card: #101726; --bg-input: #1a2335; --border-color: #2b384e;
-  --text-main: #f3f4f6; --text-muted: #94a3b8; --accent: #3b82f6; --accent-hover: #2563eb;
-  --accent-success: #10b981; --accent-warn: #f59e0b; --accent-danger: #ef4444;
+  --bg-main: #070b14;
+  --bg-card: #101726;
+  --bg-input: #1a2335;
+  --border-color: #2b384e;
+  --text-main: #f3f4f6;
+  --text-muted: #94a3b8;
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+  --accent-success: #10b981;
+  --accent-warn: #f59e0b;
+  --accent-danger: #ef4444;
 }
+
 * { box-sizing: border-box; }
+
 body {
   font-family: 'Plus Jakarta Sans', sans-serif;
   background: radial-gradient(circle at top center, #111c33 0%, var(--bg-main) 60%);
-  margin: 0; padding: 32px 20px; color: var(--text-main);
-  -webkit-font-smoothing: antialiased; min-height: 100vh;
+  margin: 0;
+  padding: 32px 20px;
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
 }
+
 .container { max-width: 1360px; margin: 0 auto; }
 header { margin-bottom: 28px; text-align: center; }
+
 header h1 {
-  margin: 0 0 6px 0; font-size: 28px; font-weight: 700; letter-spacing: -0.5px;
+  margin: 0 0 6px 0;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
   background: linear-gradient(135deg, #fff 0%, #34d399 100%);
-  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
+
 header p { margin: 0; font-size: 13px; color: var(--text-muted); }
-.studio-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 24px; }
-@media (max-width: 960px) { .studio-grid { grid-template-columns: 1fr; } }
+
+.studio-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 24px;
+}
+
+@media (max-width: 960px) {
+  .studio-grid { grid-template-columns: 1fr; }
+}
+
 .panel {
-  background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px;
-  padding: 24px; display: flex; flex-direction: column; box-shadow: 0 12px 35px rgba(0,0,0,0.35);
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
 }
+
 .panel-title {
-  font-size: 15px; font-weight: 600; margin-bottom: 18px; color: var(--text-main);
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 18px;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
+
 .panel-title span { display: flex; align-items: center; gap: 8px; }
 .panel-title span::before {
-  content: ''; display: inline-block; width: 7px; height: 7px;
-  background: var(--accent-success); border-radius: 50%; box-shadow: 0 0 8px var(--accent-success);
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: var(--accent-success);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--accent-success);
 }
+
 .badge {
-  font-size: 11px; padding: 3px 10px; border-radius: 20px;
-  background: rgba(16,185,129,0.14); color: #34d399; border: 1px solid rgba(16,185,129,0.35);
-  font-weight: 600; white-space: nowrap;
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: rgba(16, 185, 129, 0.14);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  font-weight: 600;
+  white-space: nowrap;
 }
-.badge.working { background: rgba(245,158,11,0.15); color: #fbbf24; border-color: rgba(245,158,11,0.35); }
-.badge.err { background: rgba(239,68,68,0.15); color: #f87171; border-color: rgba(239,68,68,0.35); }
+.badge.working {
+  background: rgba(245, 158, 11, 0.15);
+  color: #fbbf24;
+  border-color: rgba(245, 158, 11, 0.35);
+}
+.badge.err {
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+  border-color: rgba(239, 68, 68, 0.35);
+}
+
 label {
-  display: block; font-size: 11px; font-weight: 700; text-transform: uppercase;
-  letter-spacing: 0.5px; margin-bottom: 7px; color: var(--text-muted);
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 7px;
+  color: var(--text-muted);
 }
+
 .form-group { margin-bottom: 16px; }
-.row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-@media (max-width: 600px) { .row-2 { grid-template-columns: 1fr; } }
+
+.row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 600px) {
+  .row-2 { grid-template-columns: 1fr; }
+}
+
 textarea, input, select {
-  width: 100%; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--border-color);
-  background: var(--bg-input); color: #fff; font-size: 13.5px; transition: all 0.2s ease; font-family: inherit;
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-input);
+  color: #fff;
+  font-size: 13.5px;
+  transition: all 0.2s ease;
+  font-family: inherit;
 }
+
 textarea:focus, input:focus, select:focus {
-  outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
 }
-textarea { min-height: 200px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; resize: vertical; line-height: 1.55; }
+
+textarea {
+  min-height: 200px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px;
+  resize: vertical;
+  line-height: 1.55;
+}
+
 .hw-box {
-  padding: 14px; border-radius: 12px; background: rgba(16,185,129,0.06);
-  border: 1px solid rgba(16,185,129,0.35); margin-bottom: 16px;
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(16, 185, 129, 0.06);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  margin-bottom: 16px;
 }
+
 .hw-status-row {
-  display: flex; justify-content: space-between; align-items: center; gap: 10px;
-  flex-wrap: wrap; margin-bottom: 10px; font-size: 12.5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+  font-size: 12.5px;
 }
+
 .hw-pubkey-box {
-  display: none; margin-top: 10px; padding: 10px; border-radius: 8px; background: #060911;
-  border: 1px solid rgba(255,255,255,0.08); font-family: 'JetBrains Mono', monospace;
-  font-size: 11px; color: #34d399; word-break: break-all;
+  display: none;
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 8px;
+  background: #060911;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: #34d399;
+  word-break: break-all;
 }
 .hw-pubkey-box.show { display: block; }
+
 .gh-box {
-  display: none; padding: 14px; border-radius: 12px; background: rgba(59,130,246,0.06);
-  border: 1px dashed rgba(59,130,246,0.4); margin-bottom: 16px;
+  display: none;
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(59, 130, 246, 0.06);
+  border: 1px dashed rgba(59, 130, 246, 0.4);
+  margin-bottom: 16px;
 }
 .gh-box.active { display: block; }
+
 .diag-box {
-  display: none; padding: 12px 14px; border-radius: 10px; background: rgba(239,68,68,0.1);
-  border: 1px solid rgba(239,68,68,0.4); color: #fecaca; font-size: 12.5px; margin-bottom: 14px; line-height: 1.45;
+  display: none;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #fecaca;
+  font-size: 12.5px;
+  margin-bottom: 14px;
+  line-height: 1.45;
 }
-.diag-box.ok { background: rgba(16,185,129,0.1); border-color: rgba(16,185,129,0.4); color: #a7f3d0; }
+.diag-box.ok {
+  background: rgba(16, 185, 129, 0.1);
+  border-color: rgba(16, 185, 129, 0.4);
+  color: #a7f3d0;
+}
 .diag-box.show { display: block; }
+
 .lock-banner {
-  background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.28); border-radius: 10px;
-  padding: 10px 14px; font-size: 12px; color: #a7f3d0; margin-bottom: 16px; line-height: 1.45;
-  display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.28);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 12px;
+  color: #a7f3d0;
+  margin-bottom: 16px;
+  line-height: 1.45;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
 }
+
 .clear-link {
-  color: #94a3b8; font-size: 11px; text-decoration: underline; cursor: pointer;
-  background: none; border: 0; padding: 0; min-width: auto; flex: 0;
+  color: #94a3b8;
+  font-size: 11px;
+  text-decoration: underline;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+  min-width: auto;
+  flex: 0;
 }
 .clear-link:hover { color: #fff; background: none; }
-.btn-group { display: flex; gap: 10px; margin-top: auto; flex-wrap: wrap; }
-button {
-  flex: 1; min-width: 130px; padding: 11px 14px; border-radius: 10px; border: 0;
-  background: var(--accent); color: #fff; cursor: pointer; font-weight: 600; font-size: 13px;
-  transition: all 0.2s ease; display: flex; align-items: center; justify-content: center; gap: 8px;
+
+.btn-group {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+  flex-wrap: wrap;
 }
+
+button {
+  flex: 1;
+  min-width: 130px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 0;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
 button:hover { background: var(--accent-hover); }
 button:disabled { opacity: 0.55; cursor: not-allowed; }
 button.sm { padding: 8px 12px; font-size: 12px; min-width: 110px; }
-button.secondary { background: transparent; border: 1px solid var(--border-color); color: var(--text-main); }
-button.secondary:hover { background: var(--bg-input); border-color: var(--text-muted); }
+
+button.secondary {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+}
+button.secondary:hover {
+  background: var(--bg-input);
+  border-color: var(--text-muted);
+}
+
 button.success { background: var(--accent-success); }
 button.success:hover { background: #059669; }
 button.warn { background: var(--accent-warn); color: #111; }
+
 pre {
-  margin: 0; white-space: pre-wrap; word-break: break-all; background: #060911; color: #38bdf8;
-  padding: 14px; border-radius: 10px; height: 165px; overflow: auto;
-  font-family: 'JetBrains Mono', monospace; font-size: 11.5px; border: 1px solid rgba(255,255,255,0.06); line-height: 1.5;
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-all;
+  background: #060911;
+  color: #38bdf8;
+  padding: 14px;
+  border-radius: 10px;
+  height: 165px;
+  overflow: auto;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  line-height: 1.5;
 }
+
 .stats-bar {
-  display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted);
-  margin-top: 6px; font-family: 'JetBrains Mono', monospace;
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 6px;
+  font-family: 'JetBrains Mono', monospace;
 }
+
 .preview-ratio-wrapper {
-  width: 100%; position: relative; aspect-ratio: 16/9; background: transparent;
-  border-radius: 12px; border: 1px solid var(--border-color); overflow: hidden; margin-top: 8px;
+  width: 100%;
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: transparent;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+  margin-top: 8px;
 }
-.preview-ratio-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; display: block; }
+
+.preview-ratio-wrapper iframe {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  border: none; display: block;
+}
+
 .toast {
-  position: fixed; bottom: 24px; right: 24px; background: var(--accent-success); color: #fff;
-  padding: 12px 22px; border-radius: 30px; font-size: 13.5px; font-weight: 600;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.35); opacity: 0; transform: translateY(10px);
-  transition: all 0.25s ease; pointer-events: none; z-index: 1000;
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: var(--accent-success);
+  color: #fff;
+  padding: 12px 22px;
+  border-radius: 30px;
+  font-size: 13.5px;
+  font-weight: 600;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.25s ease;
+  pointer-events: none;
+  z-index: 1000;
 }
+
 .toast.show { opacity: 1; transform: translateY(0); }
 .toast.warn { background: var(--accent-warn); color: #111; }
 .toast.err { background: var(--accent-danger); }
-footer { margin-top: 30px; font-size: 12px; color: var(--text-muted); text-align: center; }
+
+footer {
+  margin-top: 30px;
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: center;
+}
 </style>
 </head>
 <body>
+
 <div class="container">
   <header>
     <h1>Encrypt HTML V6-GPU // Panel Hardware &amp; WebGL2 Ping-Pong Vault</h1>
@@ -179,6 +406,7 @@ footer { margin-top: 30px; font-size: 12px; color: var(--text-muted); text-align
             <option value="auto">Autoejecutable Offline Máximo V6-GPU (8-Pass FBO)</option>
           </select>
         </div>
+
         <div class="form-group">
           <label for="pw" id="pwLabel">VAULT_ARCHIVE_SECRET (Tu clave secreta)</label>
           <input id="pw" type="password" autocomplete="new-password" placeholder="La misma clave del Secret de GitHub...">
@@ -232,8 +460,10 @@ footer { margin-top: 30px; font-size: 12px; color: var(--text-muted); text-align
         <span>Salida Compilada &amp; Vista Previa</span>
         <div class="badge" id="outStatus">Esperando</div>
       </div>
+
       <div id="diagBox" class="diag-box"></div>
-      <div class="form-group" style="margin-bottom:8px;">
+
+      <div class="form-group" style="margin-bottom: 8px;">
         <label>Snippet Final Autoejecutable V6-GPU (Pegalo en tu web)</label>
         <pre id="out">// El snippet cifrado V6-GPU aparecerá aquí...</pre>
         <div class="stats-bar">
@@ -241,11 +471,19 @@ footer { margin-top: 30px; font-size: 12px; color: var(--text-muted); text-align
           <span id="statLayers">Capas: —</span>
         </div>
       </div>
-      <div class="btn-group" style="margin-bottom:14px;margin-top:8px;flex:0;">
-        <button id="copy" class="secondary">Copiar Código</button>
+
+      <div class="btn-group" style="margin-bottom: 14px; margin-top: 8px; flex: 0;">
+        <button id="copy" class="secondary">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+          Copiar Código
+        </button>
         <button id="copyPubKey" class="secondary" style="display:none;">Copiar PubKey Hardware</button>
-        <button id="previewBtn" class="secondary">Interpretar Preview</button>
+        <button id="previewBtn" class="secondary">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+          Interpretar Preview
+        </button>
       </div>
+
       <label>Entorno Sandbox (Estricto 16:9)</label>
       <div class="preview-ratio-wrapper">
         <iframe id="sandbox"
@@ -269,12 +507,16 @@ const LEGACY_STORAGE_KEY = 'v4_quad_studio_cfg';
 const IDB_NAME = 'v5_hw_vault_db';
 const IDB_STORE = 'vault';
 
-function toUrlSafe(b64) { return b64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+function toUrlSafe(b64) {
+  return b64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
 function fromUrlSafe(str) {
   let s = String(str || '').replace(/-/g, '+').replace(/_/g, '/');
   while (s.length % 4) s += '=';
   return Uint8Array.from(atob(s), c => c.charCodeAt(0));
 }
+
 function abToB64(buffer) {
   const bytes = new Uint8Array(buffer);
   let bin = '';
@@ -283,6 +525,7 @@ function abToB64(buffer) {
   }
   return toUrlSafe(btoa(bin));
 }
+
 function utf8ToStdB64(str) {
   const bytes = enc.encode(str);
   let bin = '';
@@ -291,6 +534,7 @@ function utf8ToStdB64(str) {
   }
   return btoa(bin);
 }
+
 function rb(n) { return crypto.getRandomValues(new Uint8Array(n)); }
 function rid(p = '_q') { return p + Array.from(rb(3), b => b.toString(16).padStart(2, '0')).join(''); }
 function cleanSlug(s) { return String(s || '').trim().replace(/\s+/g, '-').replace(/[^a-zA-Z0-9._-]/g, '') || 'player-01'; }
@@ -298,7 +542,11 @@ function normHost(d) {
   return String(d || '').trim().toLowerCase().replace(/^https?:\/\//, '').split('/')[0].split(':')[0].replace(/^www\./, '');
 }
 
-function rot8(v, k) { v &= 255; return ((v << k) | (v >>> (8 - k))) & 255; }
+function rot8(v, k) {
+  v &= 255;
+  return ((v << k) | (v >>> (8 - k))) & 255;
+}
+
 function gpu8PassHashJS(in32) {
   const cur = Uint8Array.from(in32);
   const nxt = new Uint8Array(32);
@@ -324,12 +572,15 @@ function openVaultDb() {
   return new Promise((resolve, reject) => {
     const req = indexedDB.open(IDB_NAME, 1);
     req.onupgradeneeded = () => {
-      if (!req.result.objectStoreNames.contains(IDB_STORE)) req.result.createObjectStore(IDB_STORE);
+      if (!req.result.objectStoreNames.contains(IDB_STORE)) {
+        req.result.createObjectStore(IDB_STORE);
+      }
     };
     req.onsuccess = () => resolve(req.result);
     req.onerror = () => reject(req.error);
   });
 }
+
 async function idbGet(key) {
   const db = await openVaultDb();
   return new Promise((resolve, reject) => {
@@ -339,6 +590,7 @@ async function idbGet(key) {
     req.onerror = () => reject(req.error);
   });
 }
+
 async function idbSet(key, val) {
   const db = await openVaultDb();
   return new Promise((resolve, reject) => {
@@ -348,6 +600,7 @@ async function idbSet(key, val) {
     tx.onerror = () => reject(tx.error);
   });
 }
+
 async function idbClear() {
   const db = await openVaultDb();
   return new Promise((resolve, reject) => {
@@ -361,7 +614,11 @@ async function idbClear() {
 async function getOrCreateDeviceWrapKey() {
   let key = await idbGet('device_wrap_key');
   if (!key) {
-    key = await crypto.subtle.generateKey({ name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+    key = await crypto.subtle.generateKey(
+      { name: 'AES-GCM', length: 256 },
+      false,
+      ['encrypt', 'decrypt']
+    );
     await idbSet('device_wrap_key', key);
   }
   return key;
@@ -371,19 +628,33 @@ let cachedHwCred = null;
 let cachedPrfSecret = null;
 
 function canUseWebAuthn() {
-  return Boolean(window.isSecureContext && navigator.credentials && window.PublicKeyCredential && location.protocol !== 'file:');
+  return Boolean(
+    window.isSecureContext &&
+    navigator.credentials &&
+    window.PublicKeyCredential &&
+    location.protocol !== 'file:'
+  );
 }
 
 async function registerHardwareKey() {
-  if (!canUseWebAuthn()) throw new Error('WebAuthn requiere HTTPS (tu GitHub Pages) o localhost.');
+  if (!canUseWebAuthn()) {
+    throw new Error('WebAuthn requiere HTTPS (tu GitHub Pages) o localhost.');
+  }
   const prfSalt = rb(32);
   const cred = await navigator.credentials.create({
     publicKey: {
       challenge: rb(32),
       rp: { name: 'Vault V6-GPU Studio', id: location.hostname },
-      user: { id: rb(16), name: 'vault-admin-hw', displayName: 'Vault Admin (Hardware)' },
+      user: {
+        id: rb(16),
+        name: 'vault-admin-hw',
+        displayName: 'Vault Admin (Hardware)'
+      },
       pubKeyCredParams: [{ alg: -7, type: 'public-key' }],
-      authenticatorSelection: { residentKey: 'preferred', userVerification: 'required' },
+      authenticatorSelection: {
+        residentKey: 'preferred',
+        userVerification: 'required'
+      },
       timeout: 60000,
       extensions: { prf: {} }
     }
@@ -392,7 +663,9 @@ async function registerHardwareKey() {
     throw new Error('Tu navegador no expone getPublicKey() para WebAuthn.');
   }
   const spki = cred.response.getPublicKey();
-  if (!spki) throw new Error('El autenticador no devolvió clave pública SPKI.');
+  if (!spki) {
+    throw new Error('El autenticador no devolvió clave pública SPKI.');
+  }
 
   const ext = cred.getClientExtensionResults?.() || {};
   const hwCred = {
@@ -411,10 +684,12 @@ async function registerHardwareKey() {
 async function signWithHardwareKey(challengeBytes, requestPrf = false) {
   if (!cachedHwCred) throw new Error('No hay llave de hardware vinculada.');
   if (!canUseWebAuthn()) throw new Error('WebAuthn requiere contexto HTTPS/localhost.');
+
   const extensions = {};
   if (requestPrf && cachedHwCred.prfSaltB64) {
     extensions.prf = { eval: { first: fromUrlSafe(cachedHwCred.prfSaltB64) } };
   }
+
   const assertion = await navigator.credentials.get({
     publicKey: {
       challenge: challengeBytes,
@@ -425,9 +700,12 @@ async function signWithHardwareKey(challengeBytes, requestPrf = false) {
       extensions
     }
   });
+
   const extOut = assertion.getClientExtensionResults?.() || {};
   const prfFirst = extOut.prf?.results?.first;
-  if (prfFirst) cachedPrfSecret = new Uint8Array(prfFirst);
+  if (prfFirst) {
+    cachedPrfSecret = new Uint8Array(prfFirst);
+  }
   return {
     credId: cachedHwCred.credId,
     rpId: cachedHwCred.rpId || location.hostname,
@@ -442,7 +720,10 @@ async function sealVaultInIdb(payloadObj) {
   const deviceKey = await getOrCreateDeviceWrapKey();
   const ivDev = rb(12);
   const jsonBytes = enc.encode(JSON.stringify(payloadObj));
-  let innerData = jsonBytes, prfIvB64 = null, sealedWithPrf = false;
+
+  let innerData = jsonBytes;
+  let prfIvB64 = null;
+  let sealedWithPrf = false;
 
   if (cachedHwCred) {
     if (!cachedPrfSecret) {
@@ -452,13 +733,22 @@ async function sealVaultInIdb(payloadObj) {
     if (cachedPrfSecret) {
       const ikm = await crypto.subtle.importKey('raw', cachedPrfSecret, 'HKDF', false, ['deriveKey']);
       const prfKey = await crypto.subtle.deriveKey(
-        { name: 'HKDF', hash: 'SHA-512', salt: fromUrlSafe(cachedHwCred.prfSaltB64), info: enc.encode('V5-HW-IDB-SEAL') },
-        ikm, { name: 'AES-GCM', length: 256 }, false, ['encrypt']
+        {
+          name: 'HKDF',
+          hash: 'SHA-512',
+          salt: fromUrlSafe(cachedHwCred.prfSaltB64),
+          info: enc.encode('V5-HW-IDB-SEAL')
+        },
+        ikm,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['encrypt']
       );
       const prfIv = rb(12);
       innerData = new Uint8Array(await crypto.subtle.encrypt(
         { name: 'AES-GCM', iv: prfIv, additionalData: enc.encode('V5-PRF-VAULT') },
-        prfKey, jsonBytes
+        prfKey,
+        jsonBytes
       ));
       prfIvB64 = abToB64(prfIv);
       sealedWithPrf = true;
@@ -467,12 +757,16 @@ async function sealVaultInIdb(payloadObj) {
 
   const devCt = new Uint8Array(await crypto.subtle.encrypt(
     { name: 'AES-GCM', iv: ivDev, additionalData: enc.encode('V5-DEV-VAULT') },
-    deviceKey, innerData
+    deviceKey,
+    innerData
   ));
 
   await idbSet('sealed_cfg', {
-    v: 5, sealedWithPrf, prfIvB64,
-    ivDevB64: abToB64(ivDev), ctB64: abToB64(devCt),
+    v: 5,
+    sealedWithPrf,
+    prfIvB64,
+    ivDevB64: abToB64(ivDev),
+    ctB64: abToB64(devCt),
     savedAt: new Date().toISOString()
   });
   try { localStorage.removeItem(LEGACY_STORAGE_KEY); } catch {}
@@ -484,7 +778,8 @@ async function unsealVaultFromIdb() {
   const deviceKey = await getOrCreateDeviceWrapKey();
   let plainBytes = new Uint8Array(await crypto.subtle.decrypt(
     { name: 'AES-GCM', iv: fromUrlSafe(rec.ivDevB64), additionalData: enc.encode('V5-DEV-VAULT') },
-    deviceKey, fromUrlSafe(rec.ctB64)
+    deviceKey,
+    fromUrlSafe(rec.ctB64)
   ));
 
   if (rec.sealedWithPrf) {
@@ -495,12 +790,21 @@ async function unsealVaultFromIdb() {
     }
     const ikm = await crypto.subtle.importKey('raw', cachedPrfSecret, 'HKDF', false, ['deriveKey']);
     const prfKey = await crypto.subtle.deriveKey(
-      { name: 'HKDF', hash: 'SHA-512', salt: fromUrlSafe(cachedHwCred.prfSaltB64), info: enc.encode('V5-HW-IDB-SEAL') },
-      ikm, { name: 'AES-GCM', length: 256 }, false, ['decrypt']
+      {
+        name: 'HKDF',
+        hash: 'SHA-512',
+        salt: fromUrlSafe(cachedHwCred.prfSaltB64),
+        info: enc.encode('V5-HW-IDB-SEAL')
+      },
+      ikm,
+      { name: 'AES-GCM', length: 256 },
+      false,
+      ['decrypt']
     );
     plainBytes = new Uint8Array(await crypto.subtle.decrypt(
       { name: 'AES-GCM', iv: fromUrlSafe(rec.prfIvB64), additionalData: enc.encode('V5-PRF-VAULT') },
-      prfKey, plainBytes
+      prfKey,
+      plainBytes
     ));
   }
   return JSON.parse(dec.decode(plainBytes));
@@ -512,17 +816,22 @@ async function packPayload(html) {
   if (typeof CompressionStream !== 'undefined') {
     const cs = new CompressionStream('gzip');
     const w = cs.writable.getWriter();
-    w.write(raw); w.close();
+    w.write(raw);
+    w.close();
     const arr = new Uint8Array(await new Response(cs.readable).arrayBuffer());
     gz = new Uint8Array(1 + arr.length);
-    gz[0] = 1; gz.set(arr, 1);
+    gz[0] = 1;
+    gz.set(arr, 1);
   } else {
     gz = new Uint8Array(1 + raw.length);
-    gz[0] = 0; gz.set(raw, 1);
+    gz[0] = 0;
+    gz.set(raw, 1);
   }
-  const pA = 16 + (rb(1)[0] % 80), pB = 16 + (rb(1)[0] % 80);
+  const pA = 16 + (rb(1)[0] % 80);
+  const pB = 16 + (rb(1)[0] % 80);
   const out = new Uint8Array(2 + pA + gz.length + pB);
-  out[0] = pA; out[1] = pB;
+  out[0] = pA;
+  out[1] = pB;
   out.set(rb(pA), 2);
   out.set(gz, 2 + pA);
   out.set(rb(pB), 2 + pA + gz.length);
@@ -532,11 +841,16 @@ async function packPayload(html) {
 async function deriveQuadHwKeys(ikmKey, salt32, usage) {
   const d = (info, alg) => crypto.subtle.deriveKey(
     { name: 'HKDF', hash: 'SHA-512', salt: salt32, info: enc.encode(info) },
-    ikmKey, { name: alg, length: 256 }, false, [usage]
+    ikmKey,
+    { name: alg, length: 256 },
+    false,
+    [usage]
   );
   const [k1, k2, k3, k4] = await Promise.all([
-    d('V6-L1-GCM', 'AES-GCM'), d('V6-L2-CBC', 'AES-CBC'),
-    d('V6-L3-CTR', 'AES-CTR'), d('V6-L4-GCM', 'AES-GCM')
+    d('V6-L1-GCM', 'AES-GCM'),
+    d('V6-L2-CBC', 'AES-CBC'),
+    d('V6-L3-CTR', 'AES-CTR'),
+    d('V6-L4-GCM', 'AES-GCM')
   ]);
   return { k1, k2, k3, k4 };
 }
@@ -546,11 +860,20 @@ async function quadEncryptHw(payloadBytes, ikmKey, aadStr) {
   const { k1, k2, k3, k4 } = await deriveQuadHwKeys(ikmKey, salt, 'encrypt');
   const i1 = rb(12), i2 = rb(16), c3 = rb(16), i4 = rb(12);
   const aad = enc.encode(aadStr);
+
   const ct1 = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: i1, additionalData: aad }, k1, payloadBytes);
   const ct2 = await crypto.subtle.encrypt({ name: 'AES-CBC', iv: i2 }, k2, ct1);
   const ct3 = await crypto.subtle.encrypt({ name: 'AES-CTR', counter: c3, length: 64 }, k3, ct2);
   const ct4 = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: i4, additionalData: aad }, k4, ct3);
-  return { s: abToB64(salt), i1: abToB64(i1), i2: abToB64(i2), c3: abToB64(c3), i4: abToB64(i4), ct: abToB64(ct4) };
+
+  return {
+    s: abToB64(salt),
+    i1: abToB64(i1),
+    i2: abToB64(i2),
+    c3: abToB64(c3),
+    i4: abToB64(i4),
+    ct: abToB64(ct4)
+  };
 }
 
 async function wrapKeyForDomains(master64, domainsStr) {
@@ -562,7 +885,10 @@ async function wrapKeyForDomains(master64, domainsStr) {
     const ikm = await crypto.subtle.importKey('raw', enc.encode(dom), 'PBKDF2', false, ['deriveKey']);
     const wk = await crypto.subtle.deriveKey(
       { name: 'PBKDF2', salt: ds, iterations: 150000, hash: 'SHA-512' },
-      ikm, { name: 'AES-GCM', length: 256 }, false, ['encrypt']
+      ikm,
+      { name: 'AES-GCM', length: 256 },
+      false,
+      ['encrypt']
     );
     const wrapped = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: di }, wk, master64);
     locks.push({ s: abToB64(ds), i: abToB64(di), w: abToB64(wrapped) });
@@ -575,18 +901,34 @@ async function buildEncryptedSourcePackage(html, archiveSecret, slug, domainsStr
   const ikm = await crypto.subtle.importKey('raw', enc.encode(archiveSecret), 'PBKDF2', false, ['deriveKey']);
   const key = await crypto.subtle.deriveKey(
     { name: 'PBKDF2', salt, iterations: 210000, hash: 'SHA-512' },
-    ikm, { name: 'AES-GCM', length: 256 }, false, ['encrypt']
+    ikm,
+    { name: 'AES-GCM', length: 256 },
+    false,
+    ['encrypt']
   );
-  const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv, additionalData: enc.encode('ARCHIVE|' + slug) }, key, enc.encode(html));
+  const ct = await crypto.subtle.encrypt(
+    { name: 'AES-GCM', iv, additionalData: enc.encode('ARCHIVE|' + slug) },
+    key,
+    enc.encode(html)
+  );
   const domains = [...new Set(domainsStr.split(',').map(normHost).filter(Boolean))];
-  const pkg = { v: 6, slug, domains, salt: abToB64(salt), iv: abToB64(iv), ct: abToB64(ct), updatedAt: new Date().toISOString() };
+  const pkg = {
+    v: 6,
+    slug,
+    domains,
+    salt: abToB64(salt),
+    iv: abToB64(iv),
+    ct: abToB64(ct),
+    updatedAt: new Date().toISOString()
+  };
 
   if (cachedHwCred) {
     const canonical = `${pkg.v}|${pkg.slug}|${pkg.ct}|${pkg.updatedAt}`;
     const challenge = new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode(canonical)));
     const sigRes = await signWithHardwareKey(challenge, false);
     pkg.hwSig = {
-      credId: sigRes.credId, rpId: sigRes.rpId,
+      credId: sigRes.credId,
+      rpId: sigRes.rpId,
       clientDataJSON: sigRes.clientDataJSON,
       authenticatorData: sigRes.authenticatorData,
       signature: sigRes.signature
@@ -621,9 +963,14 @@ function buildHardenedRuntime(divId, innerFetchOrKeyLogic) {
   const _c=document.getElementById(${H(divId)});
   if(!_c)return;
   let _locked=false;
-  const ${fnKill}=()=>{if(_locked)return;_locked=true;try{_c.innerHTML='';}catch{}};
+  const ${fnKill}=()=>{
+    if(_locked)return;_locked=true;
+    try{_c.innerHTML='';}catch{}
+  };
   try{
-    if(navigator.webdriver||new RegExp(${H('HeadlessChrome|PhantomJS|Playwright|Puppeteer|SlimerJS')},'i').test(navigator.userAgent||'')){${fnKill}();return;}
+    if(navigator.webdriver||new RegExp(${H('HeadlessChrome|PhantomJS|Playwright|Puppeteer|SlimerJS')},'i').test(navigator.userAgent||'')){
+      ${fnKill}();return;
+    }
     const _blk=e=>e.preventDefault();
     document.addEventListener(${H('contextmenu')},_blk);
     document.addEventListener(${H('keydown')},e=>{
@@ -846,7 +1193,8 @@ async function generateOfflineHwSnippet(html, pw, domainsStr) {
       master64.fill(0);
       keyLogic = `const _m=await ${fnUnwrap}(${JSON.stringify(locks)});`;
     } else {
-      const mask = rb(24), rot = (rb(1)[0] % 7) + 1;
+      const mask = rb(24);
+      const rot = (rb(1)[0] % 7) + 1;
       const obf = Array.from(master64).map((x, i) => {
         const xr = x ^ mask[i % mask.length];
         return ((xr << rot) | (xr >>> (8 - rot))) & 255;
@@ -899,12 +1247,18 @@ function showToast(msg, type = 'ok') {
   toast.className = 'toast show' + (type === 'warn' ? ' warn' : type === 'err' ? ' err' : '');
   setTimeout(() => toast.classList.remove('show'), 3500);
 }
+
 function setStatus(text, style = '') {
   outStatus.textContent = text;
   outStatus.className = 'badge' + (style ? ' ' + style : '');
 }
+
 function showDiag(htmlMsg, isOk = false) {
-  if (!htmlMsg) { diagBox.className = 'diag-box'; diagBox.innerHTML = ''; return; }
+  if (!htmlMsg) {
+    diagBox.className = 'diag-box';
+    diagBox.innerHTML = '';
+    return;
+  }
   diagBox.innerHTML = htmlMsg;
   diagBox.className = 'diag-box show' + (isOk ? ' ok' : '');
 }
@@ -935,9 +1289,12 @@ function renderHwUi(sealedRec) {
 
 function currentCfgPayload() {
   return {
-    ghRepo: ghRepoEl.value.trim(), pagesBase: pagesBaseEl.value.trim(),
-    slug: slugEl.value.trim(), ghPat: ghPatEl.value.trim(),
-    pw: pwEl.value, domains: domainsEl.value.trim()
+    ghRepo: ghRepoEl.value.trim(),
+    pagesBase: pagesBaseEl.value.trim(),
+    slug: slugEl.value.trim(),
+    ghPat: ghPatEl.value.trim(),
+    pw: pwEl.value,
+    domains: domainsEl.value.trim()
   };
 }
 
@@ -966,7 +1323,9 @@ async function initVault() {
       try { applyCfgPayload(await unsealVaultFromIdb()); } catch {}
     }
     renderHwUi(await idbGet('sealed_cfg'));
-  } catch { renderHwUi(null); }
+  } catch {
+    renderHwUi(null);
+  }
 }
 initVault();
 
@@ -980,8 +1339,11 @@ btnRegisterHw.addEventListener('click', async () => {
       await sealVaultInIdb(currentCfgPayload());
       renderHwUi(await idbGet('sealed_cfg'));
     }
-  } catch (e) { showToast('Error WebAuthn: ' + e.message, 'err'); }
-  finally { btnRegisterHw.disabled = false; }
+  } catch (e) {
+    showToast('Error WebAuthn: ' + e.message, 'err');
+  } finally {
+    btnRegisterHw.disabled = false;
+  }
 });
 
 btnUnlockVault.addEventListener('click', async () => {
@@ -991,8 +1353,11 @@ btnUnlockVault.addEventListener('click', async () => {
     if (!cfg) { showToast('No hay bóveda guardada aún', 'warn'); return; }
     applyCfgPayload(cfg);
     showToast('Bóveda desbloqueada por hardware');
-  } catch (e) { showToast('No se pudo desbloquear: ' + e.message, 'err'); }
-  finally { btnUnlockVault.disabled = false; }
+  } catch (e) {
+    showToast('No se pudo desbloquear: ' + e.message, 'err');
+  } finally {
+    btnUnlockVault.disabled = false;
+  }
 });
 
 btnSaveVault.addEventListener('click', async () => {
@@ -1001,8 +1366,11 @@ btnSaveVault.addEventListener('click', async () => {
     await sealVaultInIdb(currentCfgPayload());
     renderHwUi(await idbGet('sealed_cfg'));
     showToast(cachedPrfSecret ? 'Sellado en IndexedDB con Hardware PRF' : 'Sellado en IndexedDB con CryptoKey no-extraíble');
-  } catch (e) { showToast('Error al sellar: ' + e.message, 'err'); }
-  finally { btnSaveVault.disabled = false; }
+  } catch (e) {
+    showToast('Error al sellar: ' + e.message, 'err');
+  } finally {
+    btnSaveVault.disabled = false;
+  }
 });
 
 copyPubKeyBtn.addEventListener('click', async () => {
@@ -1016,15 +1384,21 @@ ghRepoEl.addEventListener('input', () => {
   if (parts.length === 2 && parts[0] && parts[1]) {
     const [owner, repo] = parts;
     pagesBaseEl.value = repo.toLowerCase() === `${owner.toLowerCase()}.github.io`
-      ? `https://${owner}.github.io` : `https://${owner}.github.io/${repo}`;
+      ? `https://${owner}.github.io`
+      : `https://${owner}.github.io/${repo}`;
   }
 });
 
 clearSavedBtn.addEventListener('click', async () => {
   try { localStorage.removeItem(LEGACY_STORAGE_KEY); } catch {}
   await idbClear();
-  cachedHwCred = null; cachedPrfSecret = null;
-  ghRepoEl.value = ''; pagesBaseEl.value = ''; ghPatEl.value = ''; pwEl.value = ''; domainsEl.value = '';
+  cachedHwCred = null;
+  cachedPrfSecret = null;
+  ghRepoEl.value = '';
+  pagesBaseEl.value = '';
+  ghPatEl.value = '';
+  pwEl.value = '';
+  domainsEl.value = '';
   renderHwUi(null);
   showToast('Bóveda IndexedDB y llaves purgadas');
 });
@@ -1041,7 +1415,10 @@ function compileSnippetOnly() {
   const slug = cleanSlug(slugEl.value);
   slugEl.value = slug;
   const pagesBase = pagesBaseEl.value.trim();
-  if (!slug || !pagesBase) { showToast('Completa Slug y URL Pages', 'warn'); return false; }
+  if (!slug || !pagesBase) {
+    showToast('Completa Slug y URL Pages', 'warn');
+    return false;
+  }
   const snip = generateGitHubPagesBinSnippet(slug, pagesBase);
   outEl.textContent = snip;
   statSize.textContent = new Blob([snip]).size + ' bytes';
@@ -1056,10 +1433,14 @@ async function diagnoseFailedRun(repo, headers, runId) {
     const jd = await jr.json();
     for (const job of (jd.jobs || [])) {
       const failedStep = (job.steps || []).find(s => s.conclusion === 'failure');
-      if (failedStep) return `<strong>Falló en:</strong> <code>${failedStep.name}</code> (Run #${runId}). Verificá <code>VAULT_ARCHIVE_SECRET</code> y <code>VAULT_HARDWARE_PUBKEYS</code>.`;
+      if (failedStep) {
+        return `<strong>Falló en:</strong> <code>${failedStep.name}</code> (Run #${runId}). Verificá <code>VAULT_ARCHIVE_SECRET</code> y <code>VAULT_HARDWARE_PUBKEYS</code>.`;
+      }
     }
     return `El Action falló (Run #${runId}).`;
-  } catch { return 'El Action falló en GitHub.'; }
+  } catch {
+    return 'El Action falló en GitHub.';
+  }
 }
 
 async function waitRunBySha(repo, headers, commitSha) {
@@ -1092,7 +1473,8 @@ async function waitDispatchRun(repo, headers, sinceMs) {
 async function rollbackPagesLegacy(repo, headers, defBranch) {
   try {
     await fetch(`https://api.github.com/repos/${repo}/pages`, {
-      method: 'PUT', headers,
+      method: 'PUT',
+      headers,
       body: JSON.stringify({ build_type: 'legacy', source: { branch: defBranch || 'main', path: '/' } })
     });
   } catch {}
@@ -1150,17 +1532,26 @@ async function waitLive200(pagesBase, binUrl) {
     const r1 = await fetch(cleanBase + '/index.html?t=' + Date.now(), { cache: 'no-store' });
     const r2 = await fetch(binUrl + '?t=' + Date.now(), { cache: 'no-store' });
     return { indexOk: r1.ok, binOk: r2.ok };
-  } catch { return { indexOk: false, binOk: false }; }
+  } catch {
+    return { indexOk: false, binOk: false };
+  }
 }
 
 genBtn.addEventListener('click', async () => {
   const html = document.getElementById('html').value;
-  const pw = pwEl.value, domains = domainsEl.value;
+  const pw = pwEl.value;
+  const domains = domainsEl.value;
   if (modeEl.value === 'gh') {
-    if (compileSnippetOnly()) { setStatus('Snippet V6-GPU Listo'); showToast('Snippet V6-GPU compilado'); }
+    if (compileSnippetOnly()) {
+      setStatus('Snippet V6-GPU Listo');
+      showToast('Snippet V6-GPU compilado');
+    }
     return;
   }
-  if (!html || !pw) { showToast('Introduce HTML y Semilla Maestra', 'warn'); return; }
+  if (!html || !pw) {
+    showToast('Introduce HTML y Semilla Maestra', 'warn');
+    return;
+  }
   try {
     genBtn.disabled = true;
     const snip = await generateOfflineHwSnippet(html, pw, domains);
@@ -1169,8 +1560,11 @@ genBtn.addEventListener('click', async () => {
     statLayers.textContent = 'Capas V6-GPU: WebGL2 8-Pass FBO + Gzip + HKDF + AES-GCM/CBC/CTR/GCM';
     setStatus('Offline V6-GPU');
     showToast('Snippet Offline V6-GPU compilado');
-  } catch (e) { showToast('Error: ' + e.message, 'err'); }
-  finally { genBtn.disabled = false; }
+  } catch (e) {
+    showToast('Error: ' + e.message, 'err');
+  } finally {
+    genBtn.disabled = false;
+  }
 });
 
 publishBtn.addEventListener('click', async () => {
@@ -1178,10 +1572,14 @@ publishBtn.addEventListener('click', async () => {
   const pw = pwEl.value;
   const slug = cleanSlug(slugEl.value);
   slugEl.value = slug;
-  const domains = domainsEl.value, repo = ghRepoEl.value.trim(), pat = ghPatEl.value.trim(), pagesBase = pagesBaseEl.value.trim();
+  const domains = domainsEl.value;
+  const repo = ghRepoEl.value.trim();
+  const pat = ghPatEl.value.trim();
+  const pagesBase = pagesBaseEl.value.trim();
 
   if (!html || !pw || !slug || !repo || !pat || !pagesBase) {
-    showToast('Completá HTML, Secret, Repo, Slug y PAT', 'warn'); return;
+    showToast('Completá HTML, Secret, Repo, Slug y PAT', 'warn');
+    return;
   }
   showDiag('');
 
@@ -1190,7 +1588,12 @@ publishBtn.addEventListener('click', async () => {
     publishBtn.textContent = cachedHwCred ? '1/4 Cifrando y Firmando con Hardware...' : '1/4 Cifrando HTML...';
     setStatus('Cifrando...', 'working');
 
-    const headers = { 'Authorization': `Bearer ${pat}`, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' };
+    const headers = {
+      'Authorization': `Bearer ${pat}`,
+      'Accept': 'application/vnd.github+json',
+      'Content-Type': 'application/json'
+    };
+
     const repoInfo = await (await fetch(`https://api.github.com/repos/${repo}`, { headers, cache: 'no-store' })).json();
     const defBranch = repoInfo.default_branch || 'main';
 
@@ -1204,10 +1607,18 @@ publishBtn.addEventListener('click', async () => {
     if (check.ok) { sha = (await check.json()).sha; }
 
     const putRes = await fetch(apiUrl, {
-      method: 'PUT', headers,
-      body: JSON.stringify({ message: `vault: update ${slug}${pkg.hwSig ? ' [hw-signed]' : ''}`, content: contentB64, ...(sha ? { sha } : {}) })
+      method: 'PUT',
+      headers,
+      body: JSON.stringify({
+        message: `vault: update ${slug}${pkg.hwSig ? ' [hw-signed]' : ''}`,
+        content: contentB64,
+        ...(sha ? { sha } : {})
+      })
     });
-    if (!putRes.ok) { const errTxt = await putRes.text(); throw new Error(`GitHub ${putRes.status}: ${errTxt.slice(0, 120)}`); }
+    if (!putRes.ok) {
+      const errTxt = await putRes.text();
+      throw new Error(`GitHub ${putRes.status}: ${errTxt.slice(0, 120)}`);
+    }
     const putData = await putRes.json();
 
     publishBtn.textContent = '3/4 Verificando firma y rotando...';
@@ -1216,7 +1627,11 @@ publishBtn.addEventListener('click', async () => {
     showToast('Subido! Esperando Action...');
 
     const run = await waitRunBySha(repo, headers, putData.commit.sha);
-    if (!run) { setStatus('Timeout Action', 'working'); showDiag('⏳ El Action sigue corriendo. Probá Preview en 30 segundos.', false); return; }
+    if (!run) {
+      setStatus('Timeout Action', 'working');
+      showDiag('⏳ El Action sigue corriendo. Probá Preview en 30 segundos.', false);
+      return;
+    }
     if (run.conclusion !== 'success') {
       setStatus('❌ Falló Action', 'err');
       showDiag('❌ ' + await diagnoseFailedRun(repo, headers, run.id), false);
@@ -1226,6 +1641,7 @@ publishBtn.addEventListener('click', async () => {
 
     publishBtn.textContent = '4/4 Verificando 200 OK...';
     const wasLegacy = await ensurePagesWorkflowSafely(repo, headers, defBranch);
+
     const binUrl = getBinUrl(slug, pagesBase);
     const live = await waitLive200(pagesBase, binUrl);
     if (live.indexOk && live.binOk) {
@@ -1249,14 +1665,20 @@ publishBtn.addEventListener('click', async () => {
 
 copyBtn.addEventListener('click', async () => {
   const txt = outEl.textContent;
-  if (!txt || txt.startsWith('//')) { showToast('Compilá o publicá primero', 'warn'); return; }
+  if (!txt || txt.startsWith('//')) {
+    showToast('Compilá o publicá primero', 'warn');
+    return;
+  }
   await navigator.clipboard.writeText(txt);
   showToast('Copiado al portapapeles');
 });
 
 previewBtn.addEventListener('click', async () => {
   const snippet = outEl.textContent;
-  if (!snippet || snippet.startsWith('//')) { showToast('Compilá o publicá primero', 'warn'); return; }
+  if (!snippet || snippet.startsWith('//')) {
+    showToast('Compilá o publicá primero', 'warn');
+    return;
+  }
   if (modeEl.value === 'gh') {
     const url = getBinUrl(slugEl.value, pagesBaseEl.value.trim());
     try {
