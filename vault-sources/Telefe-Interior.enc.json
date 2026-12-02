@@ -1,0 +1,20 @@
+{
+  "v": 6,
+  "slug": "Telefe-Interior",
+  "domains": [
+    "el20chinitdt.github.io",
+    "isdntek.com",
+    "canalesenvivodeargentina.blogspot.com"
+  ],
+  "salt": "bluOWZl8MrJetMmd3JIdBQhap1w4fnwiUI6730XsEVA",
+  "iv": "4oped_tJO1NWdYkE",
+  "ct": "DMnr0kL9Rdx08ygujN63NgNTT2ZlahFTpGjX2OFaoNQ-iC45CmIvkcrAJNS9XSspFHyEP85npvFQlbi_T6rAaArssQmFUT1m06NnOMvHjl2wnEVhv1P5qqCOoNMWK8xWGrlc9_5go-pW0XdhSLXKPLSXjHvdtdk0pyf8fKEfm-wFD4gji_vujrnqPntPasAWKK4mEhwf9x07tSjhWyaUEjtL0qXgb5p7sHc427GzpHw4sONGA7NV95BJ4l6vR6z3tvIDMIF-CgFWHKTrAcKZClHev7NfvhYjEtPMDf2gdOEaxROI8LSa8zPBSyacvwRg3vq-F_YKnBY1NVjonlv5iKOKHC-luwDjVIzETb0Iz4bvTuPYdCObK-AsqfeLxK_ZWhRJpyiMSpMii-oOkZCk19e2aI2xJTxJsYhRiMi8QBOJg6AiWEsejgDov9EY7LrnzqBHFjZwGuzv4lpg-d_ZLEnaVT5MqbH104VlN87MhvyccivkgmYeacT9P3O_G6ZxTVq1qhy9h2ZHM_TCisbiFi5CxIg5",
+  "updatedAt": "2026-12-02T05:10:51.962Z",
+  "hwSig": {
+    "credId": "kOmO8e4isNGiQhk2ffF1yQ",
+    "rpId": "el20chinitdt.github.io",
+    "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiNWpXdlBvRXJPTHdyVjJaLWd4a0VVeWpfZW1jQlZWZlhORFdxbjVqdS1mZyIsIm9yaWdpbiI6Imh0dHBzOi8vZWwyMGNoaW5pdGR0LmdpdGh1Yi5pbyIsImNyb3NzT3JpZ2luIjpmYWxzZSwib3RoZXJfa2V5c19jYW5fYmVfYWRkZWRfaGVyZSI6ImRvIG5vdCBjb21wYXJlIGNsaWVudERhdGFKU09OIGFnYWluc3QgYSB0ZW1wbGF0ZS4gU2VlIGh0dHBzOi8vZ29vLmdsL3lhYlBleCJ9",
+    "authenticatorData": "0dVBmSDQJGeV01CHO2NzFGYZ2C8lEz6Iz_KuRS43X5QdAAAAAA",
+    "signature": "MEUCIH-Wb5kKIQq6u_QwV-0z1uUYKGaf9JZmfr05vsVDclaMAiEA8AanvQU4CL9SAfs9iXjzf0NSdRn_8nDcGT6X_cOQICM"
+  }
+}
