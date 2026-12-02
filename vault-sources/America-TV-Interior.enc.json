@@ -1,0 +1,20 @@
+{
+  "v": 6,
+  "slug": "America-TV-Interior",
+  "domains": [
+    "el20chinitdt.github.io",
+    "isdntek.com",
+    "canalesenvivodeargentina.blogspot.com"
+  ],
+  "salt": "4aCnMolTBBD2-bEh8YGXONE7Rv5XDamfdFUFjQs18pg",
+  "iv": "BMR5aHLjR0qNxOyC",
+  "ct": "mju-CZu8H_THLQ-mB6T5CeLgm7ncKvaVVAYuVjhedV3R1Fb5fMr4QzIa7ZghUDJmnPs0Ao_76xvXv2CePlovFe7uPyKkn2ASrubBWBNqsovRyIKJA0i8iFjzKhJHKIwcbk6XYQNqZ1w7f5K_4NAcOkMJe8v_J-fdgCg40PBi5xzqc7VLSs9JPZMYCVuUeNLG4UUbUQ5irZZ0kNrwM10xvZZD3QQrIZtUGSeLrjKWOHniucHLqtRrutgxlPv8cLZXzbwQsXuwSsOohTSX6FJ1ZxhMSj-XA1lbrnpvvv3h_aSr5gv-zoZHeHg_kjASDeL4uYTvCG5YwFZ1-rMs-jC4hebFRAuOZAvXDZXIJvEiLqQ70knEiXYz3vy8K4neW6WMd5uWUCpSZep1--PEzfVIMIMvi-Qd1L3S-JmkIkSuHQV2bvMNjdBTWrOG9IOVjDsypxg8U9l344WtNeVOhbod4_ey6NU4x-4cJtDDgb1U88ivszqyoCVU76ZlmuhrWMVJXjfKrF8",
+  "updatedAt": "2026-12-02T02:47:04.455Z",
+  "hwSig": {
+    "credId": "kOmO8e4isNGiQhk2ffF1yQ",
+    "rpId": "el20chinitdt.github.io",
+    "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiN2tOS1F2M2JBdXhabndrMXh4bVFNY1padkJLRzRzME5NZHVrdzM4QzlEbyIsIm9yaWdpbiI6Imh0dHBzOi8vZWwyMGNoaW5pdGR0LmdpdGh1Yi5pbyIsImNyb3NzT3JpZ2luIjpmYWxzZX0",
+    "authenticatorData": "0dVBmSDQJGeV01CHO2NzFGYZ2C8lEz6Iz_KuRS43X5QdAAAAAA",
+    "signature": "MEQCIA5KxRVHmny3QNlEOnRKsm-nEvsCWlN7fAEXiP3yGI8TAiBkJrK0D_NnUrh4WmkuL1cvlpNXXaRhnmeomWoztQ88tg"
+  }
+}
