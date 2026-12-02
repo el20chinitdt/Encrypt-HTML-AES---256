@@ -1,0 +1,20 @@
+{
+  "v": 6,
+  "slug": "Canal-10-Tucuman",
+  "domains": [
+    "el20chinitdt.github.io",
+    "isdntek.com",
+    "canalesenvivodeargentina.blogspot.com"
+  ],
+  "salt": "KycdZCcSSYg6STNhVYCiw9y6limf1M4G8DgIOWcJ6oE",
+  "iv": "VPlbAD3LblJm6Z6m",
+  "ct": "D94q1qwHvXuiRa6rNv5uDj6GA4MiLA7MC6jTgOHTju2H687WpVLL45Zf6kLfdQbdYqNAfibry8C4o2rruSuTvwfqVzEUL-A8I5c3XbYGMLjHCY1OvSBErwWQUFKISrjsRLO9BuOfLJ0JG0rhO-mHuK9I-LUeKG11N44RVNfZNiPp73fa_VU1sy7_Nvwv2rwX3X3Ean5hxstzas4JG5R32J238YOIoPczcTnreDvmx2OfU6D00Ezlwv0srC2nuH3D-cy7Iba34i8PQExA-pt45UTdcWUQkV2_j3jqGh9lrWUp-VkuzZ4u2t1FFh0ivgP-sOqmrv4jJQbtYRiaGXCQg0ZmXcPNg_Z7Sun8ELGkXeLYcuGWxfDEdPO5IVScEjg5IL2jWQ-pHaryykMp_PeGofBZ6EL4xGHK5B-rI7ADvVzsZ_2JGWxVVfa-MJ1RGvt1Y_gtdREWxmzFQwoLOxsSC9ZU86HWmBTLOK0Nbi2efQkk5dhXTKl-f4kH7SeVgi-SFnxVlc_Wqw",
+  "updatedAt": "2026-12-02T05:24:57.865Z",
+  "hwSig": {
+    "credId": "kOmO8e4isNGiQhk2ffF1yQ",
+    "rpId": "el20chinitdt.github.io",
+    "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiVnphWXhyUkJ2YXVlcU5saDRqU3NzWHJmTlJEVXRNQjJWTWoyNUtVUXZnVSIsIm9yaWdpbiI6Imh0dHBzOi8vZWwyMGNoaW5pdGR0LmdpdGh1Yi5pbyIsImNyb3NzT3JpZ2luIjpmYWxzZX0",
+    "authenticatorData": "0dVBmSDQJGeV01CHO2NzFGYZ2C8lEz6Iz_KuRS43X5QdAAAAAA",
+    "signature": "MEYCIQCIC8MfYdqu3_PtHIsiMgAsvj33zEo5-C87_QLO7bInNgIhAOG8KygZ8wYNfPg2PU7kY9z0hsC-qY6y5skcRcNzys-F"
+  }
+}
