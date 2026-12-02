@@ -1,0 +1,20 @@
+{
+  "v": 6,
+  "slug": "TYC-SPORTS",
+  "domains": [
+    "el20chinitdt.github.io",
+    "isdntek.com",
+    "canalesenvivodeargentina.blogspot.com"
+  ],
+  "salt": "xUuOYFuaVRZ5C9I1X9lhpkuHY_YMTxiy4qs5zqcxe5g",
+  "iv": "9HSoj-oXyvG-_1S1",
+  "ct": "dFgka9TCmHCiRn-bKMbFNX9_gT9v6fNViexQLU7Fs5G9TT17k1UcW0CD5tC1aFu5Ch4NeiKsAEE5XdzzyCDDV70_cJWURCOWDLPs_o8t7r_O7kBu_qwsh_0YnfUdoOcH_4E0oHGCHMa_aAF_O1OqXru_E1xZwySMM8zPhkwuItN7iKOzsRM6tLVAdZwFLIn7n4zUt-IsZc4DJp3w99gMlKhxgLCnjZ84ByXAF6_4zwKSRLFL58X487m-BJ7wmagAhzK45m95lQmwF6yhWaBA7CxoZt3voxtPsGqskRY82SlBDbHpKRpaYhXbZf0b6SPMgw7AkxTfBF0fSw0V7KdyEUw34alu-74VQ_3_6e3TvY8hYrlMvR8OT6OZqExMpjUlEwxGvYwJv6hib4RfEwJLO-rWarg_u6Z0FaDnvrQgIN5RksKKDWD_G4W2wBgbn2jrCXskUldRF-OwNUD0xMrfGsPLSf9DdMLef7q9q3wyu2HNXFu75IVzWrG4ebCQH6Rv-W8wB4DgaGOkNz0",
+  "updatedAt": "2026-12-02T18:56:16.929Z",
+  "hwSig": {
+    "credId": "kOmO8e4isNGiQhk2ffF1yQ",
+    "rpId": "el20chinitdt.github.io",
+    "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiSGVxNGs5ZGRwdmlpc0RDbmpwQ1NoamI5c1RDOVdIRVNiR21Oa18zX2hZZyIsIm9yaWdpbiI6Imh0dHBzOi8vZWwyMGNoaW5pdGR0LmdpdGh1Yi5pbyIsImNyb3NzT3JpZ2luIjpmYWxzZX0",
+    "authenticatorData": "0dVBmSDQJGeV01CHO2NzFGYZ2C8lEz6Iz_KuRS43X5QdAAAAAA",
+    "signature": "MEYCIQD2tsrIuiMVW7KFDI8B9qy33Bn03GJwCmAKigKQiPC__gIhAKi3EoE1ae5rFCqZ12nzDO3udHqAFPY9EQPEXjb_uoRa"
+  }
+}
