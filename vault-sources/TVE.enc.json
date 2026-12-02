@@ -1,0 +1,20 @@
+{
+  "v": 6,
+  "slug": "TVE",
+  "domains": [
+    "el20chinitdt.github.io",
+    "isdntek.com",
+    "canalesenvivodeargentina.blogspot.com"
+  ],
+  "salt": "zRsi4_II57pPvc1A1FohwMMyJ05oefuDmKvLYXC4mfo",
+  "iv": "khnyarxrt0yjuXm-",
+  "ct": "9noVvBUQenFh11urX2LHt4jiL-lD595aNe1ZnIQqlh3-uzSHpqtFBF4oGUJDHeU3dB4h4tGyUEG3tzoS6nA-BnfD2FLEIBGMEhZzmQzRNM5folZ4_2EPXVp4PaBoNR1qeI8A0NtCXsnHKP8AckwZhI5fWmBXdWFGkib9jNtX9pt_2wjRZn6uk5Q_YqpA2e2k9ZyYiyFbazFBJ6LtaPVKMf-W1ujOhC1fSul_0mfvu0Wb1-mMMfHKIxIdnvwyySKLOEGz38iC2_3Hn3rzKV7y7yA7cACVlki-Vsj4T2lEt0GiJx5mHkYioqdOJzT5xHZ9mfnn2b1YjaalMp6qkM95jFzkzn4ayLiDR8REuI_E8Q7uzXZBKejEmLIwYaplz9F5X26O2qOVz6vddCY5OmcRX_pnd46NCM1GoA-Kr4XM0ntxb3-5CvRDBaMgM2SdjbMRUc5yC40104BISkJ5FOk3qN9wNoqu9qkUSTv43CM8b6prdOjNk6VBf_pmT_Ml",
+  "updatedAt": "2026-12-02T18:01:05.677Z",
+  "hwSig": {
+    "credId": "kOmO8e4isNGiQhk2ffF1yQ",
+    "rpId": "el20chinitdt.github.io",
+    "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiZmJLeTh3YWI1c0NIdkgyeTdkaTUzMVY2T084dEZyTmE0TXRENFhTLUV2dyIsIm9yaWdpbiI6Imh0dHBzOi8vZWwyMGNoaW5pdGR0LmdpdGh1Yi5pbyIsImNyb3NzT3JpZ2luIjpmYWxzZX0",
+    "authenticatorData": "0dVBmSDQJGeV01CHO2NzFGYZ2C8lEz6Iz_KuRS43X5QdAAAAAA",
+    "signature": "MEQCIGBlz43DKrMQ8rTXfv3df1AbH5HGirXjJWz9JOfTjp6HAiAK2OL7mr-yIlYtiHPjLU3iz5BclwcW_z8TcoTOBYYeng"
+  }
+}
