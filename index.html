@@ -877,7 +877,7 @@ async function quadEncryptHw(payloadBytes, ikmKey, aadStr) {
 }
 
 async function wrapKeyForDomains(master64, domainsStr) {
-  const list = [...new Set(domainsStr.split(',').map(normHost).filter(Boolean))];
+  const list = [...new Set(String(domainsStr || '').split(/[\s,;]+/).map(normHost).filter(Boolean))].sort();
   if (!list.length) return null;
   const locks = [];
   for (const dom of list) {
@@ -897,6 +897,18 @@ async function wrapKeyForDomains(master64, domainsStr) {
 }
 
 async function buildEncryptedSourcePackage(html, archiveSecret, slug, domainsStr) {
+  if (!cachedHwCred) {
+    throw new Error('Vinculá tu llave FIDO2 antes de publicar para firmar los dominios.');
+  }
+
+  const domains = [...new Set(
+    String(domainsStr || '').split(/[\s,;]+/).map(normHost).filter(Boolean)
+  )].sort();
+
+  // Opcional: si querés prohibir publicar con el campo dominios vacío, descomenta la siguiente línea:
+  // if (!domains.length) throw new Error('Ingresá al menos un dominio permitido.');
+
+  const domainsCanonical = domains.join(',');
   const salt = rb(32), iv = rb(12);
   const ikm = await crypto.subtle.importKey('raw', enc.encode(archiveSecret), 'PBKDF2', false, ['deriveKey']);
   const key = await crypto.subtle.deriveKey(
@@ -907,13 +919,12 @@ async function buildEncryptedSourcePackage(html, archiveSecret, slug, domainsStr
     ['encrypt']
   );
   const ct = await crypto.subtle.encrypt(
-    { name: 'AES-GCM', iv, additionalData: enc.encode('ARCHIVE|' + slug) },
+    { name: 'AES-GCM', iv, additionalData: enc.encode(`ARCHIVE|${slug}|${domainsCanonical}`) },
     key,
     enc.encode(html)
   );
-  const domains = [...new Set(domainsStr.split(',').map(normHost).filter(Boolean))];
   const pkg = {
-    v: 6,
+    v: 7,
     slug,
     domains,
     salt: abToB64(salt),
@@ -922,18 +933,16 @@ async function buildEncryptedSourcePackage(html, archiveSecret, slug, domainsStr
     updatedAt: new Date().toISOString()
   };
 
-  if (cachedHwCred) {
-    const canonical = `${pkg.v}|${pkg.slug}|${pkg.ct}|${pkg.updatedAt}`;
-    const challenge = new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode(canonical)));
-    const sigRes = await signWithHardwareKey(challenge, false);
-    pkg.hwSig = {
-      credId: sigRes.credId,
-      rpId: sigRes.rpId,
-      clientDataJSON: sigRes.clientDataJSON,
-      authenticatorData: sigRes.authenticatorData,
-      signature: sigRes.signature
-    };
-  }
+  const canonical = `${pkg.v}|${pkg.slug}|${domainsCanonical}|${pkg.salt}|${pkg.iv}|${pkg.ct}|${pkg.updatedAt}`;
+  const challenge = new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode(canonical)));
+  const sigRes = await signWithHardwareKey(challenge, false);
+  pkg.hwSig = {
+    credId: sigRes.credId,
+    rpId: sigRes.rpId,
+    clientDataJSON: sigRes.clientDataJSON,
+    authenticatorData: sigRes.authenticatorData,
+    signature: sigRes.signature
+  };
   return pkg;
 }
 
@@ -1585,7 +1594,7 @@ publishBtn.addEventListener('click', async () => {
 
   try {
     publishBtn.disabled = true;
-    publishBtn.textContent = cachedHwCred ? '1/4 Cifrando y Firmando con Hardware...' : '1/4 Cifrando HTML...';
+    publishBtn.textContent = '1/4 Cifrando y Firmando con Hardware...';
     setStatus('Cifrando...', 'working');
 
     const headers = {
@@ -1610,7 +1619,7 @@ publishBtn.addEventListener('click', async () => {
       method: 'PUT',
       headers,
       body: JSON.stringify({
-        message: `vault: update ${slug}${pkg.hwSig ? ' [hw-signed]' : ''}`,
+        message: `vault: update ${slug} [hw-signed-v7]`,
         content: contentB64,
         ...(sha ? { sha } : {})
       })
@@ -1646,7 +1655,7 @@ publishBtn.addEventListener('click', async () => {
     const live = await waitLive200(pagesBase, binUrl);
     if (live.indexOk && live.binOk) {
       setStatus('✅ 200 OK V6-GPU');
-      showDiag(`✅ <strong>¡Verificado (200 OK)!</strong> WebGL2 8-Pass FBO activo. ${pkg.hwSig ? 'Firmado por Hardware ECDSA P-256.' : ''}<br><code>${binUrl}</code>`, true);
+      showDiag(`✅ <strong>¡Verificado (200 OK)!</strong> WebGL2 8-Pass FBO activo. Firmado por Hardware ECDSA P-256 (v7, incluye dominios).<br><code>${binUrl}</code>`, true);
       showToast('✅ ¡Publicado y verificado!');
     } else {
       if (!live.indexOk && wasLegacy) await rollbackPagesLegacy(repo, headers, defBranch);
