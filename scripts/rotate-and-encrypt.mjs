@@ -1,6 +1,3 @@
-// Cambiar a false una vez que hayas re-publicado todos tus players actuales desde el panel v7
-const ALLOW_LEGACY_V6_MIGRATION = true;
-
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -125,8 +122,6 @@ function getVerifiedDomains(rawPkg, filename) {
   ) {
     throw new Error(`Lista de dominios manipulada o no canónica en vault-sources/${filename}`);
   }
-  // Opcional: si querés prohibir paquetes sin dominios desde el Action, descomenta la siguiente línea:
-  // if (!normalized.length) throw new Error(`No hay dominios permitidos en vault-sources/${filename}`);
   return normalized;
 }
 
@@ -147,26 +142,19 @@ function verifyWebAuthnSignature(rawPkg, filename, pubKeyObjs) {
   const clientData = JSON.parse(clientDataBuf.toString('utf8'));
   if (clientData.type !== 'webauthn.get') throw new Error(`clientData.type inválido en ${filename}`);
 
-  const pkgVer = rawPkg.v ?? 4;
-  let canonical;
-
-  if (pkgVer === 7) {
-    if (!rawPkg.slug || cleanSlug(rawPkg.slug) !== rawPkg.slug) {
-      throw new Error(`Slug inválido o ausente en vault-sources/${filename}`);
-    }
-    if (!rawPkg.salt || !rawPkg.iv || !rawPkg.ct || !rawPkg.updatedAt) {
-      throw new Error(`Faltan campos obligatorios (salt/iv/ct/updatedAt) en vault-sources/${filename}`);
-    }
-    const verifiedDomains = getVerifiedDomains(rawPkg, filename);
-    const domainsCanonical = verifiedDomains.join(',');
-    canonical = `${pkgVer}|${rawPkg.slug}|${domainsCanonical}|${rawPkg.salt}|${rawPkg.iv}|${rawPkg.ct}|${rawPkg.updatedAt}`;
-  } else if (ALLOW_LEGACY_V6_MIGRATION && (pkgVer === 6 || pkgVer === 4)) {
-    console.warn(`⚠️ [MIGRACIÓN] vault-sources/${filename} usa v${pkgVer} (sin dominios firmados). Re-publicalo desde el panel para pasarlo a v7.`);
-    canonical = `${pkgVer}|${rawPkg.slug}|${rawPkg.ct}|${rawPkg.updatedAt}`;
-  } else {
-    throw new Error(`Versión de paquete rechazada (v${pkgVer}) en vault-sources/${filename}: re-publicalo desde el panel v7.`);
+  if (rawPkg.v !== 7) {
+    throw new Error(`Versión de paquete rechazada (v${rawPkg.v ?? 4}) en vault-sources/${filename}: solo se acepta v7 con dominios firmados.`);
+  }
+  if (!rawPkg.slug || cleanSlug(rawPkg.slug) !== rawPkg.slug) {
+    throw new Error(`Slug inválido o ausente en vault-sources/${filename}`);
+  }
+  if (!rawPkg.salt || !rawPkg.iv || !rawPkg.ct || !rawPkg.updatedAt) {
+    throw new Error(`Faltan campos obligatorios (salt/iv/ct/updatedAt) en vault-sources/${filename}`);
   }
 
+  const verifiedDomains = getVerifiedDomains(rawPkg, filename);
+  const domainsCanonical = verifiedDomains.join(',');
+  const canonical = `${rawPkg.v}|${rawPkg.slug}|${domainsCanonical}|${rawPkg.salt}|${rawPkg.iv}|${rawPkg.ct}|${rawPkg.updatedAt}`;
   const expectedChallenge = b64(crypto.createHash('sha256').update(enc.encode(canonical)).digest());
   const chBufA = Buffer.from(String(clientData.challenge || ''));
   const chBufB = Buffer.from(expectedChallenge);
@@ -228,18 +216,15 @@ async function writeMasterBin(filePath, obj) {
   fs.writeFileSync(filePath, out);
 }
 
-async function decryptArchiveSource(pkg, filename, domainsCanonical = null) {
+async function decryptArchiveSource(pkg, filename, domainsCanonical) {
   try {
     const ikm = await subtle.importKey('raw', enc.encode(VAULT_ARCHIVE_SECRET), 'PBKDF2', false, ['deriveKey']);
     const key = await subtle.deriveKey(
       { name: 'PBKDF2', salt: unb64(pkg.salt), iterations: 210000, hash: 'SHA-512' },
       ikm, { name: 'AES-GCM', length: 256 }, false, ['decrypt']
     );
-    const aadStr = domainsCanonical !== null
-      ? `ARCHIVE|${pkg.slug}|${domainsCanonical}`
-      : `ARCHIVE|${pkg.slug}`;
     const pt = await subtle.decrypt(
-      { name: 'AES-GCM', iv: unb64(pkg.iv), additionalData: enc.encode(aadStr) },
+      { name: 'AES-GCM', iv: unb64(pkg.iv), additionalData: enc.encode(`ARCHIVE|${pkg.slug}|${domainsCanonical}`) },
       key,
       unb64(pkg.ct)
     );
@@ -348,7 +333,7 @@ async function main() {
   }
 
   const tpmActive = useTpm2();
-  console.log(`🛡️ Modo V6-GPU | TPM2: ${tpmActive ? 'ACTIVO' : 'Cloud AES-NI'} | FIDO2: OBLIGATORIA (${hwPubKeys.length}) | Migración v6: ${ALLOW_LEGACY_V6_MIGRATION ? 'ACTIVA (temporal)' : 'CERRADA (solo v7)'}`);
+  console.log(`🛡️ Modo V6-GPU (Fuente v7) | TPM2: ${tpmActive ? 'ACTIVO' : 'Cloud AES-NI'} | FIDO2: OBLIGATORIA (${hwPubKeys.length}) | Dominios Firmados: ACTIVO`);
 
   const masterBinPath = path.resolve('vault-state/master.bin');
   let prev = null;
@@ -391,10 +376,9 @@ async function main() {
       const rawPkg = JSON.parse(fs.readFileSync(path.join(sourcesDir, file), 'utf8'));
       verifyWebAuthnSignature(rawPkg, file, hwPubKeys);
 
-      const isV7 = rawPkg.v === 7;
-      const verifiedDomains = isV7 ? getVerifiedDomains(rawPkg, file) : (rawPkg.domains || []);
-      const slug = cleanSlug(rawPkg.slug || file.replace(/\.enc\.json$/, ''));
-      const html = await decryptArchiveSource(rawPkg, file, isV7 ? verifiedDomains.join(',') : null);
+      const verifiedDomains = getVerifiedDomains(rawPkg, file);
+      const slug = cleanSlug(rawPkg.slug);
+      const html = await decryptArchiveSource(rawPkg, file, verifiedDomains.join(','));
       const packed = packPayload(html);
 
       const ikm = await subtle.importKey('raw', newMasterKey, 'HKDF', false, ['deriveBits']);
@@ -428,7 +412,7 @@ async function main() {
       fs.writeFileSync(path.join(outV, `${slug}.bin`), packV6Bin(nextEpoch, expiresAt, meta, ctRaw));
       fs.writeFileSync(path.join(outK, `${kt}.bin`), packV6Key(nextEpoch, kIv, kCt));
       count++;
-      console.log(`🔐 Generado V6-GPU (${isV7 ? 'v7-signed' : 'v6-legacy'}) /v/${slug}.bin + /k/${kt}.bin (Epoch #${nextEpoch})`);
+      console.log(`🔐 Generado V6-GPU (v7) /v/${slug}.bin + /k/${kt}.bin (Epoch #${nextEpoch})`);
     }
   }
 
