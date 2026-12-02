@@ -1,0 +1,20 @@
+{
+  "v": 6,
+  "slug": "Canal-Rural",
+  "domains": [
+    "el20chinitdt.github.io",
+    "isdntek.com",
+    "canalesenvivodeargentina.blogspot.com"
+  ],
+  "salt": "9VfVNlwzUaj3whF4cdAVpwtsUbd7vnJ-fmVAwuEiAhw",
+  "iv": "NqsXxJ_5PExbcXvA",
+  "ct": "RNogpTiXVHvPkr90NgSdlhQI6RPR50JIsUnNF7t4LS3iXBmLSXkPMZe5hWJ_o4iTPTcBGwxpuEPK2ACTy6pPWsyvlEI2GsXPlr4ZXog_f8ESg1GS5eHEN5JT-UoyYg5zAE2s1ehOwVJoElLrfA7HK0GiyAh4tynNZzVYejSy3A18lObvL_WXqsDGruwc95-L31so77mgUl_qT_rXFRreDK57xUowqPhelc7TrBwXiNGcSHN7JgLpXUaJEKbM5ou2aO0UeMJNEUgrGGepTLZ1-CTXxD3J9lEhGubAf3imnPlrBj7Xp4wYslfT6tizB8uVBH55h-d8dtz_EE5s_JaMb9n6yjJIJX3-wT4tnY3Mx39H5VtmovD3cuGpDUyQD-g4XjMx0EnU4POv_eGTMGpo4n5RYaBO7gJqiT8kTd508RpCiFsLmRGrQVDgHqwhDx0VUSo6JJ0QIiH3EJja8AiDz28afh4UgId5wE_PTPQSj-tb-kOZcBBHfbV_g4VMb5n_6g",
+  "updatedAt": "2026-12-02T18:17:00.640Z",
+  "hwSig": {
+    "credId": "kOmO8e4isNGiQhk2ffF1yQ",
+    "rpId": "el20chinitdt.github.io",
+    "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiWGRVajJGalA1VU5mLWVpUEZ3LU0zZ2I3d1RMekFhUzRqdG9ySmE4U0JCVSIsIm9yaWdpbiI6Imh0dHBzOi8vZWwyMGNoaW5pdGR0LmdpdGh1Yi5pbyIsImNyb3NzT3JpZ2luIjpmYWxzZX0",
+    "authenticatorData": "0dVBmSDQJGeV01CHO2NzFGYZ2C8lEz6Iz_KuRS43X5QdAAAAAA",
+    "signature": "MEQCIClpBxtK9vLwGXswszlOuRv3Hv-sHTsUqijEiSsBYiNgAiBDSxd-d-mFqOdmpzL-dEOyPu76llPmms2qABcUaeFMWA"
+  }
+}
