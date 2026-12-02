@@ -1,0 +1,20 @@
+{
+  "v": 6,
+  "slug": "Chacra-TV",
+  "domains": [
+    "el20chinitdt.github.io",
+    "isdntek.com",
+    "canalesenvivodeargentina.blogspot.com"
+  ],
+  "salt": "8BDtYFqnHflLgsUPAAaAjMjekZHs3EgEUlo7YSzeagU",
+  "iv": "U7J2yH0UJX3TAzem",
+  "ct": "-GQ0YDiIdaMNN70DCcaPoCdXl2mxAL-7lvqRgmisTXR1XSwPUDl-NAjFzA7XomNvphJQvk7_RZa2rvwZ2nOcbRD3HNrqxDLQcyEn4zEJaEDwa8EF2n8t3QWF4mst8a98BXI-9o4ChXhzN0d19CDDAHg3Olqj1pvxx-nS-t6RT5ZymsRkJdzlzUuEobJw8HZifZFifq08ZiDPiWjrYDo-giqNG_hI_wBnJvMzaJZ2re6dbtNApgsXpLvAYnD348NsXPfcXcGtO86nWY2p_pA-esoQTa6k7Zrt-acFUWYkAa1Gq_VQIqsOmPEWdm5agmxYpLrGT2YlFIby6a6eHFrtXHxuuLf1CmxiRnfFXzsD8EVmvQfZ--0RP-X2I1u7CmLGuP6TmTGINwtRvnkQhEJEiunZp7gU4fnQ7ZsV0SYvDkkqzoJY77gAL8Mn3vMMhNpw3aqFkuzmoK2cMdglDZHS67K2kpurUBsV_r-_SneUVomho6EqzTI6FvNVz-ksknXzG9NhPV304EcF",
+  "updatedAt": "2026-12-02T18:26:55.041Z",
+  "hwSig": {
+    "credId": "kOmO8e4isNGiQhk2ffF1yQ",
+    "rpId": "el20chinitdt.github.io",
+    "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiRmtxSXhTanBCeEFzNFE3ckJlR19vUXJzeTA4dVdLU1V6STBIUVVSSlZ3OCIsIm9yaWdpbiI6Imh0dHBzOi8vZWwyMGNoaW5pdGR0LmdpdGh1Yi5pbyIsImNyb3NzT3JpZ2luIjpmYWxzZX0",
+    "authenticatorData": "0dVBmSDQJGeV01CHO2NzFGYZ2C8lEz6Iz_KuRS43X5QdAAAAAA",
+    "signature": "MEQCIGlsdAK8SjNxgV7EKq0JCnkScjhLVnxnPdg5pwB4tcQsAiAm2mLXnlvjAqfYzhReAZNLEI-8vNgrlRRYPHwMUGZS4w"
+  }
+}
