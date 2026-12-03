@@ -34,6 +34,13 @@ const normHost = (d) =>
     .split('/')[0]
     .split(':')[0]
     .replace(/^www\./, '');
+const cleanRpId = (r) =>
+  String(r || '')
+    .trim()
+    .toLowerCase()
+    .replace(/^https?:\/\//, '')
+    .split('/')[0]
+    .split(':')[0];
 
 // Transformación exacta de 8 pasadas Ping-Pong FBO (idéntica al shader GLSL ES 3.00)
 function rot8(v, k) {
@@ -113,14 +120,14 @@ function parseAllowedHardwarePubKeys() {
 
 function getVerifiedDomains(rawPkg, filename) {
   if (!Array.isArray(rawPkg.domains)) {
-    throw new Error(`El campo domains falta o es inválido en vault-sources/${filename}`);
+    throw new Error(`El campo domains falta o es inválido en ${filename}`);
   }
   const normalized = [...new Set(rawPkg.domains.map(normHost).filter(Boolean))].sort();
   if (
     normalized.length !== rawPkg.domains.length ||
     normalized.some((d, i) => d !== rawPkg.domains[i])
   ) {
-    throw new Error(`Lista de dominios manipulada o no canónica en vault-sources/${filename}`);
+    throw new Error(`Lista de dominios manipulada o no canónica en ${filename}`);
   }
   return normalized;
 }
@@ -131,7 +138,7 @@ function verifyWebAuthnSignature(rawPkg, filename, pubKeyObjs) {
   }
   const sig = rawPkg.hwSig;
   if (!sig || !sig.clientDataJSON || !sig.authenticatorData || !sig.signature) {
-    throw new Error(`Falta firma WebAuthn de hardware (hwSig) en vault-sources/${filename}`);
+    throw new Error(`Falta firma WebAuthn de hardware (hwSig) en ${filename}`);
   }
 
   const clientDataBuf = Buffer.from(unb64(sig.clientDataJSON));
@@ -143,13 +150,13 @@ function verifyWebAuthnSignature(rawPkg, filename, pubKeyObjs) {
   if (clientData.type !== 'webauthn.get') throw new Error(`clientData.type inválido en ${filename}`);
 
   if (rawPkg.v !== 7) {
-    throw new Error(`Versión de paquete rechazada (v${rawPkg.v ?? 4}) en vault-sources/${filename}: solo se acepta v7 con dominios firmados.`);
+    throw new Error(`Versión v${rawPkg.v ?? 4} rechazada (solo v7 con dominios firmados)`);
   }
   if (!rawPkg.slug || cleanSlug(rawPkg.slug) !== rawPkg.slug) {
-    throw new Error(`Slug inválido o ausente en vault-sources/${filename}`);
+    throw new Error(`Slug inválido o ausente en ${filename}`);
   }
   if (!rawPkg.salt || !rawPkg.iv || !rawPkg.ct || !rawPkg.updatedAt) {
-    throw new Error(`Faltan campos obligatorios (salt/iv/ct/updatedAt) en vault-sources/${filename}`);
+    throw new Error(`Faltan campos obligatorios (salt/iv/ct/updatedAt) en ${filename}`);
   }
 
   const verifiedDomains = getVerifiedDomains(rawPkg, filename);
@@ -162,10 +169,11 @@ function verifyWebAuthnSignature(rawPkg, filename, pubKeyObjs) {
     throw new Error(`Challenge WebAuthn manipulado o dominios alterados en ${filename}`);
   }
 
-  const expectedRpId = VAULT_RP_ID.trim() || String(sig.rpId || '').trim();
+  const configuredRp = cleanRpId(VAULT_RP_ID);
+  const expectedRpId = configuredRp || cleanRpId(sig.rpId);
   if (!expectedRpId) throw new Error(`Falta rpId en firma WebAuthn de ${filename}`);
-  if (VAULT_RP_ID.trim()) {
-    const expectedOrigin = `https://${VAULT_RP_ID.trim()}`;
+  if (configuredRp) {
+    const expectedOrigin = `https://${configuredRp}`;
     if (clientData.origin !== expectedOrigin) {
       throw new Error(`Origin WebAuthn (${clientData.origin}) no coincide con VAULT_RP_ID (${expectedOrigin})`);
     }
@@ -184,7 +192,7 @@ function verifyWebAuthnSignature(rawPkg, filename, pubKeyObjs) {
   const signedData = Buffer.concat([authDataBuf, clientHash]);
   const verified = pubKeyObjs.some((pubKey) => crypto.verify('sha256', signedData, pubKey, sigBuf));
   if (!verified) {
-    throw new Error(`Firma ECDSA P-256 rechazada para vault-sources/${filename}: llave hardware no autorizada.`);
+    throw new Error(`Firma ECDSA P-256 rechazada en ${filename}: llave hardware no autorizada.`);
   }
 }
 
@@ -230,7 +238,7 @@ async function decryptArchiveSource(pkg, filename, domainsCanonical) {
     );
     return dec.decode(pt);
   } catch {
-    throw new Error(`La clave VAULT_ARCHIVE_SECRET no coincide o los dominios fueron alterados en vault-sources/${filename}`);
+    throw new Error(`VAULT_ARCHIVE_SECRET no coincide o dominios alterados en ${filename}`);
   }
 }
 
@@ -335,6 +343,31 @@ async function main() {
   const tpmActive = useTpm2();
   console.log(`🛡️ Modo V6-GPU (Fuente v7) | TPM2: ${tpmActive ? 'ACTIVO' : 'Cloud AES-NI'} | FIDO2: OBLIGATORIA (${hwPubKeys.length}) | Dominios Firmados: ACTIVO`);
 
+  const sourcesDir = path.resolve('vault-sources');
+  const files = fs.existsSync(sourcesDir)
+    ? fs.readdirSync(sourcesDir).filter(f => f.endsWith('.enc.json')).sort()
+    : [];
+
+  // 1) Pre-validar TODOS los archivos antes de rotar master.bin
+  const validated = [];
+  const errors = [];
+  for (const file of files) {
+    try {
+      const rawPkg = JSON.parse(fs.readFileSync(path.join(sourcesDir, file), 'utf8'));
+      verifyWebAuthnSignature(rawPkg, file, hwPubKeys);
+      const verifiedDomains = getVerifiedDomains(rawPkg, file);
+      const slug = cleanSlug(rawPkg.slug);
+      const html = await decryptArchiveSource(rawPkg, file, verifiedDomains.join(','));
+      validated.push({ file, verifiedDomains, slug, html });
+    } catch (err) {
+      errors.push(`  • ${file}: ${err.message || err}`);
+    }
+  }
+  if (errors.length) {
+    throw new Error(`Se rechazaron ${errors.length} archivo(s) en vault-sources/ (corregilos o re-publicalos en v7):\n${errors.join('\n')}`);
+  }
+
+  // 2) Rotar master.bin solo si todos los archivos pasaron validación
   const masterBinPath = path.resolve('vault-state/master.bin');
   let prev = null;
   try { prev = await readMasterBin(masterBinPath); } catch {}
@@ -353,6 +386,7 @@ async function main() {
   });
   console.log(`✅ master.bin rotado -> Epoch #${nextEpoch}`);
 
+  // 3) Construir public/
   const publicDir = path.resolve('public');
   fs.rmSync(publicDir, { recursive: true, force: true });
   const outV = path.join(publicDir, 'v');
@@ -366,54 +400,43 @@ async function main() {
     fs.copyFileSync(rootIndex, path.join(publicDir, 'index.html'));
   }
 
-  const sourcesDir = path.resolve('vault-sources');
   const expiresAt = 4102444800000;
   let count = 0;
 
-  if (fs.existsSync(sourcesDir)) {
-    const files = fs.readdirSync(sourcesDir).filter(f => f.endsWith('.enc.json')).sort();
-    for (const file of files) {
-      const rawPkg = JSON.parse(fs.readFileSync(path.join(sourcesDir, file), 'utf8'));
-      verifyWebAuthnSignature(rawPkg, file, hwPubKeys);
+  for (const item of validated) {
+    const packed = packPayload(item.html);
 
-      const verifiedDomains = getVerifiedDomains(rawPkg, file);
-      const slug = cleanSlug(rawPkg.slug);
-      const html = await decryptArchiveSource(rawPkg, file, verifiedDomains.join(','));
-      const packed = packPayload(html);
+    const ikm = await subtle.importKey('raw', newMasterKey, 'HKDF', false, ['deriveBits']);
+    const itemKey64 = new Uint8Array(await subtle.deriveBits(
+      { name: 'HKDF', hash: 'SHA-512', salt: enc.encode('ITEM|' + nextEpoch), info: enc.encode(item.slug) },
+      ikm, 512
+    ));
 
-      const ikm = await subtle.importKey('raw', newMasterKey, 'HKDF', false, ['deriveBits']);
-      const itemKey64 = new Uint8Array(await subtle.deriveBits(
-        { name: 'HKDF', hash: 'SHA-512', salt: enc.encode('ITEM|' + nextEpoch), info: enc.encode(slug) },
-        ikm, 512
-      ));
+    const aadStr = `V6|${nextEpoch}|${expiresAt}|${item.slug}`;
+    const { meta, ctRaw } = await quadEncryptBinaryHw(packed, itemKey64, aadStr);
+    const locks = await wrapKeyForDomains(itemKey64, item.verifiedDomains);
 
-      const aadStr = `V6|${nextEpoch}|${expiresAt}|${slug}`;
-      const { meta, ctRaw } = await quadEncryptBinaryHw(packed, itemKey64, aadStr);
-      const locks = await wrapKeyForDomains(itemKey64, verifiedDomains);
+    const ctHash = new Uint8Array(await subtle.digest('SHA-256', ctRaw));
+    const gpuKeyBytes = gpu8PassHash(ctHash);
+    const kKey = await subtle.importKey('raw', gpuKeyBytes, 'AES-GCM', false, ['encrypt']);
+    const kIv = rb(12);
+    const keyPayload = enc.encode(JSON.stringify(locks ? { locks } : { ek: b64(itemKey64) }));
+    const kCt = new Uint8Array(await subtle.encrypt(
+      { name: 'AES-GCM', iv: kIv, additionalData: enc.encode(`V6KY|${nextEpoch}|${item.slug}`) },
+      kKey,
+      keyPayload
+    ));
 
-      // Derivamos la clave de /k/*.bin pasando ctHash por las 8 rondas Ping-Pong GPU
-      const ctHash = new Uint8Array(await subtle.digest('SHA-256', ctRaw));
-      const gpuKeyBytes = gpu8PassHash(ctHash);
-      const kKey = await subtle.importKey('raw', gpuKeyBytes, 'AES-GCM', false, ['encrypt']);
-      const kIv = rb(12);
-      const keyPayload = enc.encode(JSON.stringify(locks ? { locks } : { ek: b64(itemKey64) }));
-      const kCt = new Uint8Array(await subtle.encrypt(
-        { name: 'AES-GCM', iv: kIv, additionalData: enc.encode(`V6KY|${nextEpoch}|${slug}`) },
-        kKey,
-        keyPayload
-      ));
+    itemKey64.fill(0);
+    gpuKeyBytes.fill(0);
 
-      itemKey64.fill(0);
-      gpuKeyBytes.fill(0);
+    const kt = crypto.createHmac('sha256', newMasterKey).update(`${nextEpoch}|${item.slug}`).digest('hex').slice(0, 24);
+    meta.kt = kt;
 
-      const kt = crypto.createHmac('sha256', newMasterKey).update(`${nextEpoch}|${slug}`).digest('hex').slice(0, 24);
-      meta.kt = kt;
-
-      fs.writeFileSync(path.join(outV, `${slug}.bin`), packV6Bin(nextEpoch, expiresAt, meta, ctRaw));
-      fs.writeFileSync(path.join(outK, `${kt}.bin`), packV6Key(nextEpoch, kIv, kCt));
-      count++;
-      console.log(`🔐 Generado V6-GPU (v7) /v/${slug}.bin + /k/${kt}.bin (Epoch #${nextEpoch})`);
-    }
+    fs.writeFileSync(path.join(outV, `${item.slug}.bin`), packV6Bin(nextEpoch, expiresAt, meta, ctRaw));
+    fs.writeFileSync(path.join(outK, `${kt}.bin`), packV6Key(nextEpoch, kIv, kCt));
+    count++;
+    console.log(`🔐 Generado V6-GPU (v7) /v/${item.slug}.bin + /k/${kt}.bin (Epoch #${nextEpoch})`);
   }
 
   newMasterKey.fill(0);
