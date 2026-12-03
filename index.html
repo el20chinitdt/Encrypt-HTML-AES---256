@@ -442,7 +442,7 @@ footer {
       </div>
 
       <div class="lock-banner">
-        <span><strong>V6-GPU:</strong> WebGL2 8-Pass FBO + Fallback PC &bull; Anti-Headless &bull; Anti-DevTools &bull; FIDO2 v7.</span>
+        <span><strong>V6-GPU:</strong> WebGL2 8-Pass FBO + Fallback PC &bull; Cron Safe &bull; Anti-DevTools &bull; FIDO2 v7.</span>
         <button type="button" id="clearSaved" class="clear-link">Purgar bóveda y llaves</button>
       </div>
 
@@ -1158,36 +1158,44 @@ function generateGitHubPagesBinSnippet(slug, pagesBase) {
 
   const runtime = buildHardenedRuntime(v, ({ H, fnB, fnDec, fnUnwrap, fnGpu }) => `
     const _ft=async u=>{for(let i=0;i<3;i++){try{const r=await fetch(u,{cache:${H('no-store')}});if(r.ok)return r;}catch{}if(i<2)await new Promise(r=>setTimeout(r,350*(i+1)));}throw 0;};
-    const _rs=await _ft(${H(binUrl)}+'?t='+Math.floor(Date.now()/60000));
-    const _ab=await _rs.arrayBuffer();
-    const _dv=new DataView(_ab),_u8=new Uint8Array(_ab);
-    if(_dv.getUint32(0)!==0x56364750||_u8[4]!==6)throw 0;
-    const _ep=_dv.getUint32(5),_ex=_dv.getFloat64(9),_ml=_dv.getUint32(17);
-    const _mt=JSON.parse(new TextDecoder().decode(_u8.subarray(21,21+_ml)));
-    const _ct=_u8.subarray(21+_ml);
+    const _ld=async _cb=>{
+      const _rs=await _ft(${H(binUrl)}+'?t='+_cb);
+      const _ab=await _rs.arrayBuffer();
+      const _dv=new DataView(_ab),_u8=new Uint8Array(_ab);
+      if(_dv.getUint32(0)!==0x56364750||_u8[4]!==6)throw 0;
+      const _ep=_dv.getUint32(5),_ex=_dv.getFloat64(9),_ml=_dv.getUint32(17);
+      const _mt=JSON.parse(new TextDecoder().decode(_u8.subarray(21,21+_ml)));
+      const _ct=_u8.subarray(21+_ml);
 
-    const _ctHash=new Uint8Array(await crypto.subtle.digest(${H('SHA-256')},_ct));
-    const _gpuKey=${fnGpu}(_ctHash);
+      const _ctHash=new Uint8Array(await crypto.subtle.digest(${H('SHA-256')},_ct));
+      const _gpuKey=${fnGpu}(_ctHash);
 
-    const _kr=await _ft(${H(cleanBase + '/k/')}+_mt.kt+${H('.bin')}+'?t='+_ep);
-    const _kab=await _kr.arrayBuffer();
-    const _kdv=new DataView(_kab),_ku8=new Uint8Array(_kab);
-    if(_kdv.getUint32(0)!==0x56364B59||_ku8[4]!==6||_kdv.getUint32(5)!==_ep)throw 0;
-    const _kIv=_ku8.subarray(9,21),_kCt=_ku8.subarray(21);
-    const _kk=await crypto.subtle.importKey(${H('raw')},_gpuKey,${H('AES-GCM')},false,[${H('decrypt')}]);
-    _gpuKey.fill(0);
-    const _kDec=await crypto.subtle.decrypt({name:${H('AES-GCM')},iv:_kIv,additionalData:new TextEncoder().encode(${H('V6KY|')}+_ep+'|'+${H(safeSlug)})},_kk,_kCt);
-    const _ko=JSON.parse(new TextDecoder().decode(_kDec));
+      const _kr=await _ft(${H(cleanBase + '/k/')}+_mt.kt+${H('.bin')}+'?t='+_ep);
+      const _kab=await _kr.arrayBuffer();
+      const _kdv=new DataView(_kab),_ku8=new Uint8Array(_kab);
+      if(_kdv.getUint32(0)!==0x56364B59||_ku8[4]!==6||_kdv.getUint32(5)!==_ep)throw 0;
+      const _kIv=_ku8.subarray(9,21),_kCt=_ku8.subarray(21);
+      const _kk=await crypto.subtle.importKey(${H('raw')},_gpuKey,${H('AES-GCM')},false,[${H('decrypt')}]);
+      _gpuKey.fill(0);
+      const _kDec=await crypto.subtle.decrypt({name:${H('AES-GCM')},iv:_kIv,additionalData:new TextEncoder().encode(${H('V6KY|')}+_ep+'|'+${H(safeSlug)})},_kk,_kCt);
+      const _ko=JSON.parse(new TextDecoder().decode(_kDec));
 
-    let _m;
-    if(_ko.locks&&_ko.locks.length){
-      _m=await ${fnUnwrap}(_ko.locks);
-    }else{
-      const _rb=${fnB}(_ko.ek);
-      _m=await crypto.subtle.importKey(${H('raw')},_rb,${H('HKDF')},false,[${H('deriveKey')}]);
-      _rb.fill(0);
+      let _m;
+      if(_ko.locks&&_ko.locks.length){
+        _m=await ${fnUnwrap}(_ko.locks);
+      }else{
+        const _rb=${fnB}(_ko.ek);
+        _m=await crypto.subtle.importKey(${H('raw')},_rb,${H('HKDF')},false,[${H('deriveKey')}]);
+        _rb.fill(0);
+      }
+      return await ${fnDec}(_m,_mt,_ct,${H('V6|')}+_ep+'|'+_ex+'|'+${H(safeSlug)});
+    };
+    let _pt;
+    try{
+      _pt=await _ld(Math.floor(Date.now()/60000));
+    }catch{
+      _pt=await _ld(Date.now()+'_'+Math.random().toString(36).slice(2));
     }
-    const _pt=await ${fnDec}(_m,_mt,_ct,${H('V6|')}+_ep+'|'+_ex+'|'+${H(safeSlug)});
   `);
   return `<div id="${v}" class="aes-v" style="width:100%;display:block;position:relative;aspect-ratio:16/9;background:transparent;margin:0 auto;overflow:hidden;border-radius:10px;"><span style="display:none">.</span></div><script>${runtime}<\/script>`;
 }
@@ -1443,7 +1451,7 @@ function compileSnippetOnly() {
   const snip = generateGitHubPagesBinSnippet(slug, pagesBase);
   outEl.textContent = snip;
   statSize.textContent = new Blob([snip]).size + ' bytes';
-  statLayers.textContent = 'Capas V6-GPU: WebGL2 8-Pass Ping-Pong FBO + Fallback + HKDF-unwrapKey + AES-GCM/CBC/CTR/GCM';
+  statLayers.textContent = 'Capas V6-GPU: WebGL2 8-Pass FBO + Fallback PC + Cron Safe + HKDF-unwrapKey + AES-GCM/CBC/CTR/GCM';
   return true;
 }
 
@@ -1455,7 +1463,7 @@ async function diagnoseFailedRun(repo, headers, runId) {
     for (const job of (jd.jobs || [])) {
       const failedStep = (job.steps || []).find(s => s.conclusion === 'failure');
       if (failedStep) {
-        return `<strong>Falló en:</strong> <code>${failedStep.name}</code> (Run #${runId}). Verificá <code>VAULT_ARCHIVE_SECRET</code> y <code>VAULT_HARDWARE_PUBKEYS</code>.`;
+        return `<strong>Falló en:</strong> <code>${failedStep.name}</code> (Run #${runId}). Abrí ese paso en Actions para ver la línea exacta (archivos v6 sin actualizar, <code>VAULT_ARCHIVE_SECRET</code> o <code>VAULT_HARDWARE_PUBKEYS</code>).`;
       }
     }
     return `El Action falló (Run #${runId}).`;
@@ -1578,7 +1586,7 @@ genBtn.addEventListener('click', async () => {
     const snip = await generateOfflineHwSnippet(html, pw, domains);
     outEl.textContent = snip;
     statSize.textContent = new Blob([snip]).size + ' bytes';
-    statLayers.textContent = 'Capas V6-GPU: WebGL2 8-Pass FBO + Fallback + Gzip + HKDF + AES-GCM/CBC/CTR/GCM';
+    statLayers.textContent = 'Capas V6-GPU: WebGL2 8-Pass FBO + Fallback PC + Gzip + HKDF + AES-GCM/CBC/CTR/GCM';
     setStatus('Offline V6-GPU');
     showToast('Snippet Offline V6-GPU compilado');
   } catch (e) {
