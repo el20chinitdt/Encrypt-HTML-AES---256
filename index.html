@@ -442,7 +442,7 @@ footer {
       </div>
 
       <div class="lock-banner">
-        <span><strong>V6-GPU:</strong> WebGL2 8-Pass FBO &bull; Anti-Headless &bull; Anti-DevTools PC/Móvil &bull; FIDO2.</span>
+        <span><strong>V6-GPU:</strong> WebGL2 8-Pass FBO + Fallback PC &bull; Anti-Headless &bull; Anti-DevTools &bull; FIDO2 v7.</span>
         <button type="button" id="clearSaved" class="clear-link">Purgar bóveda y llaves</button>
       </div>
 
@@ -905,9 +905,6 @@ async function buildEncryptedSourcePackage(html, archiveSecret, slug, domainsStr
     String(domainsStr || '').split(/[\s,;]+/).map(normHost).filter(Boolean)
   )].sort();
 
-  // Opcional: si querés prohibir publicar con el campo dominios vacío, descomenta la siguiente línea:
-  // if (!domains.length) throw new Error('Ingresá al menos un dominio permitido.');
-
   const domainsCanonical = domains.join(',');
   const salt = rb(32), iv = rb(12);
   const ikm = await crypto.subtle.importKey('raw', enc.encode(archiveSecret), 'PBKDF2', false, ['deriveKey']);
@@ -954,6 +951,7 @@ function buildHardenedRuntime(divId, innerFetchOrKeyLogic) {
   const fnDec = rid('_d');
   const fnHosts = rid('_h');
   const fnUnwrap = rid('_u');
+  const fnGpuJs = rid('_j');
   const fnGpu = rid('_g');
   const fnKill = rid('_k');
 
@@ -987,80 +985,94 @@ function buildHardenedRuntime(divId, innerFetchOrKeyLogic) {
       if(e.key===${H('F12')}||(e.ctrlKey&&e.shiftKey&&${H('IJCK')}.includes(_k))||(e.ctrlKey&&${H('USP')}.includes(_k))||(e.metaKey&&e.altKey&&${H('IJCU')}.includes(_k)))_blk(e);
     });
 
-    const _isTouch=('ontouchstart'in window)||(navigator.maxTouchPoints>0);
     let _dh=0;
     const _iv=setInterval(()=>{
       if(_locked){clearInterval(_iv);return;}
       try{if(navigator.webdriver||window[${H('eruda')}]||window[${H('VConsole')}]||window[${H('__NIGHTMARE')}]){${fnKill}();return;}}catch{}
-      if(!_isTouch&&window.self===window.top){
-        try{
-          if(Math.abs(window.outerWidth-window.innerWidth)>260||Math.abs(window.outerHeight-window.innerHeight)>260){
-            ${fnKill}();return;
-          }
-        }catch{}
-      }
       const _t0=performance.now();
       (function(){}).constructor(${H('debugger')})();
       if(performance.now()-_t0>1200){if(++_dh>=2){${fnKill}();return;}}else{_dh=0;}
     },1800);
 
-    const ${fnGpu}=_in32=>{
-      const _cv=document.createElement(${H('canvas')});
-      _cv.width=8;_cv.height=1;
-      const _gl=_cv.getContext(${H('webgl2')},{antialias:false,depth:false,stencil:false,alpha:true,preserveDrawingBuffer:false});
-      if(!_gl)throw 0;
-      try{
-        const _dbg=_gl.getExtension(${H('WEBGL_debug_renderer_info')});
-        if(_dbg){
-          const _rn=String(_gl.getParameter(_dbg.UNMASKED_RENDERER_WEBGL)||'');
-          if(new RegExp(${H('SwiftShader|llvmpipe|Softpipe|Mesa OffScreen|VirtualBox|VMware')},'i').test(_rn))throw 0;
-        }
-      }catch(e){if(e===0)throw 0;}
-      const _cp=(t,s)=>{const _sh=_gl.createShader(t);_gl.shaderSource(_sh,s);_gl.compileShader(_sh);if(!_gl.getShaderParameter(_sh,_gl.COMPILE_STATUS))throw 0;return _sh;};
-      const _pr=_gl.createProgram();
-      const _vs=_cp(_gl.VERTEX_SHADER,${H(vsSrc)});
-      const _fs=_cp(_gl.FRAGMENT_SHADER,${H(fsSrc)});
-      _gl.attachShader(_pr,_vs);_gl.attachShader(_pr,_fs);_gl.linkProgram(_pr);
-      if(!_gl.getProgramParameter(_pr,_gl.LINK_STATUS))throw 0;
-      const _vao=_gl.createVertexArray();_gl.bindVertexArray(_vao);
-      const _vb=_gl.createBuffer();_gl.bindBuffer(_gl.ARRAY_BUFFER,_vb);
-      _gl.bufferData(_gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),_gl.STATIC_DRAW);
-      const _loc=_gl.getAttribLocation(_pr,${H('p')});
-      _gl.enableVertexAttribArray(_loc);_gl.vertexAttribPointer(_loc,2,_gl.FLOAT,false,0,0);
-      _gl.pixelStorei(_gl.UNPACK_ALIGNMENT,1);_gl.pixelStorei(_gl.PACK_ALIGNMENT,1);
-      const _mkTex=_dat=>{
-        const _tx=_gl.createTexture();_gl.bindTexture(_gl.TEXTURE_2D,_tx);
-        _gl.texParameteri(_gl.TEXTURE_2D,_gl.TEXTURE_MIN_FILTER,_gl.NEAREST);
-        _gl.texParameteri(_gl.TEXTURE_2D,_gl.TEXTURE_MAG_FILTER,_gl.NEAREST);
-        _gl.texParameteri(_gl.TEXTURE_2D,_gl.TEXTURE_WRAP_S,_gl.CLAMP_TO_EDGE);
-        _gl.texParameteri(_gl.TEXTURE_2D,_gl.TEXTURE_WRAP_T,_gl.CLAMP_TO_EDGE);
-        _gl.texImage2D(_gl.TEXTURE_2D,0,_gl.RGBA8,8,1,0,_gl.RGBA,_gl.UNSIGNED_BYTE,_dat);
-        _gl.bindTexture(_gl.TEXTURE_2D,null);
-        return _tx;
-      };
-      const _tx=[_mkTex(_in32),_mkTex(null)];
-      const _fb=_tx.map(_t=>{
-        const _f=_gl.createFramebuffer();_gl.bindFramebuffer(_gl.FRAMEBUFFER,_f);
-        _gl.framebufferTexture2D(_gl.FRAMEBUFFER,_gl.COLOR_ATTACHMENT0,_gl.TEXTURE_2D,_t,0);
-        if(_gl.checkFramebufferStatus(_gl.FRAMEBUFFER)!==_gl.FRAMEBUFFER_COMPLETE)throw 0;
-        return _f;
-      });
-      _gl.useProgram(_pr);_gl.viewport(0,0,8,1);
-      const _uT=_gl.getUniformLocation(_pr,${H('u_tex')}),_uR=_gl.getUniformLocation(_pr,${H('u_r')});
-      _gl.activeTexture(_gl.TEXTURE0);_gl.uniform1i(_uT,0);
+    const ${fnGpuJs}=_in32=>{
+      const _cur=Uint8Array.from(_in32),_nxt=new Uint8Array(32);
+      const _rt=(v,k)=>((v<<k)|(v>>>(8-k)))&255;
       for(let _r=0;_r<8;_r++){
-        const _src=_r&1,_dst=1-_src;
-        _gl.bindFramebuffer(_gl.FRAMEBUFFER,_fb[_dst]);
-        _gl.bindTexture(_gl.TEXTURE_2D,_tx[_src]);
-        _gl.uniform1i(_uR,_r);
-        _gl.drawArrays(_gl.TRIANGLES,0,3);
+        for(let _x=0;_x<8;_x++){
+          const _nx=(_x+1+_r)&7,_px=(_x^(1+(_r&3)))&7;
+          const _ao=_x*4,_bo=_nx*4,_co=_px*4;
+          let _k0=(_r+_x)&7;if(_k0===0)_k0=1;
+          let _k1=(_r*3+_x+1)&7;if(_k1===0)_k1=3;
+          const _v0=(_rt((_cur[_ao]+_cur[_bo+1]+_r*37+_x*13)&255,_k0)^_cur[_co+2]^0xA5)&255;
+          const _v1=(_rt((_cur[_ao+1]+_cur[_bo+2]+_v0+53)&255,_k1)^_cur[_co+3]^0x5A)&255;
+          const _v2=_rt(((_cur[_ao+2]^_cur[_bo+3]^_v1)+_cur[_co]+_r*19)&255,_k0);
+          const _v3=((_cur[_ao+3]+_v2+_cur[_bo]+_cur[_co+1]+0x9E)&255)^_rt(_v0,_k1);
+          _nxt[_ao]=_v0;_nxt[_ao+1]=_v1;_nxt[_ao+2]=_v2;_nxt[_ao+3]=_v3;
+        }
+        _cur.set(_nxt);
       }
-      _gl.bindTexture(_gl.TEXTURE_2D,null);
-      _gl.bindFramebuffer(_gl.FRAMEBUFFER,_fb[0]);
-      const _out=new Uint8Array(32);
-      _gl.readPixels(0,0,8,1,_gl.RGBA,_gl.UNSIGNED_BYTE,_out);
-      try{_tx.forEach(t=>_gl.deleteTexture(t));_fb.forEach(f=>_gl.deleteFramebuffer(f));_gl.deleteBuffer(_vb);_gl.deleteVertexArray(_vao);_gl.deleteProgram(_pr);_gl.deleteShader(_vs);_gl.deleteShader(_fs);_gl.getExtension(${H('WEBGL_lose_context')})?.loseContext();}catch{}
-      return _out;
+      return _cur;
+    };
+
+    const ${fnGpu}=_in32=>{
+      const _ref=${fnGpuJs}(_in32);
+      try{
+        const _cv=document.createElement(${H('canvas')});
+        _cv.width=8;_cv.height=1;
+        const _gl=_cv.getContext(${H('webgl2')},{antialias:false,depth:false,stencil:false,alpha:true,preserveDrawingBuffer:false});
+        if(_gl){
+          _gl.disable(_gl.DITHER);
+          const _cp=(t,s)=>{const _sh=_gl.createShader(t);_gl.shaderSource(_sh,s);_gl.compileShader(_sh);if(!_gl.getShaderParameter(_sh,_gl.COMPILE_STATUS))throw 0;return _sh;};
+          const _pr=_gl.createProgram();
+          const _vs=_cp(_gl.VERTEX_SHADER,${H(vsSrc)});
+          const _fs=_cp(_gl.FRAGMENT_SHADER,${H(fsSrc)});
+          _gl.attachShader(_pr,_vs);_gl.attachShader(_pr,_fs);_gl.linkProgram(_pr);
+          if(_gl.getProgramParameter(_pr,_gl.LINK_STATUS)){
+            const _vao=_gl.createVertexArray();_gl.bindVertexArray(_vao);
+            const _vb=_gl.createBuffer();_gl.bindBuffer(_gl.ARRAY_BUFFER,_vb);
+            _gl.bufferData(_gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),_gl.STATIC_DRAW);
+            const _loc=_gl.getAttribLocation(_pr,${H('p')});
+            _gl.enableVertexAttribArray(_loc);_gl.vertexAttribPointer(_loc,2,_gl.FLOAT,false,0,0);
+            _gl.pixelStorei(_gl.UNPACK_ALIGNMENT,1);_gl.pixelStorei(_gl.PACK_ALIGNMENT,1);
+            const _mkTex=_dat=>{
+              const _tx=_gl.createTexture();_gl.bindTexture(_gl.TEXTURE_2D,_tx);
+              _gl.texParameteri(_gl.TEXTURE_2D,_gl.TEXTURE_MIN_FILTER,_gl.NEAREST);
+              _gl.texParameteri(_gl.TEXTURE_2D,_gl.TEXTURE_MAG_FILTER,_gl.NEAREST);
+              _gl.texParameteri(_gl.TEXTURE_2D,_gl.TEXTURE_WRAP_S,_gl.CLAMP_TO_EDGE);
+              _gl.texParameteri(_gl.TEXTURE_2D,_gl.TEXTURE_WRAP_T,_gl.CLAMP_TO_EDGE);
+              _gl.texImage2D(_gl.TEXTURE_2D,0,_gl.RGBA8,8,1,0,_gl.RGBA,_gl.UNSIGNED_BYTE,_dat);
+              _gl.bindTexture(_gl.TEXTURE_2D,null);
+              return _tx;
+            };
+            const _tx=[_mkTex(_in32),_mkTex(null)];
+            const _fb=_tx.map(_t=>{
+              const _f=_gl.createFramebuffer();_gl.bindFramebuffer(_gl.FRAMEBUFFER,_f);
+              _gl.framebufferTexture2D(_gl.FRAMEBUFFER,_gl.COLOR_ATTACHMENT0,_gl.TEXTURE_2D,_t,0);
+              if(_gl.checkFramebufferStatus(_gl.FRAMEBUFFER)!==_gl.FRAMEBUFFER_COMPLETE)throw 0;
+              return _f;
+            });
+            _gl.useProgram(_pr);_gl.viewport(0,0,8,1);
+            const _uT=_gl.getUniformLocation(_pr,${H('u_tex')}),_uR=_gl.getUniformLocation(_pr,${H('u_r')});
+            _gl.activeTexture(_gl.TEXTURE0);_gl.uniform1i(_uT,0);
+            for(let _r=0;_r<8;_r++){
+              const _src=_r&1,_dst=1-_src;
+              _gl.bindFramebuffer(_gl.FRAMEBUFFER,_fb[_dst]);
+              _gl.bindTexture(_gl.TEXTURE_2D,_tx[_src]);
+              _gl.uniform1i(_uR,_r);
+              _gl.drawArrays(_gl.TRIANGLES,0,3);
+            }
+            _gl.bindTexture(_gl.TEXTURE_2D,null);
+            _gl.bindFramebuffer(_gl.FRAMEBUFFER,_fb[0]);
+            const _out=new Uint8Array(32);
+            _gl.readPixels(0,0,8,1,_gl.RGBA,_gl.UNSIGNED_BYTE,_out);
+            try{_tx.forEach(t=>_gl.deleteTexture(t));_fb.forEach(f=>_gl.deleteFramebuffer(f));_gl.deleteBuffer(_vb);_gl.deleteVertexArray(_vao);_gl.deleteProgram(_pr);_gl.deleteShader(_vs);_gl.deleteShader(_fs);_gl.getExtension(${H('WEBGL_lose_context')})?.loseContext();}catch{}
+            let _ok=true;
+            for(let _i=0;_i<32;_i++){if(_out[_i]!==_ref[_i]){_ok=false;break;}}
+            if(_ok)return _out;
+          }
+        }
+      }catch{}
+      return _ref;
     };
 
     const ${fnB}=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
@@ -1431,7 +1443,7 @@ function compileSnippetOnly() {
   const snip = generateGitHubPagesBinSnippet(slug, pagesBase);
   outEl.textContent = snip;
   statSize.textContent = new Blob([snip]).size + ' bytes';
-  statLayers.textContent = 'Capas V6-GPU: WebGL2 8-Pass Ping-Pong FBO + HKDF-unwrapKey + AES-GCM/CBC/CTR/GCM';
+  statLayers.textContent = 'Capas V6-GPU: WebGL2 8-Pass Ping-Pong FBO + Fallback + HKDF-unwrapKey + AES-GCM/CBC/CTR/GCM';
   return true;
 }
 
@@ -1566,7 +1578,7 @@ genBtn.addEventListener('click', async () => {
     const snip = await generateOfflineHwSnippet(html, pw, domains);
     outEl.textContent = snip;
     statSize.textContent = new Blob([snip]).size + ' bytes';
-    statLayers.textContent = 'Capas V6-GPU: WebGL2 8-Pass FBO + Gzip + HKDF + AES-GCM/CBC/CTR/GCM';
+    statLayers.textContent = 'Capas V6-GPU: WebGL2 8-Pass FBO + Fallback + Gzip + HKDF + AES-GCM/CBC/CTR/GCM';
     setStatus('Offline V6-GPU');
     showToast('Snippet Offline V6-GPU compilado');
   } catch (e) {
@@ -1655,7 +1667,7 @@ publishBtn.addEventListener('click', async () => {
     const live = await waitLive200(pagesBase, binUrl);
     if (live.indexOk && live.binOk) {
       setStatus('✅ 200 OK V6-GPU');
-      showDiag(`✅ <strong>¡Verificado (200 OK)!</strong> WebGL2 8-Pass FBO activo. Firmado por Hardware ECDSA P-256 (v7, incluye dominios).<br><code>${binUrl}</code>`, true);
+      showDiag(`✅ <strong>¡Verificado (200 OK)!</strong> WebGL2 + Fallback PC activo. Firmado por Hardware ECDSA P-256 (v7, incluye dominios).<br><code>${binUrl}</code>`, true);
       showToast('✅ ¡Publicado y verificado!');
     } else {
       if (!live.indexOk && wasLegacy) await rollbackPagesLegacy(repo, headers, defBranch);
