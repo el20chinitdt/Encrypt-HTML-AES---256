@@ -1,4 +1,4 @@
-name: Rotate Master Key & Deploy Protected Bins (V5-HW)
+name: Rotate Master Key & Deploy Protected Bins (V7-HW)
 
 on:
   schedule:
@@ -23,26 +23,27 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           persist-credentials: false
 
-      - name: Setup Node.js 22
-        uses: actions/setup-node@v4
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v6
         with:
-          node-version: '22'
+          node-version: '24'
 
       - name: Restore encrypted master.bin state
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v5
         with:
           path: vault-state
           key: vault-master-v5-${{ github.run_id }}
           restore-keys: |
             vault-master-v5-
 
-      - name: Verify Hardware Signatures & Rotate 512-bit Master Key (V5-HW)
+      - name: Verify Hardware Signatures & Rotate 512-bit Master Key (V7-HW)
         env:
           VAULT_ARCHIVE_SECRET: ${{ secrets.VAULT_ARCHIVE_SECRET }}
           VAULT_HARDWARE_PUBKEYS: ${{ secrets.VAULT_HARDWARE_PUBKEYS }}
@@ -59,33 +60,34 @@ jobs:
           chmod -R a+rX public
 
       - name: Save rotated encrypted master.bin state
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v5
         with:
           path: vault-state
           key: vault-master-v5-${{ github.run_id }}
 
       - name: Upload encrypted master.bin backup artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: encrypted-master-bin-epoch
           path: vault-state/master.bin
           retention-days: 7
 
       - name: Setup Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Upload GitHub Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: public
 
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
