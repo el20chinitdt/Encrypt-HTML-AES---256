@@ -6,15 +6,15 @@
     "el20chinitdt.github.io",
     "isdntek.com"
   ],
-  "salt": "V4dN9oxYn50kztLRP5OR42FWcZ7qAL6LZXfYfBylb4w",
-  "iv": "N9kFq-EHdD0eYdSj",
-  "ct": "hF2qnWONUmDyZqFOAvvZB0fotz0LwvXwDLXubRFnbq_gKIdyNIC3yifH_ab07_b5d3znPRF45f5RYGJSW0p19xiBz6gVuyLqzVkY6RY427tbFBQAGsp5jCnb-nPdCkwAhUQguXrjxQZsgkFoxA2tOeW5p1TDP-xUl40kfl88HNFwmODRqFzSEw1t0Hm5RUqqzXff7Jr1O5EWlFT36gGyopI1eZY2BMLE796AofsqhsT0TdEQU579uxPunsKhlaTHIAkN_M57g5zdXRzsdWyKR-g3WfhuWDvdOI1kA9k46a9W4_l7dTj1hfaXVNfw_TjqzY_72ZMEAEAOE5nobcEEK0Lt2IP9pSpYs4hxCGDI2ksZLw1zN0F6W2GfY2NIwlpG65-yQePe5ZGeJdMLFe-5W93c15a_iQq1c9kInQjyvTToRLgMtRZNOlLRevIu-WBCXA8snJlFyMKWaWxfhRCMEiaOgyJtjhlViXGbxMPTJq6q_fj4QBUK2s6d9Y_VK_s8HxGIM5kY7A",
-  "updatedAt": "2026-12-04T16:32:48.958Z",
+  "salt": "zdfZbZCijDLQDJG6nZ8mtQGhXybnPWbaVoWX1OWNZH8",
+  "iv": "mbw85I4T3C4Pz4XB",
+  "ct": "_MHP8P0KdHAog_BUNvpVBbszwjQM3jXbb5MTUWR4wT6T8MlJ1Z8MweauEMcp8Tk4ftPUUzXE8DWvclymoBbrHkEUmHt3vJ4qyOvd3AfFocUkokb6Ok5YDcK5bClUjVfRzrLkZT6hHVgQ7j6lHzMwMydNzCk7DyjOoidsJgRmSse8vTa0yK_76m4PRJ4xy7aZ0lNTdj1Gg-WmbAl8oB8CpvnyKB-EZtEqbmHmZydqpWeDZRGO4IkRyUdyLiP-b5L03rayz31e6uMnKduptGkmv7XNikqvEhV4rGKoxWuvkZ1HtN30AYUrExcQ7RvzsUsAoZZoRdxNXu9NBV4fknIeGqGukXi8VdylMrNjTjftQm5kkyRyvPcOl6TrPbVzE__5XsFAxZxvw_GjmFxrGBA2APJNzRtoL4Ml965QgEQag4fO1ILeeDEIVTU6OJBDKfiNZkgFnL0c-qHg4x_uogu-uD8u6hcVQIvCps4bT-79HgwPjsxzY--JWmUX4FG2WfinYpy6kQJz2g",
+  "updatedAt": "2026-12-04T16:39:44.112Z",
   "hwSig": {
     "credId": "kOmO8e4isNGiQhk2ffF1yQ",
     "rpId": "el20chinitdt.github.io",
-    "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiVldZVHQwMS1EYzdYX081ampmZ0Fsd0FPWmdBdTU5TnpvSm4yUVpLSG5YcyIsIm9yaWdpbiI6Imh0dHBzOi8vZWwyMGNoaW5pdGR0LmdpdGh1Yi5pbyIsImNyb3NzT3JpZ2luIjpmYWxzZX0",
+    "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiV2VZamQwUlVyU24xNzlJbmdDU204SWVORHFxbzF6V2hEV1MyYVA4S2F6WSIsIm9yaWdpbiI6Imh0dHBzOi8vZWwyMGNoaW5pdGR0LmdpdGh1Yi5pbyIsImNyb3NzT3JpZ2luIjpmYWxzZX0",
     "authenticatorData": "0dVBmSDQJGeV01CHO2NzFGYZ2C8lEz6Iz_KuRS43X5QdAAAAAA",
-    "signature": "MEUCIBoKyPqRXAcp6d0eAvFKycx_BgEYU0kCUPCWpdln87U_AiEAsKcT3wGXJhX29fS6GwRAnwnewSIPL_AWkQg3b5lGPA8"
+    "signature": "MEQCIEdQy2P25Zc2XCSiUAgqYGS4II3LVaO6bwStrJ5n0jFLAiAbA9UnSZTfbGWuuK6KqcN56nk6mHfhy2qYYfi9XU9PKQ"
   }
 }
