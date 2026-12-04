@@ -1,20 +1,20 @@
 {
-  "v": 6,
+  "v": 7,
   "slug": "DW-en-Espaol",
   "domains": [
+    "canalesenvivodeargentina.blogspot.com",
     "el20chinitdt.github.io",
-    "isdntek.com",
-    "canalesenvivodeargentina.blogspot.com"
+    "isdntek.com"
   ],
-  "salt": "PeNPmdO2vna6aIQgnK4h2JEqkbAAqnWFYRQ2ZRNc1sY",
-  "iv": "A2nWH5wzMxPXCm8L",
-  "ct": "t9V8k8TG2YKholME6WLVo7trPCL6Vw2OX11FcpCEu412qiNBg2CmYgcrxo5rCXT2i7UxDwfLsZUjXWXv4ffWAM42hGbKJxZnlX1dOzPn3m9Sxx2iCySrahAl_6jOPtpcSmncv6scL7F5DbHN9jCUtouuyTskq8-lVBDqOuiOVhuh8Vj6G7CS1G_Hbcr_0CKjVJRS3AaiXaKtm76TXGwaDba7yvl4iCOGe4FGKI6xqjggjzjUYSIyVroa5vyukCKxV4U9FT77NrzRMS_ilu_XGV6hDXp6aOe-Bo7z-jGoYLmrXUMB-8klx2wwz-aiI5eG3XCLM_RTohHtyc-TIlK0HTZIGJHJ0iZMuz6yPn6GxIISFH3ACNjz8ywoE6CkGrFfuI2xpYNBxt2n33RrSQpZmLGDRCe0cRRtGdBSdZV7Bfz4t7p5TwvnQTkhTVJeKbeZFhBWDMlehUrQJnGskiGAIYJr-oqMkKkpMglpBHiqrCs-e1y1qEoNaMZdkR_YwE6Uo-gA-XSSpTnjncHBpxY_6ZGvEQ",
-  "updatedAt": "2026-12-02T16:54:50.427Z",
+  "salt": "lfv-vW-0a5103_zTSBH7H6zBTXwxAe_HdYDeIGKYHl4",
+  "iv": "Xz0r2ezHb9GFhP4l",
+  "ct": "I_WlUaU5hubdRWeURu46rqiBrWO14oCkkcF5c0aCNLB272QrCkCvFHCSQRF-kVYAscP0u07t3j984cA85_8oMPiHN04NcBgJyfgc_8hvtQ2C0n4lF_7Gvnw7ewr6yBmi0kN3l84qXLZoCRuCkjsZQGuIAHPE2wFT_-hyAJwLRVbSCRs8mPWGw0A-amndroTTvYCkW9ZYGAYYxnxoy4zstYEt-NXu_BFAIJTSlY1HEnTBOr9StJsCG56xSkLiEkGsOvce5LbXvJpOtKPd36AKRIM1GSIzLVY189K0JHuZTTFLc5hVfHriD5Smamg4alDlvan-xRVUYnVVdO_CJTgBtwssVsY9sM4Iyjn_ibgfp5L02TIi1V6hQURjNZBtZEKnnHq31jKAKqkSc-4vvxMeYdzTCjE8_UWuOamG1cuAz0jLOO9eDiTsYTwor_7upWgdXvCac1qF20K-SycUG9q71YvGJf02z_o2ct2CDJw3jR5R_hB3tYe-ZF96rN2k-FT2g-M-r491haiSseY23gyq29idKA",
+  "updatedAt": "2026-12-04T18:28:19.525Z",
   "hwSig": {
     "credId": "kOmO8e4isNGiQhk2ffF1yQ",
     "rpId": "el20chinitdt.github.io",
-    "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoia3FDZHN5UGNubVVIdXgtcmw3T1NMSXB4VWlBNEM5a2hPVi1lQVNKbGdMNCIsIm9yaWdpbiI6Imh0dHBzOi8vZWwyMGNoaW5pdGR0LmdpdGh1Yi5pbyIsImNyb3NzT3JpZ2luIjpmYWxzZSwib3RoZXJfa2V5c19jYW5fYmVfYWRkZWRfaGVyZSI6ImRvIG5vdCBjb21wYXJlIGNsaWVudERhdGFKU09OIGFnYWluc3QgYSB0ZW1wbGF0ZS4gU2VlIGh0dHBzOi8vZ29vLmdsL3lhYlBleCJ9",
+    "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiV2lxY3N6NmhYaGNRbUJUS1lqSzZhcmlPSU45VEE4Yk1WRVo2VkRTbWhIdyIsIm9yaWdpbiI6Imh0dHBzOi8vZWwyMGNoaW5pdGR0LmdpdGh1Yi5pbyIsImNyb3NzT3JpZ2luIjpmYWxzZSwib3RoZXJfa2V5c19jYW5fYmVfYWRkZWRfaGVyZSI6ImRvIG5vdCBjb21wYXJlIGNsaWVudERhdGFKU09OIGFnYWluc3QgYSB0ZW1wbGF0ZS4gU2VlIGh0dHBzOi8vZ29vLmdsL3lhYlBleCJ9",
     "authenticatorData": "0dVBmSDQJGeV01CHO2NzFGYZ2C8lEz6Iz_KuRS43X5QdAAAAAA",
-    "signature": "MEUCIQCPZYlnvGCr8_QmsLm0KiRb9LYYcuXY5kLyU7TBNjHsfAIgJPLcG94bMaGGIiOZQs62NmIh9BIUoTjr37s9MaNtrSs"
+    "signature": "MEQCIHnTSm3WBCWQX1lRMPRKE4xB71xfNzL2YxOM3Z0qGa8LAiAdXHWmdZKwYkOx9Pk-ZQvSgAfE1AVhJIV5h6FEumFIIA"
   }
 }
