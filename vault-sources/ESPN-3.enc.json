@@ -1,0 +1,19 @@
+{
+  "v": 7,
+  "slug": "ESPN-3",
+  "domains": [
+    "canalesenvivodeargentina.blogspot.com",
+    "el20chinitdt.github.io"
+  ],
+  "salt": "EqFL_UNfdOK2G1-E4WIZiICwzQ-gK_IzTRAz0LUfhzM",
+  "iv": "Ql-WXWAy0Q9q7-GK",
+  "ct": "ckCbhpu-ONyExVxG90PKqAZ6kxNTetLeoOS5VUB0yDlJAY6DgFz3h5iiVO7k65Ortkwdg-U98lJfWloJK37EtWvTFBwl8TKwGuy52tUMcLMqgPKzyBVwYrWImh2kFwEKrek-Z8w4lB9QPsyJTf4KE83rdy0AMwm9P9oRrKU6zh5IAUJJ1r-8PieRUhvsDddS8JlYYA8BRBkiuy3os8QY6E8AdcgD89X_n4ZhYRfr0mhlleZLaGZuub8vXv4dMliJhGcth4zeJELf_GyECPHpAK3tSXIiTUB1Dxt9qkMlvtYPDx-ysl-7Up-1Kdtd5Rl17vAdqhwAt4mCdr-4hrhR2bO15O2FBcu55-xQFftG2QvJSaXcEHIYhhqYdfe6U21s5lhQgJ-QXQ3VdH4lITcBR4TbvO3vzBMl3lNgcT0c6xWu6fPijW5BIXt4L31iTp8q4zfPTAHBEBe68X4-n7VpI_ZD8TjZMRkvwkYlZCiTW6_v27q6ChGlDNvdJ8xSwEGs780L",
+  "updatedAt": "2026-12-05T11:15:46.824Z",
+  "hwSig": {
+    "credId": "kOmO8e4isNGiQhk2ffF1yQ",
+    "rpId": "el20chinitdt.github.io",
+    "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiV2V3QjJPbDlLMERoeXoxOVpsOXBqSm5pNHZETm1LWF9YZ2ZWOWNZTjV0ZyIsIm9yaWdpbiI6Imh0dHBzOi8vZWwyMGNoaW5pdGR0LmdpdGh1Yi5pbyIsImNyb3NzT3JpZ2luIjpmYWxzZX0",
+    "authenticatorData": "0dVBmSDQJGeV01CHO2NzFGYZ2C8lEz6Iz_KuRS43X5QdAAAAAA",
+    "signature": "MEUCIDFTmIseNRukcQyA8THs_0UYuvkR0_zy4KCdlnH_RgjeAiEA6RKrzJpFoOVqBlIO8V_at5eCzp6AT6CSGJ8A-9PHrUQ"
+  }
+}
