@@ -1,0 +1,19 @@
+{
+  "v": 7,
+  "slug": "Hispan-TV",
+  "domains": [
+    "canalesenvivodeargentina.blogspot.com",
+    "el20chinitdt.github.io"
+  ],
+  "salt": "ugkoYiYIwSMZiab6wawSUMiUmvIZaUjc4ZW_qSQywxs",
+  "iv": "BQiOWNTGANySaqkX",
+  "ct": "1bvZKGurtAgtm72zEqucsuxzWAKNPiFo-U7adOXXpyyZBobv90NLXiZHN4q8oNNLzEweOS_qrCyxOjVsCKG3I8LSrGLjJ8eWjoqefBk4c4d7ee_cNBE-daXzFQdpUGCazVe7XakWI4tmXpBm_nhYeHSQAVzkk5cnDbAaSZTjiOWYsUwPb_0famw7NXERPh-2mtY8QGMvvXkfx-iI4bkePhHSHaG16jTFx9z-nEej5WKAzhJcEoHLbPo_KHFFCXrE6CnQ3drWPKmyjMdPpGHvhRt0MW3m4fd8gkcuMeHG_IO9zGfRANIKPo0SG_AS89bxKs4zT-wE83VtGVDuPcnWFm2VJEoXxvv4OOVeS_tZW5SS16PLZJ3xSLVttUNZEp3PUS0QKPHo6-rIj-jdwFl2HB2_rchyGr5SeCGJlbXvClxKmhU5uPKmWxoFhpmejVQtLl0d0OVLVPnhNB1A8af7Gpq7SqSSHzYRkexGRIKcM5lw1wJXIbDKmz8M5uEnIOxsWr-YjJhB0vVC",
+  "updatedAt": "2026-12-05T10:35:44.788Z",
+  "hwSig": {
+    "credId": "kOmO8e4isNGiQhk2ffF1yQ",
+    "rpId": "el20chinitdt.github.io",
+    "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiUERBYm5CRFE1cUIzZEQxS2xLNGYtT000TUZheHM5Qk03Y2pvYnJxYW95ayIsIm9yaWdpbiI6Imh0dHBzOi8vZWwyMGNoaW5pdGR0LmdpdGh1Yi5pbyIsImNyb3NzT3JpZ2luIjpmYWxzZX0",
+    "authenticatorData": "0dVBmSDQJGeV01CHO2NzFGYZ2C8lEz6Iz_KuRS43X5QdAAAAAA",
+    "signature": "MEYCIQDJMY13eiX6tYBB6AK1aKO9xgeZ_oO-pE7Zsbj5o6BzFQIhAI_3Ty7KK_EgsbzX0CSH-BQLj8BOgug09E7ieqWr1nBP"
+  }
+}
