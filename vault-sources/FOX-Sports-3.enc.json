@@ -1,0 +1,19 @@
+{
+  "v": 7,
+  "slug": "FOX-Sports-3",
+  "domains": [
+    "canalesenvivodeargentina.blogspot.com",
+    "el20chinitdt.github.io"
+  ],
+  "salt": "wnLkeF6QZqbOQbWntdSlCa1m6333Z8gAM3QKnjJHlWs",
+  "iv": "dnK9OY3TRxqUzbgr",
+  "ct": "3OhumDnrqmk1BX8P_tOKUPOvwgp6poZ2Ff7wTW-NEYJnDckIIb0Be5LWW9QfdAfejuMgBbI10wvjNXuPi7SLZ_M9skQgdeYYOrzajZOdwRMugD9b_ZuqqdAagm5YoxKhU-R1b8t1TZoqrHY2HZPe-Ga66P1HseRRPt9LbrlPgUSVWiuzh_qAuAPE-Me43J_U5nGyMZ18-kR6clcRo53Fsw6g2dtqjUuAO8Zzt04rDvYRo0SUtmBaJoDMZnLkEentFw580XzV6omIuksGRmiQUPYEE1YaDRynIdY_xI_CXaNWdvt9Ig00546Nf0S33E3PGED5jdPLTPFyNRIgukiNNMcVTk0LwtQKEPgFCoS-NJ_e6oDr2Zi50fmPNA2g6huEMAKj3rUOsxiepF3NiUqBXnc2aufuoNvXm7zIgK57vsEgnNg-dKvqmBQt-gBcRP9hnVUW0XM70ZoUQFgmXzgzS1r9KnJtWwKaxifLyFKTGuNzDzSNPnyquAqrmTmkO807zvShjew8M6BpbBz9k4mg",
+  "updatedAt": "2026-12-07T09:26:21.684Z",
+  "hwSig": {
+    "credId": "kOmO8e4isNGiQhk2ffF1yQ",
+    "rpId": "el20chinitdt.github.io",
+    "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiM1YtaXk4T180M2tUcDR4VS1fLXJPOVRfaU16c1oxVVlwMms2WkJKcWNqQSIsIm9yaWdpbiI6Imh0dHBzOi8vZWwyMGNoaW5pdGR0LmdpdGh1Yi5pbyIsImNyb3NzT3JpZ2luIjpmYWxzZSwib3RoZXJfa2V5c19jYW5fYmVfYWRkZWRfaGVyZSI6ImRvIG5vdCBjb21wYXJlIGNsaWVudERhdGFKU09OIGFnYWluc3QgYSB0ZW1wbGF0ZS4gU2VlIGh0dHBzOi8vZ29vLmdsL3lhYlBleCJ9",
+    "authenticatorData": "0dVBmSDQJGeV01CHO2NzFGYZ2C8lEz6Iz_KuRS43X5QdAAAAAA",
+    "signature": "MEQCIHvND7ETzvOxi7tEWqQv3tokxn94CPxr63DstT_pGYF3AiB6rMRhvjAhmahfPNSjXYck1LfT0eESM77Yb9QGlmI0bg"
+  }
+}
