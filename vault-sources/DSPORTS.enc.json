@@ -1,0 +1,19 @@
+{
+  "v": 7,
+  "slug": "DSPORTS",
+  "domains": [
+    "canalesenvivodeargentina.blogspot.com",
+    "el20chinitdt.github.io"
+  ],
+  "salt": "stwNY0b5SScvwLwaDi0vWZz_OmCaHMEO9A7v63okMpQ",
+  "iv": "eukEUwiFUe4gDOjS",
+  "ct": "0LDcB2JGhcjPaDzAZo9Hw3tOxRoYhWiKPo29LPde_n68kzyQvpkv48EyMLyqMset8zeCZKTxq7bVAaGUc0mo9cBWQnmUvmWDD-UoOjIV5SEGxQGNFvPOm3HppoNGEU9ihHG7rt0ms5uLTwMRVUNCL_joAgqKpQjX6JzAqmRpsJAb7Z3miEjkIh6j6fbrjp-TEv3qt5g1F3vkcZs97ITyLg6yHTUWcDwS9f9xrWkk-FZnmlkyKbxD3gyNSK63fEwP2nttAZ3NgIeIifxRWkz18Z_jS6BtFM0FV8fUxZF3iUOI_uq8v8QbNYvQvy1xyHLdh3akDbQfX0zqO7GBMO3sHe4fjFYs06iZ_nczCYvHigvIIGQ6vUEgT1vYLoH0aoj3pF0B4BA4R2BRUE_HdCLfoV4JCUt4BqcL1uqES0WnDf3dAQ4HlyeMDpKrz1EZl0fsz3UhwhuU_3Rx0BsIlyfKbO0XvhvqBHrSGhOHJ_YXwUZVuZIRTONBcFjauKi3U-0Zh7BS",
+  "updatedAt": "2026-12-08T04:18:16.881Z",
+  "hwSig": {
+    "credId": "kOmO8e4isNGiQhk2ffF1yQ",
+    "rpId": "el20chinitdt.github.io",
+    "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiVUctS0xBaW1pRjRFVjFMWnBUaDRTMVZ2UDZENkhIa3lvcm53cUhReXFlTSIsIm9yaWdpbiI6Imh0dHBzOi8vZWwyMGNoaW5pdGR0LmdpdGh1Yi5pbyIsImNyb3NzT3JpZ2luIjpmYWxzZX0",
+    "authenticatorData": "0dVBmSDQJGeV01CHO2NzFGYZ2C8lEz6Iz_KuRS43X5QdAAAAAA",
+    "signature": "MEUCIQD2s5gVydyUL49drh1-RjLcxh9x_jpS9EEDYWjIQUaF4AIgVvReOUJS_D6VxGWBGJ7_HMU0ms-KCohUJLfXjRtUVWY"
+  }
+}
