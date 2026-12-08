@@ -1,0 +1,19 @@
+{
+  "v": 7,
+  "slug": "Discovery-Turbo",
+  "domains": [
+    "canalesenvivodeargentina.blogspot.com",
+    "el20chinitdt.github.io"
+  ],
+  "salt": "Yfvl3lhIT8mxxOorUGQjnIfEcEYRsHjdKmQw2tqBZws",
+  "iv": "pvY7p51jEjfh_cKY",
+  "ct": "KtAHL_uuIWB0RNvCKAG2ZpGetgG2takP2sGc5YJZpPV9k1QZayhZeoaQbDKHsxmT1N8H63DevPNRKwh75EEaaLgFHy8Aq_B3jnmo9lPR1GFFrvI5ct1mUNPMoPQVeYemNnfSRzR3JbJr5sn66Sduj44J05EJe2OeHA0iziTjRb3_yUKaFCdLtrSYJg15SFvJP7DHQxgjHJFJmY_CB_nPR5KyFomrUQknThIYLzI9gPj5E05yiCqz-bD8a1kXzC0gCWPyYR1EldNp2aqf4rWf1MXNamRqj37ZThZlH6qfdULwFpmGs3oqKMo3amN7L8RQxIZMjeMoQJ5PchO2skjnRO5hBeEjHaIrQVysNjh1n-Td2jkYDDjhLurXj9mWfKC_9WlTaq7vwTFrrb5Ya1Oh3sOk-zDWmfCIXPpZmg3jqvjphjaQxgTQymxgm1avlqe5qFOHE7bp9YPcROT4FTkI5BvRWW27xINyHjiZIaQiH2rmLzwroJGJcMHTyWSSAJZaj_HHwM3usmrU0sy7vaA6dEjFlUw-",
+  "updatedAt": "2026-12-08T04:08:48.874Z",
+  "hwSig": {
+    "credId": "kOmO8e4isNGiQhk2ffF1yQ",
+    "rpId": "el20chinitdt.github.io",
+    "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoid2U4bGlyUDZWRjhRMGNNazlHZ1d0OTJYSzN0VDRqVVIzbVg3aWNUUDd5YyIsIm9yaWdpbiI6Imh0dHBzOi8vZWwyMGNoaW5pdGR0LmdpdGh1Yi5pbyIsImNyb3NzT3JpZ2luIjpmYWxzZX0",
+    "authenticatorData": "0dVBmSDQJGeV01CHO2NzFGYZ2C8lEz6Iz_KuRS43X5QdAAAAAA",
+    "signature": "MEUCIQCmSLZSA2LScc_GbUy-iAOl8nGNJwaeG6D0uE0pxho7GAIgSD27lHZCRP8WY-4aeCiw6KW-hN9U_c7V1AqENPPL2as"
+  }
+}
