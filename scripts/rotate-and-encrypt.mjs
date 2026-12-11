@@ -1,3 +1,6 @@
+// Cuando el log diga "100% en v7", cambiá esto a false para bloquear v6 definitivamente
+const ALLOW_LEGACY_V6_WHILE_MIGRATING = true;
+
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -149,19 +152,26 @@ function verifyWebAuthnSignature(rawPkg, filename, pubKeyObjs) {
   const clientData = JSON.parse(clientDataBuf.toString('utf8'));
   if (clientData.type !== 'webauthn.get') throw new Error(`clientData.type inválido en ${filename}`);
 
-  if (rawPkg.v !== 7) {
-    throw new Error(`Versión v${rawPkg.v ?? 'desconocida'} rechazada (solo v7 con dominios firmados)`);
-  }
-  if (!rawPkg.slug || cleanSlug(rawPkg.slug) !== rawPkg.slug) {
-    throw new Error(`Slug inválido o ausente en ${filename}`);
-  }
-  if (!rawPkg.salt || !rawPkg.iv || !rawPkg.ct || !rawPkg.updatedAt) {
-    throw new Error(`Faltan campos obligatorios (salt/iv/ct/updatedAt) en ${filename}`);
-  }
+  const pkgVer = rawPkg.v ?? 4;
+  let canonical;
+  let isV7 = false;
 
-  const verifiedDomains = getVerifiedDomains(rawPkg, filename);
-  const domainsCanonical = verifiedDomains.join(',');
-  const canonical = `7|${rawPkg.slug}|${domainsCanonical}|${rawPkg.salt}|${rawPkg.iv}|${rawPkg.ct}|${rawPkg.updatedAt}`;
+  if (pkgVer === 7) {
+    isV7 = true;
+    if (!rawPkg.slug || cleanSlug(rawPkg.slug) !== rawPkg.slug) {
+      throw new Error(`Slug inválido o ausente en ${filename}`);
+    }
+    if (!rawPkg.salt || !rawPkg.iv || !rawPkg.ct || !rawPkg.updatedAt) {
+      throw new Error(`Faltan campos obligatorios (salt/iv/ct/updatedAt) en ${filename}`);
+    }
+    const verifiedDomains = getVerifiedDomains(rawPkg, filename);
+    const domainsCanonical = verifiedDomains.join(',');
+    canonical = `${pkgVer}|${rawPkg.slug}|${domainsCanonical}|${rawPkg.salt}|${rawPkg.iv}|${rawPkg.ct}|${rawPkg.updatedAt}`;
+  } else if (ALLOW_LEGACY_V6_WHILE_MIGRATING && (pkgVer === 6 || pkgVer === 4)) {
+    canonical = `${pkgVer}|${rawPkg.slug}|${rawPkg.ct}|${rawPkg.updatedAt}`;
+  } else {
+    throw new Error(`Versión v${pkgVer} rechazada (solo v7 con dominios firmados)`);
+  }
 
   const expectedChallenge = b64(crypto.createHash('sha256').update(enc.encode(canonical)).digest());
   const chBufA = Buffer.from(String(clientData.challenge || ''));
@@ -196,7 +206,7 @@ function verifyWebAuthnSignature(rawPkg, filename, pubKeyObjs) {
     throw new Error(`Firma ECDSA P-256 rechazada en ${filename}: llave hardware no autorizada.`);
   }
 
-  return verifiedDomains;
+  return isV7;
 }
 
 async function readMasterBin(filePath) {
@@ -227,14 +237,16 @@ async function writeMasterBin(filePath, obj) {
   fs.writeFileSync(filePath, out);
 }
 
-async function decryptArchiveSource(pkg, filename, domainsCanonical) {
+async function decryptArchiveSource(pkg, filename, domainsCanonical = null) {
   try {
     const ikm = await subtle.importKey('raw', enc.encode(VAULT_ARCHIVE_SECRET), 'PBKDF2', false, ['deriveKey']);
     const key = await subtle.deriveKey(
       { name: 'PBKDF2', salt: unb64(pkg.salt), iterations: 210000, hash: 'SHA-512' },
       ikm, { name: 'AES-GCM', length: 256 }, false, ['decrypt']
     );
-    const aadStr = `ARCHIVE|${pkg.slug}|${domainsCanonical}`;
+    const aadStr = domainsCanonical !== null
+      ? `ARCHIVE|${pkg.slug}|${domainsCanonical}`
+      : `ARCHIVE|${pkg.slug}`;
     const pt = await subtle.decrypt(
       { name: 'AES-GCM', iv: unb64(pkg.iv), additionalData: enc.encode(aadStr) },
       key,
@@ -345,7 +357,7 @@ async function main() {
   }
 
   const tpmActive = useTpm2();
-  console.log(`🛡️ Modo V6-GPU | TPM2: ${tpmActive ? 'ACTIVO' : 'Cloud AES-NI'} | FIDO2: OBLIGATORIA (${hwPubKeys.length}) | Solo v7`);
+  console.log(`🛡️ Modo V6-GPU | TPM2: ${tpmActive ? 'ACTIVO' : 'Cloud AES-NI'} | FIDO2: OBLIGATORIA (${hwPubKeys.length}) | Migración v6: ${ALLOW_LEGACY_V6_WHILE_MIGRATING ? 'ACTIVA' : 'CERRADA (solo v7)'}`);
 
   const sourcesDir = path.resolve('vault-sources');
   const files = fs.existsSync(sourcesDir)
@@ -354,14 +366,17 @@ async function main() {
 
   const validated = [];
   const errors = [];
+  const pendingLegacy = [];
 
   for (const file of files) {
     try {
       const rawPkg = JSON.parse(fs.readFileSync(path.join(sourcesDir, file), 'utf8'));
-      const verifiedDomains = verifyWebAuthnSignature(rawPkg, file, hwPubKeys);
+      const isV7 = verifyWebAuthnSignature(rawPkg, file, hwPubKeys);
+      const verifiedDomains = isV7 ? getVerifiedDomains(rawPkg, file) : (rawPkg.domains || []);
       const slug = cleanSlug(rawPkg.slug || file.replace(/\.enc\.json$/, ''));
-      const html = await decryptArchiveSource(rawPkg, file, verifiedDomains.join(','));
-      validated.push({ file, verifiedDomains, slug, html });
+      const html = await decryptArchiveSource(rawPkg, file, isV7 ? verifiedDomains.join(',') : null);
+      if (!isV7) pendingLegacy.push(file);
+      validated.push({ file, isV7, verifiedDomains, slug, html });
     } catch (err) {
       errors.push(`  • ${file}: ${err.message || err}`);
     }
@@ -369,6 +384,12 @@ async function main() {
 
   if (errors.length) {
     throw new Error(`Se rechazaron ${errors.length} archivo(s) en vault-sources/:\n${errors.join('\n')}`);
+  }
+
+  if (pendingLegacy.length) {
+    console.warn(`⏳ Pendientes de pasar a v7 (${pendingLegacy.length}): ${pendingLegacy.join(', ')}`);
+  } else {
+    console.log('🔒 100% en v7 (todos los dominios firmados). Ya podés cambiar ALLOW_LEGACY_V6_WHILE_MIGRATING a false.');
   }
 
   const masterBinPath = path.resolve('vault-state/master.bin');
@@ -438,7 +459,7 @@ async function main() {
     fs.writeFileSync(path.join(outV, `${item.slug}.bin`), packV6Bin(nextEpoch, expiresAt, meta, ctRaw));
     fs.writeFileSync(path.join(outK, `${kt}.bin`), packV6Key(nextEpoch, kIv, kCt));
     count++;
-    console.log(`🔐 Generado V6-GPU (v7) /v/${item.slug}.bin + /k/${kt}.bin (Epoch #${nextEpoch})`);
+    console.log(`🔐 Generado V6-GPU (${item.isV7 ? 'v7' : 'v6'}) /v/${item.slug}.bin + /k/${kt}.bin (Epoch #${nextEpoch})`);
   }
 
   newMasterKey.fill(0);
