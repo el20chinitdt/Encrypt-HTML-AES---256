@@ -33,7 +33,7 @@ jobs:
       - name: Setup Node.js 24
         uses: actions/setup-node@v6
         with:
-          node-version: '24'
+          node-version: '26'
 
       - name: Restore encrypted master.bin state
         uses: actions/cache/restore@v5
