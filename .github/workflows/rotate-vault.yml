@@ -30,7 +30,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Setup Node.js 24
+      - name: Setup Node.js 26
         uses: actions/setup-node@v6
         with:
           node-version: '26'
