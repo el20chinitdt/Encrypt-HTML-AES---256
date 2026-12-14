@@ -1,0 +1,19 @@
+{
+  "v": 7,
+  "slug": "Dreamworks",
+  "domains": [
+    "canalesenvivodeargentina.blogspot.com",
+    "el20chinitdt.github.io"
+  ],
+  "salt": "E9WS7CpCqGuA4Pfp2w1T68DfCgdpgJoj8fmndN6OrSE",
+  "iv": "19EMaZffmR0xFVeB",
+  "ct": "NZPaAENmgmi6qJOvQ_-de7KA7JmYT1WyT3WwYIqBLjfa7MrPDFjV97PPwoSkVqCtUOllsJWN5KPGbVI9cyPkusigP-Hx0HAlSqUuo5Q5XuoL8_DCc9MiY7rrMTpqoPDZDiuyvRryYQFmDEgx0Vlz_f9d-YwSV1QTCD5T1LKP7l69tHq1d6azt9qNIp4WV8FHulur4r4b_FQG3dXMtBvMhWh-5xIOHQX8NITsfF0gDgthO0jARwD5GWLjXetHfMnTuJU0Q6fmlzfe04XhMjBu_ws8QagHhZj7Kx5vqb5EC0Tkz5CQc_4KbTNjv3RQXrAX8zIPZpl_cBpJ4SWZL3qfrYNEmBKQjznhPzED45wZK1Dba-Cm8bmBsWG1fGuGTknmdAWuS8uWuRKd1hMHIL6UmXqOYlo95HR_r8znuW8JMrD2hYkiHRoC7HUeHhKhiq4GVR5UXwYUDYhYZ3L8lMNa7aSibViRh525vcTja1W8JLrDmDBz7sIS76ZyRenLSp0wjy55vuG1O4ixtus",
+  "updatedAt": "2026-12-14T20:31:37.065Z",
+  "hwSig": {
+    "credId": "kOmO8e4isNGiQhk2ffF1yQ",
+    "rpId": "el20chinitdt.github.io",
+    "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoicV9GaEhkTXVjZDF1SURoTUNGYy0ybFhkeFdxUFRObFZSUHNFdG9MVkZRcyIsIm9yaWdpbiI6Imh0dHBzOi8vZWwyMGNoaW5pdGR0LmdpdGh1Yi5pbyIsImNyb3NzT3JpZ2luIjpmYWxzZX0",
+    "authenticatorData": "0dVBmSDQJGeV01CHO2NzFGYZ2C8lEz6Iz_KuRS43X5QdAAAAAA",
+    "signature": "MEUCIQDQ23P6alR45VQFmm_prordhyBwRHW6SoFvQiOdYRPIqAIgDUHGaXDO_a9rK0E6wg65qXft-Vx4X8N4qwPAVf9q-GI"
+  }
+}
