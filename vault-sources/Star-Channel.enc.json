@@ -1,0 +1,19 @@
+{
+  "v": 7,
+  "slug": "Star-Channel",
+  "domains": [
+    "canalesenvivodeargentina.blogspot.com",
+    "el20chinitdt.github.io"
+  ],
+  "salt": "wNQCeUBDp1EcC8hhtMdePQ1xlqB9E1bDRVqoEloyzck",
+  "iv": "GVGP9jdY1OuU1iyQ",
+  "ct": "3LBiIB0WLBWzreCRmkimXTkfRXwxyWrXM1JTzja5C1L-6ZSZFzNS5cbiA1NduE3Ct6sK9jr9Re4LGagr4eM_Haq0GkH2P7wv1DUUfcOPp2KSEakggnIPvNYWc1Hku6tviqr846HRfEHqc7hThElXABNMtZ2ZD7A4NNeU3IppLf34CZbeeel-GCM6fkXnPzmuHhkSlD0kltxelyrnb3oqwmhnXARqR658B3_Pu-_MGd3qV7OfKCWjAnhfpgNNGhCK7sf0SnyT2Hz2gDj7Uv9b2EG-fwBJA2LD-TuZBezK1y8IKGKy_uNAYNdhuBvx2zKKwiVZESCvNopoqMOXPiZ-6UTM_47gYt12jaSv_F9gP0mR5nbac7PlUbTSw6N7ch_bX6OmFSy0vnNUrLNx_0mOAIIvAYtlHjS2JFt4vvKsC6vxI0Jut_QUH_btI3H2A3oTJcpAn-l4WW1T375kwfR6DvmJdVG_uztQEG9-WLxwkAlbkU4TKO540C7VCZcKaOmxI0cmPKVD7W1jnL4VDTWb",
+  "updatedAt": "2026-12-15T08:11:02.790Z",
+  "hwSig": {
+    "credId": "kOmO8e4isNGiQhk2ffF1yQ",
+    "rpId": "el20chinitdt.github.io",
+    "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiN1U3TzBxZEpsUjlMUG82SFM3ZUx4Wi1HVktwZ2FyM3Ftdzl0SVZHNE50MCIsIm9yaWdpbiI6Imh0dHBzOi8vZWwyMGNoaW5pdGR0LmdpdGh1Yi5pbyIsImNyb3NzT3JpZ2luIjpmYWxzZSwib3RoZXJfa2V5c19jYW5fYmVfYWRkZWRfaGVyZSI6ImRvIG5vdCBjb21wYXJlIGNsaWVudERhdGFKU09OIGFnYWluc3QgYSB0ZW1wbGF0ZS4gU2VlIGh0dHBzOi8vZ29vLmdsL3lhYlBleCJ9",
+    "authenticatorData": "0dVBmSDQJGeV01CHO2NzFGYZ2C8lEz6Iz_KuRS43X5QdAAAAAA",
+    "signature": "MEUCIQDPppriAsrhAlYAF4MjJLde0bWMhlxSNmWme1bsg0eY8gIgD9zh4XPyvWDc4TV_-Amgvh-YsJ7Yf7bjRQJtro5fMPg"
+  }
+}
