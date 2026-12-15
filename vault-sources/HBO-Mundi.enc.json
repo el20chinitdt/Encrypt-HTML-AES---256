@@ -1,0 +1,19 @@
+{
+  "v": 7,
+  "slug": "HBO-Mundi",
+  "domains": [
+    "canalesenvivodeargentina.blogspot.com",
+    "el20chinitdt.github.io"
+  ],
+  "salt": "imWAi0nDHqtZt6qq2Uf5holOYOQz18BfMa139Uj9VeE",
+  "iv": "2LN4XNbeyyvSrIEb",
+  "ct": "4m6Jhdf9Vv565Di59uqfdfeODCjltS693iXIUsG_RMnX9TwXG2pp_vVYkk2cdc0SjaCE8xUOUCbKqyrqN10iWwPiJ1R1769nkrN3h5bNDYy5ILH6N6c7NqJHHkM-QH0HQb4LgVk_bh_d5OuW3XTgp4b7mubgUA_5erwnvEnP0U0bxw34RBUOYe7qY2EwACcMU8ceuA0OUUu-Yr22EmtqcLiHNsIJ1Rj1RctTAZqiG5GBm1h3zgeVQAI4V_u7UFP8S0Xr_CTpTPv8n9J4UiYdMKT4jdDNjk_NQ-ckGYWr7B3n19uyJmptQjzzZvu9WhpYoGVBtAp2xWjXxt0mobK8fh_wveeyxSGy6YNMXeuuvtV6pgbk0m4w7HZFNAyMl8vNDfzmFOBUJX9-iYPZjsRjSd90_8z-HFe1ti3zlH8Gqwczk6bsk840-Zyjb6XEt5QmCIVV_5hFoeXRnDJPDxh4qzcN9SRCLUVy9P-R81OjIxa8A2by8gwzEhPkNBuirBPdyXzu-ltLYdm6",
+  "updatedAt": "2026-12-15T05:00:54.455Z",
+  "hwSig": {
+    "credId": "kOmO8e4isNGiQhk2ffF1yQ",
+    "rpId": "el20chinitdt.github.io",
+    "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiTXJIZnNqTVZKRTFDWmc1Q3lyVnNoMEpsYWR2YW5Idm0yYlBZM2VIak55ZyIsIm9yaWdpbiI6Imh0dHBzOi8vZWwyMGNoaW5pdGR0LmdpdGh1Yi5pbyIsImNyb3NzT3JpZ2luIjpmYWxzZX0",
+    "authenticatorData": "0dVBmSDQJGeV01CHO2NzFGYZ2C8lEz6Iz_KuRS43X5QdAAAAAA",
+    "signature": "MEUCICkpbX_NbsyOk7GG1BWk9rA9hpU7ReqU1gQFQ7Wy4lNOAiEA3yfCjNnVcWGwMGHrNCzus2XGERi6qKtXJbuhNY67GdY"
+  }
+}
