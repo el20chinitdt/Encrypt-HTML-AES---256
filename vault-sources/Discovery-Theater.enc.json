@@ -1,0 +1,19 @@
+{
+  "v": 7,
+  "slug": "Discovery-Theater",
+  "domains": [
+    "canalesenvivodeargentina.blogspot.com",
+    "el20chinitdt.github.io"
+  ],
+  "salt": "HeO-9sfkmi6xJAxRTNatY9BP393NkNMBRcSHrhsb4xk",
+  "iv": "SH9wiBTrP0gPUxiv",
+  "ct": "2Rs2BablFuyq4BZG6EbAVglwDlqepl2Z3Ptk63nAgR6HetW391FbtNG1JaELS0kz5OqICof8CqCYMAPCSQSMzDcVpcZ9w_cOpreFUcFqcOEr85xfOGKjrqgLzwrLUgC6KGQANc3vsyfQ4I54aFfKBvPN-gFVGibaUdXYh-FrAGlOObf2Ik-spHtn_bBSrxqbpdxAFAupTgmQltEJ98B9_5-X8NtpXkllyM5ID9mMgk2p6UEFBKVSrtJmptMH4xCvkSbN6DwDH-1KZnAtIgXbVE8xAGDaDEmoCWrmgi0m0d-540dlMm9_240JAmWDZIAwG2F0jdhn1hyWjvldN-96A_aNKlnrh4PGPrnyyc3AMhK2lkW0Zi8aBZdpOQO7Ts9NmC5jzHnhznJ_80sPZmfynlguyI6n0zEfQyeQLkYHB51-FkJqjo8Bx-u1maOn6pS8ML34H_O5y01LTq68ivQ5qfcMxo2O584xXEmg5-E6ACPNBl0Kff-10Bhk8yA6TYXBHhBjaII",
+  "updatedAt": "2026-12-18T19:26:36.438Z",
+  "hwSig": {
+    "credId": "kOmO8e4isNGiQhk2ffF1yQ",
+    "rpId": "el20chinitdt.github.io",
+    "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiSlkwZWJ1YWo4NjR0YzNPQTlDN0hEYU54dUdCX1A1VG5SUFhZRWlXV3hFdyIsIm9yaWdpbiI6Imh0dHBzOi8vZWwyMGNoaW5pdGR0LmdpdGh1Yi5pbyIsImNyb3NzT3JpZ2luIjpmYWxzZX0",
+    "authenticatorData": "0dVBmSDQJGeV01CHO2NzFGYZ2C8lEz6Iz_KuRS43X5QdAAAAAA",
+    "signature": "MEYCIQCy_mCVEolFGknJdJwkzid74pT1Gv4IsPl1o0p01F_C5QIhAM5VGh4rG7uVVdyql4J_PGJAiajBuP_uNkHOaZkMteEy"
+  }
+}
