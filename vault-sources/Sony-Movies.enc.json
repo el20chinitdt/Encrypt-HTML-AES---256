@@ -1,0 +1,19 @@
+{
+  "v": 7,
+  "slug": "Sony-Movies",
+  "domains": [
+    "canalesenvivodeargentina.blogspot.com",
+    "el20chinitdt.github.io"
+  ],
+  "salt": "x7QLhPXeuSus0EwDTlm9itiqBfnilouxWEI4ytoJLuc",
+  "iv": "PWWMFxgwzLRI10Yn",
+  "ct": "3JK0SG8A2_Zn51jx32kDtzX1jL9DiNvTSuklpdVzbWDSsnGA7Ue0mEJ1Ech6-L64-gco-kYg1qGmhgor_QYoBubc7hY2ALt00wG6rXPSjRhJ2dyE8NlmlzQSVo-fRABfFbu7keLmrWz6INgbyCHEewSne7hn9ju6YYB6JY2thj2bltVpH6G31tTzxFBd8kjoDKAO334WIXUS3hXCRlkZdijt7fPWa2j4SJCZvQH7yLSj4dAz7hipdSKf1m3En0MJol-hO9h3RY4jjNh1kgZlOfGwCU7pAvak3HIC9qlvVGrn3dg_5fLJ5-hgnHnVRNNnOQ7lexI-wZhBBeHH97NWC2KZAZmgbL6R7-GsWaJ0fVWT2qEgHDDg3go9PANKDQ679zVYPiukNsj9XUSIxgzwLdcXNXJ68GlGYn7xUlfcUAURBgv5Z8SjiuPAGaaETCWLlWwlCGvEjCRxyPr3OIJaN-ykBksN-3lcnG_sHG44u7WtTFsBHdnIa-5l_JVeAYxUp96axXk2gbwqwamrng",
+  "updatedAt": "2026-12-18T02:20:07.207Z",
+  "hwSig": {
+    "credId": "kOmO8e4isNGiQhk2ffF1yQ",
+    "rpId": "el20chinitdt.github.io",
+    "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiVllROU5kejRMYzVhMWY3ek8yMFlTVFRTdnJEM1g2V2ZVWWhFNWhUeTJUTSIsIm9yaWdpbiI6Imh0dHBzOi8vZWwyMGNoaW5pdGR0LmdpdGh1Yi5pbyIsImNyb3NzT3JpZ2luIjpmYWxzZX0",
+    "authenticatorData": "0dVBmSDQJGeV01CHO2NzFGYZ2C8lEz6Iz_KuRS43X5QdAAAAAA",
+    "signature": "MEUCIQCwXGnUnuXOdXp99R29_H2lDGpGmTEmvCIaUy-mL4mkVwIgT6-n0yYFgZX2LlvlYZ0KW8zFS4Wo8r8-N5D8eK9TnU4"
+  }
+}
