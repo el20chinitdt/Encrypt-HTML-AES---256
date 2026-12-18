@@ -1,0 +1,19 @@
+{
+  "v": 7,
+  "slug": "Discovery-World",
+  "domains": [
+    "canalesenvivodeargentina.blogspot.com",
+    "el20chinitdt.github.io"
+  ],
+  "salt": "VraZ4_8eOSCh48tohinZKBaCNuOumYZLNDQe2u0s1MU",
+  "iv": "Ne_k30h5eoqRxePR",
+  "ct": "l5IyEt_497x1J1BIxVzfxDIEvkgATdoSNIaX0m39lXdDsdQ_OCf4EFWFTtotqdASQbpqHBe3LrbhUvdo28OIvXHet_Zp0xkBm6ZYiB6nznLII8SHLkRAuQHZI6OCGYtCmT76h2rdqhi_Y44BAryUZAlYbeoIEzntuoEN18IreIERBCeVa6KtJPecpLJz0W1gCIm8lVhPvMyHDKdQGxAtjitWNTJwPKzQ56pPa8e5M48uuGsl9-vB8fhtvTycrsqSLq5LK_Fd7rkiISzKDpYKVeBhuJBRJ1hkYEMu-B5MIBjc7FnSW6iRUcplWztEi_qD13pJo_6rwe2H5cRFwiwazS2vLpBUXv9kjS7eIgcOYUa_97PCVtuDTqEF1tfFyPWp7K90ya51fnCdZanAZOYCKkXN0vSTj7BbS-hL7iSiZhpcQDpB-5h_ZGFEA0cfEQ5zIW4AKr6K97dgl2s8w9xmhuVuJ95YRNfOTWc9L5DWOW6feNo_D6o7m71qvd3dGS___g",
+  "updatedAt": "2026-12-18T19:32:48.200Z",
+  "hwSig": {
+    "credId": "kOmO8e4isNGiQhk2ffF1yQ",
+    "rpId": "el20chinitdt.github.io",
+    "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoic0d6M1VCV1kwNXhva2FPY3gzM3AtQ3NCblUxcDAzNDlvbFJ4WFZpNVpRQSIsIm9yaWdpbiI6Imh0dHBzOi8vZWwyMGNoaW5pdGR0LmdpdGh1Yi5pbyIsImNyb3NzT3JpZ2luIjpmYWxzZX0",
+    "authenticatorData": "0dVBmSDQJGeV01CHO2NzFGYZ2C8lEz6Iz_KuRS43X5QdAAAAAA",
+    "signature": "MEUCIE5D1w7wy8W82J8Gl79GW33eQEyJ9pH6xdlnSFntV7XhAiEApK85HGP070J99k5mcLpCRM7yZFtMh304xS1PrpPguas"
+  }
+}
