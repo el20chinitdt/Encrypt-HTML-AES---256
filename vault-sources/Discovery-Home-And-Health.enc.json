@@ -1,0 +1,19 @@
+{
+  "v": 7,
+  "slug": "Discovery-Home-And-Health",
+  "domains": [
+    "canalesenvivodeargentina.blogspot.com",
+    "el20chinitdt.github.io"
+  ],
+  "salt": "QnawVH-zBSUp6L4xN5Gr3lk-NmcycYK25xPOiBGtYSI",
+  "iv": "I8ylZa_lNpwh25kT",
+  "ct": "CIpXJ_HC0uuMPDnu3zEDsC9FGcvxFt3GwILR-w1EQ1MZkF118sY9mpatC_hPqpa1fZ8MeGroijwHR9xD9mC400naJ69cIP1qVrCdkO__BxiqBYhobfjOHOlSb_pEGscS_kd_Ws2FdcKMe-r6tPiYiHXeePqDfhvvymfWzJtkZ2YyLwtjcjOIlMjFUjX8vGjAr77p-44lO-dENr0gj5PkJYU3XmBtvL1D9CMeoz4HRc1Bo37kP8H1gwJpT69zE5sBsWmF7lCp8FbTe1avnSDW2HXAFRgY6pvsvADcjMruX-PHEOHxCD_XKNqwV0ZnGG1R-ess433LJxs3dhbHiSqnBhmeNfYDHEfc1gMUNkJrPEfMtbkWMFMWTod2wJKVC6yFHoOZfD6jwZMtZcHG0QSsl1yPnSLiDm0mZZJohgo4d32F4inC2kxTBBk2Ilc3Dx97lveX67dOKPuNfn6b7mZ2SU7Cd3XjmVyr-awb9qoPT7Qo6r6gIE7ODZsjNZa5g8gLms_bjj7AXBZVzMDVSj4fghisMQ",
+  "updatedAt": "2026-12-19T03:03:43.578Z",
+  "hwSig": {
+    "credId": "kOmO8e4isNGiQhk2ffF1yQ",
+    "rpId": "el20chinitdt.github.io",
+    "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiT1AyNE55NG5QSEJvM0NHUGlnbHU5RGNtTDllOFNjX3VWSWtfNmU1LWVTVSIsIm9yaWdpbiI6Imh0dHBzOi8vZWwyMGNoaW5pdGR0LmdpdGh1Yi5pbyIsImNyb3NzT3JpZ2luIjpmYWxzZSwib3RoZXJfa2V5c19jYW5fYmVfYWRkZWRfaGVyZSI6ImRvIG5vdCBjb21wYXJlIGNsaWVudERhdGFKU09OIGFnYWluc3QgYSB0ZW1wbGF0ZS4gU2VlIGh0dHBzOi8vZ29vLmdsL3lhYlBleCJ9",
+    "authenticatorData": "0dVBmSDQJGeV01CHO2NzFGYZ2C8lEz6Iz_KuRS43X5QdAAAAAA",
+    "signature": "MEUCIEPk4tlSzxJPNpcvEi6v0VhCHxZUhoPQBRL-8Wg3jkifAiEAhj8ft5rBopjb2aDKOw1YSWNCFPYCycCSGwv2zSj5HIY"
+  }
+}
