@@ -1,0 +1,19 @@
+{
+  "v": 7,
+  "slug": "Food-Network",
+  "domains": [
+    "canalesenvivodeargentina.blogspot.com",
+    "el20chinitdt.github.io"
+  ],
+  "salt": "ScKFi6b-I7-jyX0nd0Qq03-myS627tEgnhn_gH9GnM4",
+  "iv": "kpS2f_Hc7m5aY3_H",
+  "ct": "sIc0ogbF_AtKb9sJ2Jw8lQI-IOX7KCzCtryQjv1pvWir5IZESmODLVSuQfu8fNoGtlQkX8udqSqbcghn4KQpL0BrkmY2xZ26JkwBVIMERHnsPkUH4mHLYWJLYMNTu4kxXGaL2xZkQvAuqgwokpwl2yQFl84dndHhIKx3lEqfSuCe60M27OPMLg8PHERAeKN4TKgfpNcsjy7aGQJ8mdxlV-08aoD4TLyGxpAFSiX7IY8O-q8wXJoyGzSH0tW8v6SDuqaReS1GBj-sFP32U5bZw6eJwhx_iiUvdtG_hXjQx_uBoj8Bbu7OYDzc0LmUiGjDQeqr-PHklnF1nCP8R4Va2nC7GS6fAPX6GcVRmLi-aGkeoZP45uUFx_5eOZtndRhv5y8o8Wl8kWIRcEEOgFmBGgmycEQxG9VNVJMSbOQ1213Tlo7WnPc562u96luA230jRzxpGEqHPeVO3PCT74vLUnKoDMrw3eH1uoC830r9wsmad6bDlv905_aApwNuAPkhr9bWLlOmUg34FPQJY3Zl",
+  "updatedAt": "2026-12-19T02:40:12.198Z",
+  "hwSig": {
+    "credId": "kOmO8e4isNGiQhk2ffF1yQ",
+    "rpId": "el20chinitdt.github.io",
+    "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoia2RxSExBQzJCZXZHaG9Tc1hSdVZyUXdMVkVzck14am5QT1BQMTB5WlVuMCIsIm9yaWdpbiI6Imh0dHBzOi8vZWwyMGNoaW5pdGR0LmdpdGh1Yi5pbyIsImNyb3NzT3JpZ2luIjpmYWxzZX0",
+    "authenticatorData": "0dVBmSDQJGeV01CHO2NzFGYZ2C8lEz6Iz_KuRS43X5QdAAAAAA",
+    "signature": "MEQCIHtLJfDIacB1Zr0MNQ_lSX1jau0pN0JqxrtauYW-meRDAiBYMXtUMQQopZhek5NP6gPM2M-S40MhfcyqxAUOLovw4Q"
+  }
+}
