@@ -1,0 +1,19 @@
+{
+  "v": 7,
+  "slug": "Ciudad-Magazine",
+  "domains": [
+    "canalesenvivodeargentina.blogspot.com",
+    "el20chinitdt.github.io"
+  ],
+  "salt": "2goEMMD14Ncc3E-Xl161gF2NaoT-Ep3tD2vflAmJyAA",
+  "iv": "5UViqtBJuvJ-8R8K",
+  "ct": "Ef51QoQccnNJyYtT_b-38iXzppHPdjktywIT_pxNBUOYZse2MtZ-YY94TfAMcfPMd7EnkBxLUwT9VZs_Lp5jt4iJY10h67TJBwLKfPfj0mt-oDT7zy4tLKLiLTQV3vuBjFttUYEwRVUdd1BUu7RpsikazO9mc4AlC2LWSlE250rQ96DZCihYt0zpnu2Bx1xx9EfuY6hKukR8p8qcGFdubCOGS7rnUzHbAF-gYw5d1xqh6xq2vj_KunVnNGFXLuHJ4uXYXdcx-1GDEgpHZ9BkpmD98qKaJxcrGOLtS-vX4a-qIx4Xmu-V5tbCp4Tr_4tWeg-MpvJ_grmu839_Pnj1SIaEZBuwZSZYNvCgz17JnWPxo8llasIZRKWt0TjeRe5CF-V0Kap_J8kguxaY9qawFOc1D3R5L3fDgpjzhgfzPYtDBqLxqUoBlPc0TC4XFht962dm1CG-bXf41MhcAaA1cc1k7JtqiySM3-XVZ3ME6F1ysddv2u3Ffp_P9x-kjF6cSddrnPDRNA",
+  "updatedAt": "2026-12-19T07:12:58.128Z",
+  "hwSig": {
+    "credId": "kOmO8e4isNGiQhk2ffF1yQ",
+    "rpId": "el20chinitdt.github.io",
+    "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiVElEdVJSeG9kdnZXc0VIbWlqVFRzN2tMNEg0Unh6R2hlVDlHQVdzMEw0USIsIm9yaWdpbiI6Imh0dHBzOi8vZWwyMGNoaW5pdGR0LmdpdGh1Yi5pbyIsImNyb3NzT3JpZ2luIjpmYWxzZX0",
+    "authenticatorData": "0dVBmSDQJGeV01CHO2NzFGYZ2C8lEz6Iz_KuRS43X5QdAAAAAA",
+    "signature": "MEUCIDf872EuLFsAXHpKiZxK2WvEGdHTKf8KTGMgy2MohgOoAiEAojoQh9LEtmptNIzFMBFwv1pvAjBiTyj8h9gvWv9ljrw"
+  }
+}
