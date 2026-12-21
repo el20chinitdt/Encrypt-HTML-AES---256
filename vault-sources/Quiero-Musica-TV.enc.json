@@ -1,0 +1,19 @@
+{
+  "v": 7,
+  "slug": "Quiero-Musica-TV",
+  "domains": [
+    "canalesenvivodeargentina.blogspot.com",
+    "el20chinitdt.github.io"
+  ],
+  "salt": "LkgXSlpp6pU6SoRf1GQIdcq1o58rRC8NvvhXY2vtCHs",
+  "iv": "TK4ibrZkjgvNWLNZ",
+  "ct": "K6YjvJqfkXpjwS_Yo1HIjjLSHwKXgpAJhlJHaOTgDJb8MRM7Myn0HZhN0Km-ii_ZF55NhC3KPdqVPL2sbexJY650s5X4q29qMUs0v1Y4nKzi2Whnt0bcsGf7cO0nIjFvcHxDSvKecc2q9XsUzbl_A4QEY9Y-MQUGGaEc1n0GAnOU_gPHUTL3FkNobiLNIFX-15HLn2yQKE4UcgknmrXgX0UVCPN_HZJLtBHa5hWKBdb4xo9vika3WKGzmRkU5F8t2j7s5LlYJlb66MdgBRIMpCa3DL-827WtpFaQQ9lbN-P422VzDnEXIXvTgHzGkX-PomjGdEl6oCf5AYKMSngzbv7Oql4Kc3rIi_c_0gf_FKFg9j7wVje-LHVm2U1c8rUlSaIGoXapXcc_v9LQ4JU2iaqK0RLZ8rvNfYjKY9bEnmUZQlXIcfa-SUPZJsXiokl67MXVvGxdYbqp-AcxI45FnNcwKx7iw7IfVypdaWOVzcAbg_RvIkT-qIAS7qzDZR9zcNeZ4ZuFhKPEDzGu8soc4Jxf",
+  "updatedAt": "2026-12-21T04:42:38.543Z",
+  "hwSig": {
+    "credId": "kOmO8e4isNGiQhk2ffF1yQ",
+    "rpId": "el20chinitdt.github.io",
+    "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiRlJ5MzZXM2hZNnp4VW51dUpWLW9hTE93UUhMLTlfQzRaY0ppc0hVdERydyIsIm9yaWdpbiI6Imh0dHBzOi8vZWwyMGNoaW5pdGR0LmdpdGh1Yi5pbyIsImNyb3NzT3JpZ2luIjpmYWxzZX0",
+    "authenticatorData": "0dVBmSDQJGeV01CHO2NzFGYZ2C8lEz6Iz_KuRS43X5QdAAAAAA",
+    "signature": "MEQCIHmHmufSMQzbYlSKMaI69XFl2evdrRZZpN3uMX-j6c8bAiBTgcE4IfR15fEQf0uCj42fD_g4SQV__Uoxjpda27khBA"
+  }
+}
