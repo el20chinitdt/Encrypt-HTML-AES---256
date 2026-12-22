@@ -5,15 +5,15 @@
     "canalesenvivodeargentina.blogspot.com",
     "el20chinitdt.github.io"
   ],
-  "salt": "0Sb2kH9s8fNVyry9sRQV7X3C39U99jWQxWxRYnM1C5k",
-  "iv": "efmm7rmk41x2jJ9X",
-  "ct": "MptL05Zw-HTC-HmBHEr3u-0G0OmOEhVT29Oyc8Ph7iQOiXF_UphTbTPer6QmYvQCMfR3kT5Sw-trneZPO7751Ph0SxSS5MpHNGiScjjLZKuBqj-h8zcUpJXZyvLTDF_9z1xvFVAMiM2vrMPNUSCMrxDvkRJULVzOYU8lOHzMTn__fD2kYFwh3hqTHGRWN2hwy2H8lGzR6QVFwZs2J62W5GQGHr9DqBRlXm4QgXFfvkrcdOH7lajn7CiR7MaYOonIh07TMpuyalo8et0QFSvrlPv7TgrVECXqhR7yWu6llYM3mo-Lf9m9bVgCGSfgISLJNOpqcx9FU-441uEaGcTWqsNpdJ-_huhKtDWJochVbm5hkJfRf5mEERIcnDdGp9Dp9BSXJKj_xATdc4_uliHYi74avLqftNYtQ_HJ-TD6QWfxAvuMB0ieuwgbCKyY-S1ng2Vl4fC4mAXlswby_yf4PU5R9WMFTjEsg0-w3tSXgMcOUb06TVTIoN7JXDkz",
-  "updatedAt": "2026-12-21T05:02:13.837Z",
+  "salt": "uUtDBC3tpJRTFYmrYABsSlSoQD7PUK3pyJHmxZi8teU",
+  "iv": "nVCI5VmgHQJl0ycv",
+  "ct": "kVno2TuuD7BAo980-eIFvNBpNpaAg9rY4yTRlCXRf_fb_0jM-rssIyT4wA7_IGpVcesUVRJ4wz6CX7eVEgheehXDDCh-a5atEyjPD8dr_hCFMrRjCrSSAgxMS08EJq5iUfXumBNe-87M7GSKmXmqUMAArV-75TtUkgPbaq0oLV8vVJybqoNIQbGYqWyKakk6i-Ue-SnEF3lMHNXU0CwX-qbiV3Gu5JzHIyLohMJXJjgTJOOaGxEXgks7FLQIsC7i8W6N31MTDEqi9lHYn_jiC6cptuXQLgNy0shr7FP-nH7HaaQwhXz7raTH2CY4j_O1ubjQBcNh7q9N5cam74gv2f2LZuP3xHn4YXT0BNICspzDwiDUhu5mBnrsUCleK2j1SEaB_TFxbig5a-fYBqFHCQtH_6i_C9wH77vDSHxFHvMcRvL-WSmTIWbFxXmyl6FJHRN5nVm33YI-BdssYTpT1sKGNlaNBRWWfji6xg-Tv6dBqW1YcUc0bwVSN4te",
+  "updatedAt": "2026-12-22T15:53:13.696Z",
   "hwSig": {
     "credId": "kOmO8e4isNGiQhk2ffF1yQ",
     "rpId": "el20chinitdt.github.io",
-    "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoibTg2ZWZMSnpDcjQ0TEdseWxnM09FejBFX2g1aWNfUE1JN2dCanNhLWUtayIsIm9yaWdpbiI6Imh0dHBzOi8vZWwyMGNoaW5pdGR0LmdpdGh1Yi5pbyIsImNyb3NzT3JpZ2luIjpmYWxzZX0",
+    "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiYjJ5QVVweVIzQ2ZaY1BkOUFzbXloalhyT1JSUmIwT19qcVBTa0NzXzJvYyIsIm9yaWdpbiI6Imh0dHBzOi8vZWwyMGNoaW5pdGR0LmdpdGh1Yi5pbyIsImNyb3NzT3JpZ2luIjpmYWxzZSwib3RoZXJfa2V5c19jYW5fYmVfYWRkZWRfaGVyZSI6ImRvIG5vdCBjb21wYXJlIGNsaWVudERhdGFKU09OIGFnYWluc3QgYSB0ZW1wbGF0ZS4gU2VlIGh0dHBzOi8vZ29vLmdsL3lhYlBleCJ9",
     "authenticatorData": "0dVBmSDQJGeV01CHO2NzFGYZ2C8lEz6Iz_KuRS43X5QdAAAAAA",
-    "signature": "MEQCIC2V3ku9Fgun9Jyf5ssaA8rSQTgkIW_XqNfbD2DMkIqRAiA6yy1VRlyIt2OhAfTIFmRiHxZr0ZBWSKG8feIARFkwmA"
+    "signature": "MEYCIQD6_LgqoQ19XhrgGsniHsFP2KAO1DVVmoQa2-kJWyKU2gIhAPlrJZXYO4QDs-exR7nt8gJVTl6ZH1FQEG_pMMmYfCAj"
   }
 }
