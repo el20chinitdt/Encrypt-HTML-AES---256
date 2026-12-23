@@ -1,7 +1,3 @@
-// Paso 1: dejalo en true solo para que GitHub Pages publique el panel con el botón de migrar.
-// Apenas veas "Manifiesto hw-migration-v7.json verificado", cambialo a false.
-const BOOTSTRAP_BEFORE_MANIFEST = true;
-
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -244,9 +240,6 @@ function verifyWebAuthnSignature(rawPkg, filename, pubKeyObjs, batchManifestFile
         return { verifiedDomains, authMode: 'hw-batch' };
       }
     }
-    if (BOOTSTRAP_BEFORE_MANIFEST && !batchManifestFiles) {
-      return { verifiedDomains, authMode: 'bootstrap' };
-    }
     throw directErr;
   }
 }
@@ -406,8 +399,6 @@ async function main() {
   );
   if (batchManifestFiles) {
     console.log(`📜 Manifiesto hw-migration-v7.json verificado por hardware (${Object.keys(batchManifestFiles).length} hashes).`);
-  } else if (BOOTSTRAP_BEFORE_MANIFEST) {
-    console.log('⏳ Bootstrap activo: esperando que generes hw-migration-v7.json desde el panel.');
   }
 
   const files = fs.existsSync(sourcesDir)
@@ -418,7 +409,6 @@ async function main() {
   const errors = [];
   let directCount = 0;
   let batchCount = 0;
-  let bootstrapCount = 0;
 
   for (const file of files) {
     try {
@@ -427,8 +417,7 @@ async function main() {
       const slug = cleanSlug(rawPkg.slug || file.replace(/\.enc\.json$/, ''));
       const html = await decryptArchiveSource(rawPkg, file, verifiedDomains.join(','));
       if (authMode === 'hw-direct') directCount++;
-      else if (authMode === 'hw-batch') batchCount++;
-      else bootstrapCount++;
+      else batchCount++;
       validated.push({ file, verifiedDomains, slug, html, authMode });
     } catch (err) {
       errors.push(`  • ${file}: ${err.message || err}`);
@@ -439,7 +428,7 @@ async function main() {
     throw new Error(`Se rechazaron ${errors.length} archivo(s) en vault-sources/:\n${errors.join('\n')}`);
   }
 
-  console.log(`🔑 Validados v7 -> Firma directa: ${directCount} | Manifiesto FIDO2: ${batchCount} | Bootstrap: ${bootstrapCount}`);
+  console.log(`🔑 Validados v7 -> Firma directa: ${directCount} | Manifiesto FIDO2: ${batchCount}`);
 
   const masterBinPath = path.resolve('vault-state/master.bin');
   let prev = null;
