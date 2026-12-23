@@ -434,6 +434,11 @@ footer {
             <input id="ghPat" type="password" autocomplete="new-password" placeholder="ghp_... o github_pat_...">
           </div>
         </div>
+        <div style="margin-top:12px;">
+          <button type="button" id="migrateBatchBtn" class="sm warn" style="width:100%;">
+            Migrar todos los .enc.json al FIDO2 actual (1 toque)
+          </button>
+        </div>
       </div>
 
       <div class="form-group">
@@ -533,6 +538,18 @@ function utf8ToStdB64(str) {
     bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
   }
   return btoa(bin);
+}
+
+function stdB64ToUtf8(b64str) {
+  const bin = atob(String(b64str || '').replace(/\s+/g, ''));
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return dec.decode(bytes);
+}
+
+async function sha256Hex(str) {
+  const buf = new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode(str)));
+  return Array.from(buf, b => b.toString(16).padStart(2, '0')).join('');
 }
 
 function rb(n) { return crypto.getRandomValues(new Uint8Array(n)); }
@@ -1252,6 +1269,7 @@ const pwEl = document.getElementById('pw');
 const domainsEl = document.getElementById('domains');
 const pwLabel = document.getElementById('pwLabel');
 const publishBtn = document.getElementById('publishOneClick');
+const migrateBatchBtn = document.getElementById('migrateBatchBtn');
 const genBtn = document.getElementById('gen');
 const copyBtn = document.getElementById('copy');
 const copyPubKeyBtn = document.getElementById('copyPubKey');
@@ -1689,6 +1707,140 @@ publishBtn.addEventListener('click', async () => {
   } finally {
     publishBtn.disabled = false;
     publishBtn.innerHTML = `<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg> Firmar con Hardware y Publicar de Una`;
+  }
+});
+
+migrateBatchBtn.addEventListener('click', async () => {
+  const repo = ghRepoEl.value.trim();
+  const pat = ghPatEl.value.trim();
+  if (!cachedHwCred) {
+    showToast('Primero vinculá tu llave FIDO2 nueva', 'warn');
+    return;
+  }
+  if (!repo || !pat) {
+    showToast('Completá Repositorio GitHub y PAT', 'warn');
+    return;
+  }
+  showDiag('');
+  const origLabel = migrateBatchBtn.textContent;
+
+  try {
+    migrateBatchBtn.disabled = true;
+    migrateBatchBtn.textContent = '1/4 Listando vault-sources/...';
+    setStatus('Leyendo repo...', 'working');
+
+    const headers = {
+      'Authorization': `Bearer ${pat}`,
+      'Accept': 'application/vnd.github+json',
+      'Content-Type': 'application/json'
+    };
+
+    const repoRes = await fetch(`https://api.github.com/repos/${repo}`, { headers, cache: 'no-store' });
+    if (!repoRes.ok) throw new Error(`GitHub ${repoRes.status} al leer el repo`);
+    const defBranch = (await repoRes.json()).default_branch || 'main';
+
+    const treeRes = await fetch(`https://api.github.com/repos/${repo}/git/trees/${encodeURIComponent(defBranch)}?recursive=1`, { headers, cache: 'no-store' });
+    if (!treeRes.ok) throw new Error(`GitHub ${treeRes.status} al leer archivos`);
+    const treeData = await treeRes.json();
+    const encItems = (treeData.tree || [])
+      .filter(x => x.type === 'blob' && x.path.startsWith('vault-sources/') && x.path.endsWith('.enc.json'))
+      .map(x => ({ name: x.path.slice('vault-sources/'.length), sha: x.sha }))
+      .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+
+    if (!encItems.length) throw new Error('No se encontraron .enc.json en vault-sources/');
+
+    const hashesByName = {};
+    const batchSize = 12;
+    for (let i = 0; i < encItems.length; i += batchSize) {
+      const chunk = encItems.slice(i, i + batchSize);
+      migrateBatchBtn.textContent = `2/4 Leyendo ${Math.min(i + batchSize, encItems.length)}/${encItems.length}...`;
+      await Promise.all(chunk.map(async ({ name, sha }) => {
+        const br = await fetch(`https://api.github.com/repos/${repo}/git/blobs/${sha}`, { headers, cache: 'no-store' });
+        if (!br.ok) throw new Error(`Error ${br.status} leyendo ${name}`);
+        const blob = await br.json();
+        const pkg = JSON.parse(stdB64ToUtf8(blob.content));
+        if (pkg.v !== 7 || !pkg.slug || cleanSlug(pkg.slug) !== pkg.slug || !pkg.salt || !pkg.iv || !pkg.ct || !pkg.updatedAt) {
+          throw new Error(`${name} no es v7 válido`);
+        }
+        const domains = [...new Set((Array.isArray(pkg.domains) ? pkg.domains : []).map(normHost).filter(Boolean))].sort();
+        const canonical = `7|${pkg.slug}|${domains.join(',')}|${pkg.salt}|${pkg.iv}|${pkg.ct}|${pkg.updatedAt}`;
+        hashesByName[name] = await sha256Hex(canonical);
+      }));
+    }
+
+    const sortedNames = encItems.map(x => x.name);
+    const filesMap = {};
+    for (const name of sortedNames) filesMap[name] = hashesByName[name];
+    const filesHash = await sha256Hex(sortedNames.map(n => `${n}:${filesMap[n]}`).join('\n'));
+    const updatedAt = new Date().toISOString();
+    const manifestCanonical = `7|BATCH-MIGRATION|${filesHash}|${updatedAt}`;
+    const challenge = new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode(manifestCanonical)));
+
+    migrateBatchBtn.textContent = `3/4 Firmá con tu huella (${sortedNames.length} archivos)...`;
+    const sigRes = await signWithHardwareKey(challenge, false);
+
+    const manifest = {
+      v: 7,
+      type: 'batch-hw-migration',
+      updatedAt,
+      filesHash,
+      files: filesMap,
+      hwSig: {
+        credId: sigRes.credId,
+        rpId: sigRes.rpId,
+        clientDataJSON: sigRes.clientDataJSON,
+        authenticatorData: sigRes.authenticatorData,
+        signature: sigRes.signature
+      }
+    };
+
+    const manifestUrl = `https://api.github.com/repos/${repo}/contents/vault-sources/hw-migration-v7.json`;
+    let existingSha;
+    const chk = await fetch(manifestUrl, { headers, cache: 'no-store' });
+    if (chk.ok) existingSha = (await chk.json()).sha;
+
+    migrateBatchBtn.textContent = '4/4 Subiendo manifiesto y rotando...';
+    const putRes = await fetch(manifestUrl, {
+      method: 'PUT',
+      headers,
+      body: JSON.stringify({
+        message: `vault: batch migrate ${sortedNames.length} items to current FIDO2 [hw-signed-v7]`,
+        content: utf8ToStdB64(JSON.stringify(manifest, null, 2)),
+        ...(existingSha ? { sha: existingSha } : {})
+      })
+    });
+    if (!putRes.ok) {
+      const errTxt = await putRes.text();
+      throw new Error(`GitHub ${putRes.status}: ${errTxt.slice(0, 120)}`);
+    }
+    const putData = await putRes.json();
+
+    setStatus('Ejecutando Action...', 'working');
+    showToast(`Manifiesto de ${sortedNames.length} archivos subido! Esperando Action...`);
+
+    const run = await waitRunBySha(repo, headers, putData.commit.sha);
+    if (!run) {
+      setStatus('Timeout Action', 'working');
+      showDiag('⏳ El Action sigue corriendo en GitHub. Revisalo en 30 segundos.', false);
+      return;
+    }
+    if (run.conclusion !== 'success') {
+      setStatus('❌ Falló Action', 'err');
+      showDiag('❌ ' + await diagnoseFailedRun(repo, headers, run.id) + '<br>Verificá que <code>VAULT_HARDWARE_PUBKEYS</code> en GitHub tenga exactamente la PubKey que muestra este panel.', false);
+      showToast('❌ Falló un paso en GitHub', 'err');
+      return;
+    }
+
+    setStatus(`✅ ${sortedNames.length} migrados`);
+    showDiag(`✅ <strong>¡Migración completa!</strong> Los <b>${sortedNames.length}</b> archivos quedaron autorizados bajo tu llave FIDO2 actual y desplegados en Pages.`, true);
+    showToast(`✅ ¡${sortedNames.length} archivos migrados a tu FIDO2 actual!`);
+  } catch (e) {
+    setStatus('Error en migración', 'err');
+    showDiag('❌ ' + e.message, false);
+    showToast('Error: ' + e.message, 'err');
+  } finally {
+    migrateBatchBtn.disabled = false;
+    migrateBatchBtn.textContent = origLabel;
   }
 });
 
