@@ -24,6 +24,7 @@ const toUrlSafe = (b64str) => b64str.replace(/\+/g, '-').replace(/\//g, '_').rep
 const b64 = (buf) => toUrlSafe(Buffer.from(buf).toString('base64'));
 const unb64 = (str) => new Uint8Array(Buffer.from(String(str || '').replace(/-/g, '+').replace(/_/g, '/'), 'base64'));
 const rb = (n) => new Uint8Array(crypto.randomBytes(n));
+const sha256Hex = (str) => crypto.createHash('sha256').update(enc.encode(str)).digest('hex');
 
 const cleanSlug = (s) => String(s || '').trim().replace(/\s+/g, '-').replace(/[^a-zA-Z0-9._-]/g, '') || 'player-01';
 const normHost = (d) =>
@@ -132,11 +133,10 @@ function getVerifiedDomains(rawPkg, filename) {
   return normalized;
 }
 
-function verifyWebAuthnSignature(rawPkg, filename, pubKeyObjs) {
+function verifyWebAuthnAssertion(sig, canonical, filename, pubKeyObjs) {
   if (!pubKeyObjs.length) {
     throw new Error('VAULT_HARDWARE_PUBKEYS es obligatorio para verificar la firma de dominios.');
   }
-  const sig = rawPkg.hwSig;
   if (!sig || !sig.clientDataJSON || !sig.authenticatorData || !sig.signature) {
     throw new Error(`Falta firma WebAuthn de hardware (hwSig) en ${filename}`);
   }
@@ -148,20 +148,6 @@ function verifyWebAuthnSignature(rawPkg, filename, pubKeyObjs) {
 
   const clientData = JSON.parse(clientDataBuf.toString('utf8'));
   if (clientData.type !== 'webauthn.get') throw new Error(`clientData.type inválido en ${filename}`);
-
-  if (rawPkg.v !== 7) {
-    throw new Error(`Versión v${rawPkg.v ?? 'desconocida'} rechazada (solo v7 con dominios firmados)`);
-  }
-  if (!rawPkg.slug || cleanSlug(rawPkg.slug) !== rawPkg.slug) {
-    throw new Error(`Slug inválido o ausente en ${filename}`);
-  }
-  if (!rawPkg.salt || !rawPkg.iv || !rawPkg.ct || !rawPkg.updatedAt) {
-    throw new Error(`Faltan campos obligatorios (salt/iv/ct/updatedAt) en ${filename}`);
-  }
-
-  const verifiedDomains = getVerifiedDomains(rawPkg, filename);
-  const domainsCanonical = verifiedDomains.join(',');
-  const canonical = `7|${rawPkg.slug}|${domainsCanonical}|${rawPkg.salt}|${rawPkg.iv}|${rawPkg.ct}|${rawPkg.updatedAt}`;
 
   const expectedChallenge = b64(crypto.createHash('sha256').update(enc.encode(canonical)).digest());
   const chBufA = Buffer.from(String(clientData.challenge || ''));
@@ -195,8 +181,67 @@ function verifyWebAuthnSignature(rawPkg, filename, pubKeyObjs) {
   if (!verified) {
     throw new Error(`Firma ECDSA P-256 rechazada en ${filename}: llave hardware no autorizada.`);
   }
+}
 
-  return verifiedDomains;
+function verifyBatchMigrationManifest(manifestPath, pubKeyObjs) {
+  if (!fs.existsSync(manifestPath)) return null;
+  const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+  if (
+    manifest.v !== 7 ||
+    manifest.type !== 'batch-hw-migration' ||
+    !manifest.updatedAt ||
+    !manifest.filesHash ||
+    !manifest.files ||
+    typeof manifest.files !== 'object' ||
+    Array.isArray(manifest.files)
+  ) {
+    throw new Error('Manifiesto hw-migration-v7.json inválido o incompleto.');
+  }
+
+  const filesListStr = Object.keys(manifest.files)
+    .sort()
+    .map((name) => `${name}:${manifest.files[name]}`)
+    .join('\n');
+  const computedFilesHash = sha256Hex(filesListStr);
+  const a = Buffer.from(computedFilesHash);
+  const b = Buffer.from(String(manifest.filesHash));
+  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {
+    throw new Error('Manifiesto hw-migration-v7.json manipulado: filesHash no coincide.');
+  }
+
+  const manifestCanonical = `7|BATCH-MIGRATION|${manifest.filesHash}|${manifest.updatedAt}`;
+  verifyWebAuthnAssertion(manifest.hwSig, manifestCanonical, 'hw-migration-v7.json', pubKeyObjs);
+  return manifest.files;
+}
+
+function verifyWebAuthnSignature(rawPkg, filename, pubKeyObjs, batchManifestFiles = null) {
+  if (rawPkg.v !== 7) {
+    throw new Error(`Versión v${rawPkg.v ?? 'desconocida'} rechazada (solo v7 con dominios firmados)`);
+  }
+  if (!rawPkg.slug || cleanSlug(rawPkg.slug) !== rawPkg.slug) {
+    throw new Error(`Slug inválido o ausente en ${filename}`);
+  }
+  if (!rawPkg.salt || !rawPkg.iv || !rawPkg.ct || !rawPkg.updatedAt) {
+    throw new Error(`Faltan campos obligatorios (salt/iv/ct/updatedAt) en ${filename}`);
+  }
+
+  const verifiedDomains = getVerifiedDomains(rawPkg, filename);
+  const domainsCanonical = verifiedDomains.join(',');
+  const canonical = `7|${rawPkg.slug}|${domainsCanonical}|${rawPkg.salt}|${rawPkg.iv}|${rawPkg.ct}|${rawPkg.updatedAt}`;
+
+  try {
+    verifyWebAuthnAssertion(rawPkg.hwSig, canonical, filename, pubKeyObjs);
+    return { verifiedDomains, authMode: 'hw-direct' };
+  } catch (directErr) {
+    if (batchManifestFiles && typeof batchManifestFiles[filename] === 'string') {
+      const actualHash = Buffer.from(sha256Hex(canonical));
+      const expectedHash = Buffer.from(batchManifestFiles[filename]);
+      if (actualHash.length === expectedHash.length && crypto.timingSafeEqual(actualHash, expectedHash)) {
+        return { verifiedDomains, authMode: 'hw-batch' };
+      }
+    }
+    throw directErr;
+  }
 }
 
 async function readMasterBin(filePath) {
@@ -348,20 +393,32 @@ async function main() {
   console.log(`🛡️ Modo V6-GPU | TPM2: ${tpmActive ? 'ACTIVO' : 'Cloud AES-NI'} | FIDO2: OBLIGATORIA (${hwPubKeys.length}) | Solo v7`);
 
   const sourcesDir = path.resolve('vault-sources');
+  const batchManifestFiles = verifyBatchMigrationManifest(
+    path.join(sourcesDir, 'hw-migration-v7.json'),
+    hwPubKeys
+  );
+  if (batchManifestFiles) {
+    console.log(`📜 Manifiesto hw-migration-v7.json verificado por hardware (${Object.keys(batchManifestFiles).length} hashes).`);
+  }
+
   const files = fs.existsSync(sourcesDir)
     ? fs.readdirSync(sourcesDir).filter(f => f.endsWith('.enc.json')).sort()
     : [];
 
   const validated = [];
   const errors = [];
+  let directCount = 0;
+  let batchCount = 0;
 
   for (const file of files) {
     try {
       const rawPkg = JSON.parse(fs.readFileSync(path.join(sourcesDir, file), 'utf8'));
-      const verifiedDomains = verifyWebAuthnSignature(rawPkg, file, hwPubKeys);
+      const { verifiedDomains, authMode } = verifyWebAuthnSignature(rawPkg, file, hwPubKeys, batchManifestFiles);
       const slug = cleanSlug(rawPkg.slug || file.replace(/\.enc\.json$/, ''));
       const html = await decryptArchiveSource(rawPkg, file, verifiedDomains.join(','));
-      validated.push({ file, verifiedDomains, slug, html });
+      if (authMode === 'hw-direct') directCount++;
+      else batchCount++;
+      validated.push({ file, verifiedDomains, slug, html, authMode });
     } catch (err) {
       errors.push(`  • ${file}: ${err.message || err}`);
     }
@@ -370,6 +427,8 @@ async function main() {
   if (errors.length) {
     throw new Error(`Se rechazaron ${errors.length} archivo(s) en vault-sources/:\n${errors.join('\n')}`);
   }
+
+  console.log(`🔑 Validados v7 -> Firma directa: ${directCount} | Manifiesto FIDO2: ${batchCount}`);
 
   const masterBinPath = path.resolve('vault-state/master.bin');
   let prev = null;
@@ -438,7 +497,7 @@ async function main() {
     fs.writeFileSync(path.join(outV, `${item.slug}.bin`), packV6Bin(nextEpoch, expiresAt, meta, ctRaw));
     fs.writeFileSync(path.join(outK, `${kt}.bin`), packV6Key(nextEpoch, kIv, kCt));
     count++;
-    console.log(`🔐 Generado V6-GPU (v7) /v/${item.slug}.bin + /k/${kt}.bin (Epoch #${nextEpoch})`);
+    console.log(`🔐 Generado V6-GPU (${item.authMode}) /v/${item.slug}.bin + /k/${kt}.bin (Epoch #${nextEpoch})`);
   }
 
   newMasterKey.fill(0);
